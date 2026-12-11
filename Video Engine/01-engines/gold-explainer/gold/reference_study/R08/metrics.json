@@ -1,0 +1,41 @@
+{
+  "ref": "R08",
+  "source_name": "AQN9lWKET-mcbHgKi7ZUCqWU6h5Hy7vSEecY6DlGNAkwFZ8CmQgV6ilTVUoqXxMQWhzbC43fMg3To93SCwdt-VZ2VxzK2IeyefscQaM.mp4",
+  "drive_id": "1_d91W9SKIGrrgC6MhHLpJIfyKR8DfcNe",
+  "frames_decoded": 216,
+  "fps": 15.0,
+  "duration_s": 14.4,
+  "width": 1280,
+  "height": 720,
+  "sample_fps": 2.0,
+  "sample_count": 27,
+  "candidate_cuts": [
+    {
+      "time_s": 3.2,
+      "hist_bhatta": 0.8999,
+      "gray_delta_mean": 58.106
+    },
+    {
+      "time_s": 5.5333,
+      "hist_bhatta": 0.5536,
+      "gray_delta_mean": 36.912
+    },
+    {
+      "time_s": 7.9333,
+      "hist_bhatta": 0.7235,
+      "gray_delta_mean": 42.725
+    },
+    {
+      "time_s": 9.6667,
+      "hist_bhatta": 0.5087,
+      "gray_delta_mean": 24.634
+    },
+    {
+      "time_s": 11.2667,
+      "hist_bhatta": 0.9408,
+      "gray_delta_mean": 142.49
+    }
+  ],
+  "cut_detector_note": "Candidates use low-resolution histogram + frame-difference thresholds; transitions/dissolves require human confirmation.",
+  "motion_note": "8Hz dense-flow indicators are triage signals; not semantic mover counts and not a substitute for the 15fps visual strip."
+}

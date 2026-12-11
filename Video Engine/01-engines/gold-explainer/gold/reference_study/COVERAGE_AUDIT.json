@@ -1,0 +1,8 @@
+{
+  "videos": 16,
+  "samples_expected_and_recorded": 1047,
+  "sampling": "decoded source frames at ~2 fps (one every ~0.5 s); see FRAME_COVERAGE.csv",
+  "micro_review_event_strips": 108,
+  "errors": [],
+  "status": "PASS"
+}

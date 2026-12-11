@@ -1,0 +1,93 @@
+[
+ {
+  "target": "docengine",
+  "motion": "callout_trace",
+  "technique": "document_proof_zoom",
+  "status": "ready",
+  "beats": [
+   6,
+   7
+  ]
+ },
+ {
+  "target": "geo",
+  "motion": "map_descent",
+  "technique": "spreading_map_dots",
+  "status": "ready",
+  "beats": [
+   3
+  ]
+ },
+ {
+  "target": "story",
+  "motion": "counter_countup",
+  "technique": "counter_on_object",
+  "status": "ready",
+  "beats": [
+   4
+  ]
+ },
+ {
+  "target": "docengine",
+  "motion": "word_reveal_sync",
+  "technique": "word_quote_accumulate",
+  "status": "ready",
+  "beats": [
+   8
+  ]
+ },
+ {
+  "target": "story",
+  "motion": "push_in_reveal",
+  "technique": "headline_cold_open",
+  "status": "live",
+  "beats": [
+   1
+  ]
+ },
+ {
+  "target": "board",
+  "motion": "photo_fit_reveal",
+  "technique": "character_card_hold",
+  "status": "live",
+  "beats": [
+   2
+  ]
+ },
+ {
+  "target": "story",
+  "motion": "counter_countup",
+  "technique": "big_product_crosses",
+  "status": "live",
+  "beats": [
+   5
+  ]
+ },
+ {
+  "target": "story",
+  "motion": "pull_back_context",
+  "technique": "ending_formula",
+  "status": "live",
+  "beats": [
+   11
+  ]
+ },
+ {
+  "target": "docengine",
+  "motion": "zoom_snap",
+  "technique": "red_danger_icon",
+  "status": "partial",
+  "beats": [
+   9
+  ]
+ },
+ {
+  "target": "docengine",
+  "motion": "word_reveal_sync",
+  "technique": "accumulate_sentence_static",
+  "status": "partial",
+  "beats": [
+   10
+  ]
+ }
+]

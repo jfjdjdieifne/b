@@ -1,0 +1,167 @@
+{
+  "folder_name": "مراجع تعليمية",
+  "drive_folder_id": "1b4wtrSarcin4XFfANLDtK63Yvxp_Q4jr",
+  "video_count": 16,
+  "videos": [
+    {
+      "ref": "R01",
+      "drive_id": "1o8wk9Cc0Qr32AdnbUOKAGtuZca0fz6XH",
+      "drive_name": "AQM8jbPb1I5aGfxX219DoxBoA61_S_eq1U3tHwR9xki72_9RtjJortmaAc-2wgJOtSr0UlUIf8epISAhMAZXw9yzHZJjcpE4m5-mzeY.mp4",
+      "duration_s": 12.0,
+      "width": 1276,
+      "height": 718,
+      "size_bytes": 931911,
+      "local_path": "/home/user/build/reference_inputs/R01.mp4"
+    },
+    {
+      "ref": "R02",
+      "drive_id": "18_xe7IppOfIu5gofq3rSxqcPOYWd95mA",
+      "drive_name": "AQMmMoYAK08yWUkh2JMLARyLp2sNV0h2UeA8CKbv29jyqglWx9H8J022eT0F9BS2KpT6F-q6lLVSppCvUf2qEn2-Tkadhihw_1IA828.mp4",
+      "duration_s": 18.551,
+      "width": 668,
+      "height": 370,
+      "size_bytes": 17565734,
+      "local_path": "/home/user/build/reference_inputs/R02.mp4"
+    },
+    {
+      "ref": "R03",
+      "drive_id": "1hpxahC-19bbx4pmzk-_Hr3ktwqmlgsso",
+      "drive_name": "AQMmU1N1-6dNcCQ3wCVfWAbvas-mbF7BYv-ke4f24WqYN7vCr2D5ipA2XO_GvOQnOgkEZYdpZf5z7kITWAe-q2csUanEOwZCeTaANpQ.mp4",
+      "duration_s": 61.133,
+      "width": 960,
+      "height": 720,
+      "size_bytes": 15760367,
+      "local_path": "/home/user/build/reference_inputs/R03.mp4"
+    },
+    {
+      "ref": "R04",
+      "drive_id": "1GfmsY9MkFfj8HKzV-2sUbEZSrh22mgJ8",
+      "drive_name": "AQMznuNKUB1Xc6lSDx2coPzix_Fj0l-A37RDu77iELx-4XHuCn882p4Ebn9DStCYSnCvsHwHDDXA9Vqirclfe_-9tNpYrE2y4ohmAeI.mp4",
+      "duration_s": 27.124,
+      "width": 720,
+      "height": 1280,
+      "size_bytes": 7708009,
+      "local_path": "/home/user/build/reference_inputs/R04.mp4"
+    },
+    {
+      "ref": "R05",
+      "drive_id": "1NF3Z2SFUwsZBfG104fpIkTX2a33hC5vw",
+      "drive_name": "AQN1dEcGJ82pMCJvGV2k1lV1h3d0Gu4i0Yh4wCyNUi4ly99bE14pLZtsK0NlteHTYSEoDZIFGtHM3bnYznaVRF84CtSHmOIivuoRmKE.mp4",
+      "duration_s": 13.999,
+      "width": 1268,
+      "height": 718,
+      "size_bytes": 1458461,
+      "local_path": "/home/user/build/reference_inputs/R05.mp4"
+    },
+    {
+      "ref": "R06",
+      "drive_id": "1_hg8V_QkLvYY6NJChcpGin5FTOJybfdM",
+      "drive_name": "AQN80EM97izKaDVqtsx2rS0x_Ygbfz_2MbzJQWa1TsEgq8f47SEOPM-btEkj33jELUbHxbXyXN_PcL6Ly1OkuDOu_IxfBHCqVCdgb0o.mp4",
+      "duration_s": 81.199,
+      "width": 720,
+      "height": 1280,
+      "size_bytes": 5893291,
+      "local_path": "/home/user/build/reference_inputs/R06.mp4"
+    },
+    {
+      "ref": "R07",
+      "drive_id": "1kKoqbFZChCL2ePhDpQiGgd1N3S8ATrqF",
+      "drive_name": "AQN84okIlSVErNF9wcPfzCteyx3VKMSHEjSIHUaENXFXv8by9lMqknhnQlYzuuG25gbK2ESXFGYbFnY79owJVvmjWWVZPdSEuRamdJU.mp4",
+      "duration_s": 39.999,
+      "width": 720,
+      "height": 392,
+      "size_bytes": 41592074,
+      "local_path": "/home/user/build/reference_inputs/R07.mp4"
+    },
+    {
+      "ref": "R08",
+      "drive_id": "1_d91W9SKIGrrgC6MhHLpJIfyKR8DfcNe",
+      "drive_name": "AQN9lWKET-mcbHgKi7ZUCqWU6h5Hy7vSEecY6DlGNAkwFZ8CmQgV6ilTVUoqXxMQWhzbC43fMg3To93SCwdt-VZ2VxzK2IeyefscQaM.mp4",
+      "duration_s": 14.399,
+      "width": 1280,
+      "height": 720,
+      "size_bytes": 1783728,
+      "local_path": "/home/user/build/reference_inputs/R08.mp4"
+    },
+    {
+      "ref": "R09",
+      "drive_id": "1WUMgY1AEAJrMDIG4YpTy7shNUMTed8LW",
+      "drive_name": "AQNIrJk9jZQHltCJgk5-TYndM_HpDUHI5YuZlS5tnH7fZfgjDRkeb8XtbfXkBDLdr-3w_ZzJ4Gfrz5v38xUesenzmR_b3Piu7rAqD3s.mp4",
+      "duration_s": 21.866,
+      "width": 720,
+      "height": 1280,
+      "size_bytes": 1283096,
+      "local_path": "/home/user/build/reference_inputs/R09.mp4"
+    },
+    {
+      "ref": "R10",
+      "drive_id": "1vfMBEiDt49L22rdnCqE7MkXyy7i6_KUP",
+      "drive_name": "AQNVU2DsgFkizFj9e7xlwxH1IjzB8DjAqeDr7nWt1kNqNuKllGtC5mPFZDfcnO4JKxKOp_Ihj2meBsPQUk9TfC2cY2j_-kff8hVqOsM.mp4",
+      "duration_s": 12.083,
+      "width": 1280,
+      "height": 720,
+      "size_bytes": 2574838,
+      "local_path": "/home/user/build/reference_inputs/R10.mp4"
+    },
+    {
+      "ref": "R11",
+      "drive_id": "1CuNqS81mNl7g-iNRxiT_iabmepNtRtgm",
+      "drive_name": "AQOA73cGNq2S3b-UXlsMvp-JCbSoYaW8uxShEEkXT5IEAJR53Ry7XLimaaGEL1Z5QpytuxLAg8ysl7Y3n8lXIkxZIuVDynz1BvZ3TCQ.mp4",
+      "duration_s": 39.999,
+      "width": 1280,
+      "height": 720,
+      "size_bytes": 9984369,
+      "local_path": "/home/user/build/reference_inputs/R11.mp4"
+    },
+    {
+      "ref": "R12",
+      "drive_id": "1GnX7WnyekYVDRnzj7PWJatstMboY3iwv",
+      "drive_name": "AQOmfjr_2J8UXfByTflldMxPZY4iXlovW30BMGKwt1E_J6-pjdmQTEnaZGkSnEW5b51lb4zBRA53bmYAp7jQqvIXM-O1nVWHWE_L4Qg.mp4",
+      "duration_s": 20.033,
+      "width": 1276,
+      "height": 720,
+      "size_bytes": 5817498,
+      "local_path": "/home/user/build/reference_inputs/R12.mp4"
+    },
+    {
+      "ref": "R13",
+      "drive_id": "1cSSXgFBoAVxwV1I24iM1rczyVRIiE8n6",
+      "drive_name": "AQONLUPHOFLsaPT9v6FmuaZ1gKFN_UciIJNA3usc7uPysby65MamxSvpPRribEwbPKRXaT885YFm8f8vezOSJLdBegpZ9s2e-z7HKuQ.mp4",
+      "duration_s": 30.405,
+      "width": 1276,
+      "height": 720,
+      "size_bytes": 6860351,
+      "local_path": "/home/user/build/reference_inputs/R13.mp4"
+    },
+    {
+      "ref": "R14",
+      "drive_id": "1B86LNqu4oEpa0EOxmX-7cKGxO7aqjZ_g",
+      "drive_name": "AQPcy30RftVrdoTxSchwBG6XcbcIP8mqLUmrtzBXgExjKhn1pEP6jp_56r4X4QWsCiXrUWmzrwlm_sAcBPEYrziJX66sEzAapyEj1V8.mp4",
+      "duration_s": 25.599,
+      "width": 716,
+      "height": 1274,
+      "size_bytes": 3588797,
+      "local_path": "/home/user/build/reference_inputs/R14.mp4"
+    },
+    {
+      "ref": "R15",
+      "drive_id": "101noDTWo9IWhZ7KKLsHeN8aRh8gRu-1K",
+      "drive_name": "AQPnAUX98qlwaIu8gzPsfGWm97DNzXOwRSqb1_4Y2ivjLa0Rpj7MELFw2iO4ZBZUKDM9U-Bg-wOemMdVUZEYqn4m7vJI2XxLJ4FsD0g.mp4",
+      "duration_s": 46.233,
+      "width": 624,
+      "height": 350,
+      "size_bytes": 36638101,
+      "local_path": "/home/user/build/reference_inputs/R15.mp4"
+    },
+    {
+      "ref": "R16",
+      "drive_id": "1tlXWWf9GQa_l1QHy64YhZLmJaih9WIwZ",
+      "drive_name": "AQPyP4yWdPOlNN4n0ObXHgzwCrpymgbJaYFnLbXJNGFCLQOP-S_oW5P6bEZ_JPmPsIKrXiqcj8iYMdw9rwVTR8vy.mp4",
+      "duration_s": 58.366,
+      "width": 548,
+      "height": 300,
+      "size_bytes": 36293641,
+      "local_path": "/home/user/build/reference_inputs/R16.mp4"
+    }
+  ]
+}

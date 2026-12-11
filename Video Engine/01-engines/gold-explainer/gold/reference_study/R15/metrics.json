@@ -1,0 +1,256 @@
+{
+  "ref": "R15",
+  "source_name": "AQPnAUX98qlwaIu8gzPsfGWm97DNzXOwRSqb1_4Y2ivjLa0Rpj7MELFw2iO4ZBZUKDM9U-Bg-wOemMdVUZEYqn4m7vJI2XxLJ4FsD0g.mp4",
+  "drive_id": "101noDTWo9IWhZ7KKLsHeN8aRh8gRu-1K",
+  "frames_decoded": 1387,
+  "fps": 30.0,
+  "duration_s": 46.233333333333334,
+  "width": 624,
+  "height": 350,
+  "sample_fps": 2.0,
+  "sample_count": 93,
+  "candidate_cuts": [
+    {
+      "time_s": 0.3333,
+      "hist_bhatta": 1.0,
+      "gray_delta_mean": 254.984
+    },
+    {
+      "time_s": 1.1667,
+      "hist_bhatta": 0.6361,
+      "gray_delta_mean": 76.72
+    },
+    {
+      "time_s": 1.8333,
+      "hist_bhatta": 0.4688,
+      "gray_delta_mean": 38.675
+    },
+    {
+      "time_s": 2.5333,
+      "hist_bhatta": 0.4647,
+      "gray_delta_mean": 32.07
+    },
+    {
+      "time_s": 5.9667,
+      "hist_bhatta": 0.8129,
+      "gray_delta_mean": 62.894
+    },
+    {
+      "time_s": 6.1,
+      "hist_bhatta": 0.5258,
+      "gray_delta_mean": 35.522
+    },
+    {
+      "time_s": 9.6667,
+      "hist_bhatta": 0.5237,
+      "gray_delta_mean": 27.1
+    },
+    {
+      "time_s": 10.4667,
+      "hist_bhatta": 0.4797,
+      "gray_delta_mean": 62.095
+    },
+    {
+      "time_s": 10.7333,
+      "hist_bhatta": 0.4837,
+      "gray_delta_mean": 25.365
+    },
+    {
+      "time_s": 11.5333,
+      "hist_bhatta": 0.4601,
+      "gray_delta_mean": 69.464
+    },
+    {
+      "time_s": 13.7667,
+      "hist_bhatta": 0.6999,
+      "gray_delta_mean": 73.55
+    },
+    {
+      "time_s": 15.9333,
+      "hist_bhatta": 0.5526,
+      "gray_delta_mean": 66.299
+    },
+    {
+      "time_s": 16.5333,
+      "hist_bhatta": 1.0,
+      "gray_delta_mean": 79.916
+    },
+    {
+      "time_s": 17.4,
+      "hist_bhatta": 0.5271,
+      "gray_delta_mean": 151.223
+    },
+    {
+      "time_s": 18.4333,
+      "hist_bhatta": 0.8296,
+      "gray_delta_mean": 104.393
+    },
+    {
+      "time_s": 20.1,
+      "hist_bhatta": 0.4798,
+      "gray_delta_mean": 66.445
+    },
+    {
+      "time_s": 22.9333,
+      "hist_bhatta": 0.7585,
+      "gray_delta_mean": 107.117
+    },
+    {
+      "time_s": 25.1,
+      "hist_bhatta": 0.5081,
+      "gray_delta_mean": 67.043
+    },
+    {
+      "time_s": 26.5667,
+      "hist_bhatta": 0.5964,
+      "gray_delta_mean": 89.458
+    },
+    {
+      "time_s": 27.4,
+      "hist_bhatta": 0.7132,
+      "gray_delta_mean": 78.227
+    },
+    {
+      "time_s": 27.5333,
+      "hist_bhatta": 0.6478,
+      "gray_delta_mean": 54.156
+    },
+    {
+      "time_s": 27.9333,
+      "hist_bhatta": 1.0,
+      "gray_delta_mean": 254.202
+    },
+    {
+      "time_s": 28.7333,
+      "hist_bhatta": 1.0,
+      "gray_delta_mean": 252.977
+    },
+    {
+      "time_s": 29.1,
+      "hist_bhatta": 0.9965,
+      "gray_delta_mean": 198.977
+    },
+    {
+      "time_s": 30.1667,
+      "hist_bhatta": 0.9604,
+      "gray_delta_mean": 159.417
+    },
+    {
+      "time_s": 30.3667,
+      "hist_bhatta": 0.943,
+      "gray_delta_mean": 132.709
+    },
+    {
+      "time_s": 30.5,
+      "hist_bhatta": 0.9335,
+      "gray_delta_mean": 116.3
+    },
+    {
+      "time_s": 30.7,
+      "hist_bhatta": 0.521,
+      "gray_delta_mean": 47.012
+    },
+    {
+      "time_s": 31.9333,
+      "hist_bhatta": 0.5459,
+      "gray_delta_mean": 57.287
+    },
+    {
+      "time_s": 32.5667,
+      "hist_bhatta": 0.6333,
+      "gray_delta_mean": 28.192
+    },
+    {
+      "time_s": 33.7,
+      "hist_bhatta": 0.8562,
+      "gray_delta_mean": 22.872
+    },
+    {
+      "time_s": 33.8333,
+      "hist_bhatta": 0.661,
+      "gray_delta_mean": 42.015
+    },
+    {
+      "time_s": 35.5,
+      "hist_bhatta": 0.6509,
+      "gray_delta_mean": 54.121
+    },
+    {
+      "time_s": 35.6333,
+      "hist_bhatta": 0.7828,
+      "gray_delta_mean": 76.234
+    },
+    {
+      "time_s": 35.7667,
+      "hist_bhatta": 0.9951,
+      "gray_delta_mean": 201.863
+    },
+    {
+      "time_s": 36.1333,
+      "hist_bhatta": 0.87,
+      "gray_delta_mean": 165.067
+    },
+    {
+      "time_s": 37.4,
+      "hist_bhatta": 0.9717,
+      "gray_delta_mean": 91.296
+    },
+    {
+      "time_s": 37.5667,
+      "hist_bhatta": 0.7769,
+      "gray_delta_mean": 23.72
+    },
+    {
+      "time_s": 37.7,
+      "hist_bhatta": 0.7161,
+      "gray_delta_mean": 50.053
+    },
+    {
+      "time_s": 37.8333,
+      "hist_bhatta": 0.5173,
+      "gray_delta_mean": 24.859
+    },
+    {
+      "time_s": 38.1,
+      "hist_bhatta": 0.8614,
+      "gray_delta_mean": 115.009
+    },
+    {
+      "time_s": 38.3667,
+      "hist_bhatta": 0.7943,
+      "gray_delta_mean": 82.921
+    },
+    {
+      "time_s": 38.6,
+      "hist_bhatta": 0.4538,
+      "gray_delta_mean": 31.096
+    },
+    {
+      "time_s": 38.7667,
+      "hist_bhatta": 0.6489,
+      "gray_delta_mean": 43.938
+    },
+    {
+      "time_s": 38.9,
+      "hist_bhatta": 1.0,
+      "gray_delta_mean": 139.731
+    },
+    {
+      "time_s": 39.0333,
+      "hist_bhatta": 1.0,
+      "gray_delta_mean": 125.61
+    },
+    {
+      "time_s": 39.1667,
+      "hist_bhatta": 0.6661,
+      "gray_delta_mean": 35.563
+    },
+    {
+      "time_s": 39.3,
+      "hist_bhatta": 1.0,
+      "gray_delta_mean": 203.222
+    }
+  ],
+  "cut_detector_note": "Candidates use low-resolution histogram + frame-difference thresholds; transitions/dissolves require human confirmation.",
+  "motion_note": "8Hz dense-flow indicators are triage signals; not semantic mover counts and not a substitute for the 15fps visual strip."
+}
