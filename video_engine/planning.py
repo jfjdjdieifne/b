@@ -34,6 +34,8 @@ MEDIUM_CAPABILITIES: dict[str, str] = {
     "typography": "scene_render_2d",
     "map": "scene_render_2d",
     "diagram": "scene_render_2d",
+    "timeline": "scene_render_2d",
+    "chart": "scene_render_2d",
     "archive": "archive_acquisition",
     "footage": "archive_acquisition",
     "photo": "archive_acquisition",

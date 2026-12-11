@@ -11,6 +11,8 @@ python3 -m video_engine.cli capabilities --json --save .engine/capabilities.json
 python3 -m video_engine.cli validate path/to/job.json
 python3 -m video_engine.cli validate path/to/job.json --strict   # continuity + capability coverage
 python3 -m video_engine.cli coverage path/to/job.json  # can this plan actually be produced?
+python3 -m video_engine.cli explain path/to/dossier.json      # research dossier -> ordered explanation plan
+python3 -m video_engine.cli explain path/to/dossier.json --json --save plan.json
 python3 -m video_engine.cli qc path/to/final.mp4
 python3 -m unittest discover -s tests -v
 ```
@@ -35,6 +37,17 @@ State at 2026-12-11 (see `docs/ENGINE_AUDIT_2026-12-11.md`): plan validation and
 tested; 2D/3D renderers are `discovered` (dependencies absent); character animation, facial performance, camera
 choreography, mechanical simulation, speech/music, archive and generative providers, semantic review and auto-repair
 are `unavailable` with recorded reasons. No capability is `quality_verified`.
+
+## Explainer pipeline
+
+`video_engine/explain/` compiles a research dossier (sources, claims, concepts, causal edges) into an ordered
+explanation plan. It enforces two gates: an **epistemic** one (unsourced claims, unlabelled disputes, reconstructions
+posing as archive all fail) and a **productional** one (does a runnable representation exist for each idea?). Every
+beat carries the claims behind it with their status, the representation chosen, whether it degraded, and the labels
+the film must show. See `docs/EXPLAINER_SYSTEM_2026-12-11.md`.
+
+Not implemented there: web research, citation verification, narration writing, and rendering. The compiler refuses
+bad dossiers; it does not produce good ones.
 
 ## Directing principle
 

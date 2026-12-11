@@ -68,6 +68,13 @@ def build_parser() -> argparse.ArgumentParser:
 
     qc = sub.add_parser("qc", help="inspect an encoded delivery")
     qc.add_argument("video")
+
+    explain = sub.add_parser("explain", help="compile a research dossier into an ordered explanation plan")
+    explain.add_argument("dossier")
+    explain.add_argument("--root", default=".")
+    explain.add_argument("--minimum", default="runnable")
+    explain.add_argument("--json", action="store_true")
+    explain.add_argument("--save", default=None, help="write the compiled plan as JSON")
     return parser
 
 
@@ -133,6 +140,27 @@ def main(argv: list[str] | None = None) -> int:
         else:
             print(explain(result))
         return 1 if result["status"] != "ready" else 0
+
+    if args.command == "explain":
+        from .explain import Dossier, DossierError, compile_explanation, explain_plan
+
+        try:
+            dossier = Dossier.load(args.dossier)
+        except (DossierError, OSError) as error:
+            print(json.dumps({"status": "unreadable", "error": str(error)}, indent=2))
+            return 2
+        book = _book(args)
+        plan = compile_explanation(dossier, book, minimum=args.minimum)
+        if args.save:
+            from pathlib import Path
+
+            Path(args.save).parent.mkdir(parents=True, exist_ok=True)
+            Path(args.save).write_text(json.dumps(plan.to_dict(), indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        if args.json:
+            print(json.dumps(plan.to_dict(), indent=2, ensure_ascii=False))
+        else:
+            print(explain_plan(plan))
+        return 0 if (plan.valid and plan.producible) else 1
 
     if args.command == "qc":
         from .qc import inspect_delivery

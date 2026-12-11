@@ -2,7 +2,10 @@
 
 Repository under audit: **`jfjdjdieifne/g`**, branch **`arena/b2ef2032-g`** @ `9d45d22`
 Work performed in: **`jfjdjdieifne/b`**, branch **`arena/3dc01639-b`** (this session's branch)
-Deliverable: working code, tests, evidence — plus `docs/engine-increment-1.patch`, a git patch that applies to `g` cleanly.
+Deliverable: working code, tests, evidence — plus `docs/apply-to-g.patch`, one cumulative git patch that applies to `g` cleanly.
+
+Increment 2 (cinematic explainer / visual explanation intelligence) is documented separately in
+`docs/EXPLAINER_SYSTEM_2026-12-11.md`.
 
 > Why the work is here: this session is pinned to one branch of one repository (`b`). Nothing has been merged,
 > to `main` or anywhere else. The patch below is the transport back into `g`; see **Applying this to `g`** at the end.
@@ -234,8 +237,8 @@ a film. That is the correct state.
 
 ```bash
 cd /path/to/g && git checkout arena/b2ef2032-g
-git apply --3way /path/to/docs/engine-increment-1.patch
-python3 -m unittest discover -s tests -v      # expect 62 tests, OK
+git apply --3way /path/to/docs/apply-to-g.patch
+python3 -m unittest discover -s tests -v      # expect 88 tests, OK
 python3 -m video_engine.cli capabilities --root .
 python3 -m video_engine.cli coverage examples/jobs/adam_10s.json --root .
 ```
@@ -255,7 +258,10 @@ Commit: <sha in g after applying>
   unknown plan fields crashed the parser; QC crashed on `N/A` frame rates; CLI probe covered only ffmpeg.
 - Added `capabilities.py` (evidence-backed ladder with 20 declarations, 13 honestly unavailable) and `planning.py`
   (plan → capability gate). New CLI: `capabilities`, `coverage`, `validate --strict`.
-- Tests: 10 upstream + 52 new = 62 passing. Evidence: docs/evidence/e2e_assembly_2026-12-11.log.
+- Tests: 10 upstream + 78 new = 88 passing. Evidence: docs/evidence/e2e_assembly_2026-12-11.log,
+  docs/evidence/explain_compiler_2026-12-11.log.
+- Increment 2: cinematic explainer pipeline (`video_engine/explain/`): dossier epistemic gate, visual-strategy
+  compiler with archival-evidence rule, `video-engine explain` CLI, 26 tests. Nothing rendered or researched.
 - Still blocked for the ADAM brief: character_animation, facial_performance, camera_choreography,
   mechanical_simulation, sound_design, three_d_render (blender absent). No capability is quality_verified.
 ```
@@ -279,5 +285,9 @@ examples/jobs/adam_10s.json         NEW  plan transcription of the ADAM brief (e
 tests/*.py                          52 new tests (see §4)
 docs/ENGINE_AUDIT_2026-12-11.md     NEW  this document
 docs/evidence/e2e_assembly_2026-12-11.log NEW  real execution transcript
+video_engine/explain/               NEW  dossier, strategy, compiler (increment 2)
+examples/dossiers/july_crisis.json  NEW  schema-demonstration dossier (placeholder sources)
+docs/EXPLAINER_SYSTEM_2026-12-11.md NEW  increment 2 documentation
+docs/evidence/explain_compiler_2026-12-11.log NEW  compiled-plan transcript
 tools/install_media_toolchain.sh    NEW  reproducible ffmpeg bootstrap (PyPI, no root, no paid API)
 ```

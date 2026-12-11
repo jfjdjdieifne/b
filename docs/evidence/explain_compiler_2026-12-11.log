@@ -1,0 +1,45 @@
+# Explanation compiler evidence — 2026-12-11T15:46:41Z
+# subject: July Crisis demonstration dossier (placeholder sources, explicitly not research)
+
+$ python3 -m video_engine.cli explain examples/dossiers/july_crisis.json --root .
+Explanatory film: The July Crisis and the outbreak of the First World War (general, en)
+reading order: k1 > k6 > k2 > k3 > k4 > k5  | 6 beats, ~92s of 120s target
+b01 [chronology, difficulty 1, 10s] Sarajevo, 28 June 1914 -> timeline [BLOCKED]
+    takeaway: A single afternoon in Sarajevo started a five-week countdown.
+    why blocked: no viable candidate is runnable here: timeline[scene_render_2d]=discovered, archive_footage[archive_acquisition]=unavailable, typographic_statement[scene_render_2d]=discovered
+b02 [geography, difficulty 2, 14s] The street in Sarajevo -> geo_map [BLOCKED]
+    takeaway: Geography explains why the motorcade was exposed.
+    why blocked: no viable candidate is runnable here: geo_map[scene_render_2d]=discovered, animated_diagram[scene_render_2d]=discovered, typographic_statement[scene_render_2d]=discovered
+b03 [network, difficulty 3, 18s] The alliance system -> animated_diagram [BLOCKED]
+    takeaway: Every promise made a wider war more likely.
+    why blocked: no viable candidate is runnable here: animated_diagram[scene_render_2d]=discovered, three_d_cutaway[three_d_render]=discovered, typographic_statement[scene_render_2d]=discovered
+b04 [chronology, difficulty 2, 14s] The ultimatum and mobilisation -> timeline [BLOCKED]
+    takeaway: Eleven days of decisions, each narrowing the next.
+    claim (disputed, labeled): Russian mobilisation was read in Berlin as a decision for war.
+    why blocked: no viable candidate is runnable here: timeline[scene_render_2d]=discovered, typographic_statement[scene_render_2d]=discovered
+b05 [causal_chain, difficulty 4, 22s] How a local dispute became a world war -> animated_diagram [BLOCKED]
+    takeaway: No single decision caused the war; the system did.
+    claim (disputed, labeled): Russian mobilisation was read in Berlin as a decision for war.
+    why blocked: no viable candidate is runnable here: animated_diagram[scene_render_2d]=discovered, timeline[scene_render_2d]=discovered, typographic_statement[scene_render_2d]=discovered
+b06 [comparison, difficulty 2, 14s] The scale of it -> comparison_chart [BLOCKED]
+    takeaway: The numbers were beyond any pre-war plan.
+    why blocked: no viable candidate is runnable here: comparison_chart[scene_render_2d]=discovered, animated_diagram[scene_render_2d]=discovered, typographic_statement[scene_render_2d]=discovered
+warnings:
+  - source s1: placeholder domain - this dossier is a schema demonstration, not research
+  - source s1: rights are 'unknown' - do not use its imagery until cleared
+  - source s2: placeholder domain - this dossier is a schema demonstration, not research
+  - source s3: placeholder domain - this dossier is a schema demonstration, not research
+producibility blockers:
+  - media_encode: discovered but not runnable: ffmpeg not on PATH [concepts: -]
+  - media_inspect: discovered but not runnable: ffprobe and ffmpeg both missing [concepts: -]
+  - scene_render_2d: discovered but not runnable: missing: entrypoint, playwright_module, numpy, pillow, chromium_browser, ffmpeg [concepts: k1, k6, k2, k3, k4, k5]
+  - speech_generation: unavailable: studio/CURRENT_STATE.json: the synthesis backend binding is session-specific and not recoverable here [concepts: k1, k6, k2, k3, k4, k5]
+=> BLOCKED: this plan cannot be produced on this machine as specified.
+This is a compiled explanation plan. No frame has been rendered and no footage viewed or heard. 'producible' means every required capability is in the required state on this machine, nothing more.
+
+exit code: 1
+
+$ python3 -m unittest discover -s tests
+Ran 88 tests in 0.048s
+
+OK

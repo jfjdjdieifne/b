@@ -1,14 +1,17 @@
 diff --git a/docs/ENGINE_AUDIT_2026-12-11.md b/docs/ENGINE_AUDIT_2026-12-11.md
 new file mode 100644
-index 0000000..607bf44
+index 0000000..4d4679b
 --- /dev/null
 +++ b/docs/ENGINE_AUDIT_2026-12-11.md
-@@ -0,0 +1,278 @@
+@@ -0,0 +1,293 @@
 +# Engine Audit & Increment 1 — 2026-12-11
 +
 +Repository under audit: **`jfjdjdieifne/g`**, branch **`arena/b2ef2032-g`** @ `9d45d22`
 +Work performed in: **`jfjdjdieifne/b`**, branch **`arena/3dc01639-b`** (this session's branch)
-+Deliverable: working code, tests, evidence — plus `docs/engine-increment-1.patch`, a git patch that applies to `g` cleanly.
++Deliverable: working code, tests, evidence — plus `docs/apply-to-g.patch`, one cumulative git patch that applies to `g` cleanly.
++
++Increment 2 (cinematic explainer / visual explanation intelligence) is documented separately in
++`docs/EXPLAINER_SYSTEM_2026-12-11.md`.
 +
 +> Why the work is here: this session is pinned to one branch of one repository (`b`). Nothing has been merged,
 +> to `main` or anywhere else. The patch below is the transport back into `g`; see **Applying this to `g`** at the end.
@@ -149,10 +152,15 @@ index 0000000..607bf44
 +OK
 +```
 +
-+10 upstream tests unchanged and still green; 52 added across
-+`test_capabilities.py`, `test_planning.py`, `test_ffmpeg_assembly.py`, `test_ffmpeg_banner.py`,
-+`test_chromium_probe.py`, `test_models.py`, `test_registry.py`, `test_qc.py`, `test_cli.py`, plus 3 in
-+`test_orchestrator.py`.
++10 upstream tests unchanged and still green; 52 added:
++
++| file | tests | file | tests |
++|---|---|---|---|
++| test_capabilities.py | 12 | test_ffmpeg_banner.py | 3 |
++| test_planning.py | 8 | test_models.py | 3 |
++| test_qc.py | 7 | test_orchestrator.py | +3 (total 5) |
++| test_registry.py | 6 | test_cli.py | 4 |
++| test_ffmpeg_assembly.py | 3 | test_chromium_probe.py | 3 |
 +
 +End-to-end run on a **copy of the real `g` tree** (`git archive HEAD`), with ffmpeg from `imageio-ffmpeg`:
 +
@@ -179,7 +187,7 @@ index 0000000..607bf44
 +| Capability | Status | Why |
 +|---|---|---|
 +| plan continuity validation | tested | 5 tests, structural only |
-+| capability audit | tested | 42 tests in `test_capabilities.py`/`test_cli.py` (counts in the evidence log) |
++| capability audit | tested | `test_capabilities.py` (12) + `test_cli.py` (4) |
 +| media encode (assemble) | runnable | ffmpeg present; e2e concat verified |
 +| media inspect / QC | runnable | ffprobe or banner fallback; metadata only |
 +| motion graphics (node) | runnable | node 22 present, no test yet |
@@ -235,8 +243,8 @@ index 0000000..607bf44
 +
 +```bash
 +cd /path/to/g && git checkout arena/b2ef2032-g
-+git apply --3way /path/to/docs/engine-increment-1.patch
-+python3 -m unittest discover -s tests -v      # expect 62 tests, OK
++git apply --3way /path/to/docs/apply-to-g.patch
++python3 -m unittest discover -s tests -v      # expect 88 tests, OK
 +python3 -m video_engine.cli capabilities --root .
 +python3 -m video_engine.cli coverage examples/jobs/adam_10s.json --root .
 +```
@@ -256,7 +264,10 @@ index 0000000..607bf44
 +  unknown plan fields crashed the parser; QC crashed on `N/A` frame rates; CLI probe covered only ffmpeg.
 +- Added `capabilities.py` (evidence-backed ladder with 20 declarations, 13 honestly unavailable) and `planning.py`
 +  (plan → capability gate). New CLI: `capabilities`, `coverage`, `validate --strict`.
-+- Tests: 10 upstream + 52 new = 62 passing. Evidence: docs/evidence/e2e_assembly_2026-12-11.log.
++- Tests: 10 upstream + 78 new = 88 passing. Evidence: docs/evidence/e2e_assembly_2026-12-11.log,
++  docs/evidence/explain_compiler_2026-12-11.log.
++- Increment 2: cinematic explainer pipeline (`video_engine/explain/`): dossier epistemic gate, visual-strategy
++  compiler with archival-evidence rule, `video-engine explain` CLI, 26 tests. Nothing rendered or researched.
 +- Still blocked for the ADAM brief: character_animation, facial_performance, camera_choreography,
 +  mechanical_simulation, sound_design, three_d_render (blender absent). No capability is quality_verified.
 +```
@@ -280,8 +291,180 @@ index 0000000..607bf44
 +tests/*.py                          52 new tests (see §4)
 +docs/ENGINE_AUDIT_2026-12-11.md     NEW  this document
 +docs/evidence/e2e_assembly_2026-12-11.log NEW  real execution transcript
++video_engine/explain/               NEW  dossier, strategy, compiler (increment 2)
++examples/dossiers/july_crisis.json  NEW  schema-demonstration dossier (placeholder sources)
++docs/EXPLAINER_SYSTEM_2026-12-11.md NEW  increment 2 documentation
++docs/evidence/explain_compiler_2026-12-11.log NEW  compiled-plan transcript
 +tools/install_media_toolchain.sh    NEW  reproducible ffmpeg bootstrap (PyPI, no root, no paid API)
 +```
+diff --git a/docs/EXPLAINER_SYSTEM_2026-12-11.md b/docs/EXPLAINER_SYSTEM_2026-12-11.md
+new file mode 100644
+index 0000000..cdc9faa
+--- /dev/null
++++ b/docs/EXPLAINER_SYSTEM_2026-12-11.md
+@@ -0,0 +1,162 @@
++# Cinematic Explainer Engine — Increment 2 (2026-12-11)
++
++Mission extension: the engine's primary output is **education and explanation** — WWI, civilisations, geopolitics,
++how the internet works, physics, biology, economics — rendered as cinematic explanation rather than slides.
++
++This increment builds the two things such a system needs before it can render a single frame honestly:
++
++1. **An epistemic gate** — what the film is allowed to claim, and how it must label it.
++2. **A visual-strategy compiler** — which representation best explains each idea, whether the engine can render it,
++   and what it degrades to when it cannot.
++
++Both are pure Python, dependency-free, and covered by tests. Neither claims to research, render or review anything.
++
++---
++
++## 1. The pipeline
++
++```
++research (external: LLM + web provider, or a human)
++        │  produces a dossier — sources, claims, concepts, causal edges
++        ▼
++validate_dossier()        epistemic gate   → errors block, warnings travel with the plan
++        ▼
++topological_order()       reading order    → what the viewer must understand first
++        ▼
++choose_representation()   visual strategy  → best honest visual per idea + availability + fallback
++        ▼
++planning.assess()         production gate  → can this engine render it, here, now?
++        ▼
++ExplanationPlan           ordered beats, evidence status per claim, labels, blockers
++```
++
++Code: `video_engine/explain/dossier.py`, `strategy.py`, `compiler.py`. CLI: `video-engine explain`.
++
++---
++
++## 2. The epistemic gate (`dossier.py`)
++
++A dossier is data only — it never invents a source. Validation is split into **errors** (block production) and
++**warnings** (travel with the plan and are shown to the reviewer).
++
++| Rule | Severity | Why it exists |
++|---|---|---|
++| every claim cites ≥1 known source (`editorial` exempt) | error | an unsourced claim becomes a confident voice-over |
++| sources need http(s) URL, publisher, retrieval date | error | a citation you cannot check is not a citation |
++| `disputed` / `uncertain` claims need explicit `framing` | error | "historians disagree" must be in the film, not only in the notes |
++| `reconstructed` claims need `reconstruction_note` | error | a reconstruction must say so on screen |
++| a reconstruction may not set `visual_evidence` | error | never present recreation as archive |
++| unknown prerequisite / claim / source references | error | dangling references break the argument silently |
++| prerequisite cycles | error, names the cycle | an explanation that depends on itself explains nothing |
++| runtime budget: Σ concept seconds ≤ 1.35 × target | error | 30 concepts in 90 seconds is not a film |
++| source rights `unknown`/`unverified` | warning | blocks image use, not fact use |
++| placeholder domains (`example.org` …) | warning | demo dossiers must announce themselves |
++| concept with no takeaway, or no claims | warning | ungrounded explanation |
++| causal edge scheduled after its effect | warning | incoherent argument |
++| runtime far below target | warning | expect air, or the target is wrong |
++
++Claim statuses: `established`, `disputed`, `uncertain`, `reconstructed`, `editorial`.
++Anything but `established` is non-factual and must carry framing that surfaces in the compiled beat as
++`label_required: true`.
++
++Concept kinds drive visual strategy: `process`, `structure`, `causal_chain`, `comparison`, `magnitude`,
++`geography`, `chronology`, `network`, `actor`, `abstract`.
++
++`Concept.seconds_needed() = 6 + 4 × difficulty` (difficulty 1–5) is the runtime model used by the budget check.
++
++---
++
++## 3. The visual-strategy compiler (`strategy.py`)
++
++Eleven representations, each tied to a capability that must be *runnable*:
++
++| Representation | Medium | Capability | Best for | Must be labelled |
++|---|---|---|---|---|
++| `three_d_cutaway` | three_d | three_d_render | process, structure | yes — illustration |
++| `three_d_assembly` | three_d | three_d_render | mechanism, structure | yes — illustration |
++| `character_scene` | three_d | character_animation | actor, decisions | yes — reconstruction |
++| `animated_diagram` | diagram | scene_render_2d | causal chain, process, network, abstract | no |
++| `geo_map` | map | scene_render_2d | geography | no |
++| `timeline` | timeline | scene_render_2d | chronology | no |
++| `comparison_chart` | typography | scene_render_2d | comparison, magnitude | no |
++| `typographic_statement` | typography | scene_render_2d | punctuation between ideas | no |
++| `archive_footage` | archive | archive_acquisition | events that happened | **requires archival evidence** |
++| `portrait_photograph` | photo | archive_acquisition | a real person | **requires archival evidence** |
++| `generated_illustration` | generated_image | generative_image_provider | structure with no real image | yes — generated |
++
++Selection returns **three facts at once**, so nothing is hidden:
++
++* `intended` — the best visual for the idea (e.g. 3D cutaway for a process);
++* `chosen` — the best visual the engine can actually render at the required status;
++* `degraded` / `blocked_reason` — whether it fell back, and why, naming every capability tried.
++
++`archive_footage` and `portrait_photograph` are **rejected outright** unless a claim behind the concept carries
++archival visual evidence. This is the "never present generated or recreated material as authentic evidence" rule,
++enforced in code rather than in a style guide.
++
++---
++
++## 4. The compiled plan (`compiler.py`)
++
++Each beat carries: concept, kind, difficulty, seconds, prerequisites, the representation decision with its
++rejection list, the claims behind it *with status and framing*, required on-screen labels, and whether it can be
++produced. The plan ends with the capability blockers, naming the concepts they affect.
++
++Real output, `examples/dossiers/july_crisis.json` (a **schema demonstration** with placeholder sources):
++
++```
++Explanatory film: The July Crisis and the outbreak of the First World War (general, en)
++reading order: k1 > k6 > k2 > k3 > k4 > k5  | 6 beats, ~92s of 120s target
++b01 [chronology, difficulty 1, 10s] Sarajevo, 28 June 1914 -> timeline [BLOCKED]
++    takeaway: A single afternoon in Sarajevo started a five-week countdown.
++b04 [chronology, difficulty 2, 14s] The ultimatum and mobilisation -> timeline [BLOCKED]
++    claim (disputed, labeled): Russian mobilisation was read in Berlin as a decision for war.
++producibility blockers:
++  - scene_render_2d: discovered but not runnable: missing: entrypoint, playwright_module, numpy, pillow, chromium_browser, ffmpeg [concepts: k1, k6, k2, k3, k4, k5]
++  - speech_generation: unavailable: ... [concepts: k1, k6, k2, k3, k4, k5]
++=> BLOCKED: this plan cannot be produced on this machine as specified.
++```
++
++Full transcript: `docs/evidence/explain_compiler_2026-12-11.log`.
++
++---
++
++## 5. Tests
++
++26 new tests in `tests/test_explain.py`; suite total **88 passing**.
++
++| Area | Tests | Examples |
++|---|---|---|
++| epistemic gate | 11 | unsourced claim, disputed claim without framing, reconstruction claiming archival evidence, prerequisite cycle named in the error, runtime budget rejection, placeholder-source warning, strict-vs-tolerant parsing |
++| reading order | 2 | prerequisites before dependents, determinism across input order |
++| visual strategy | 6 | process prefers 3D cutaway, degraded fallback when unavailable, archive rejected without evidence, archive allowed with it, blocked reason names capabilities |
++| compiler | 7 | invalid dossier yields no beats, beats carry claim status/labels, producibility follows capability state, blockers name concepts, deterministic output, "no frame has been rendered" |
++
++---
++
++## 6. Limitations (explicit)
++
++1. **No research provider.** Nothing here searches the web, resolves citations or verifies a claim against a source.
++   A dossier is authored outside and this module only refuses to build films from bad ones. Requirement "research a
++   subject" is **not** implemented.
++2. **Nothing is rendered.** `producible` means capability state only.
++3. **The preference table is a heuristic**, not an aesthetic model. It encodes defensible defaults (a process is
++   clearer in cross-section than in prose) and is expected to be tuned against real editorial review.
++4. **No viewer-model, no attention prediction, no comprehension testing.** "Clear" is currently asserted by rule,
++   not measured.
++5. **No script/narration writing.** Beats carry takeaways, not prose; `speech_generation` is unbound.
++6. **No archival rights workflow.** The gate only refuses footage without archival evidence; it cannot clear rights.
++7. **Difficulty → seconds is a crude budget model** used to catch absurd plans, not to pace a real edit.
++
++---
++
++## 7. Next steps for the explainer system
++
++1. **Research provider adapter** (search + fetch + extraction) writing dossiers, with deduplication, claim
++   extraction and source-quality scoring. Every claim must survive a citation check before it reaches a dossier.
++2. **Turn beats into a real script** (narration timing, sentence-level emphasis) and bind speech generation.
++3. **Render the cheapest honest representation**: `animated_diagram` + `typography` through the existing
++   Chromium/`build_scene.py` path. This is the shortest route from a compiled plan to a playable explainer.
++4. **Comprehension check** — a beat-level "does this explain the idea without the viewer needing X?" rubric,
++   applied before render and again on the encoded output.
++5. **Archive acquisition with licence tracking**, feeding the `requires_evidence` rule with real material.
 diff --git a/docs/evidence/e2e_assembly_2026-12-11.log b/docs/evidence/e2e_assembly_2026-12-11.log
 new file mode 100644
 index 0000000..9fa3bed
@@ -366,6 +549,278 @@ index 0000000..9fa3bed
 +  - three_d_render: discovered but not runnable: blender executable not on PATH [shots: s01, s02, s03, s04, s05]
 +plan-to-capability coverage only. 'ready' means the engine has the capabilities, not that the film will be good, or that anything has been rendered or viewed.
 +coverage exit code: 1
+diff --git a/docs/evidence/explain_compiler_2026-12-11.log b/docs/evidence/explain_compiler_2026-12-11.log
+new file mode 100644
+index 0000000..31f10be
+--- /dev/null
++++ b/docs/evidence/explain_compiler_2026-12-11.log
+@@ -0,0 +1,45 @@
++# Explanation compiler evidence — 2026-12-11T15:46:41Z
++# subject: July Crisis demonstration dossier (placeholder sources, explicitly not research)
++
++$ python3 -m video_engine.cli explain examples/dossiers/july_crisis.json --root .
++Explanatory film: The July Crisis and the outbreak of the First World War (general, en)
++reading order: k1 > k6 > k2 > k3 > k4 > k5  | 6 beats, ~92s of 120s target
++b01 [chronology, difficulty 1, 10s] Sarajevo, 28 June 1914 -> timeline [BLOCKED]
++    takeaway: A single afternoon in Sarajevo started a five-week countdown.
++    why blocked: no viable candidate is runnable here: timeline[scene_render_2d]=discovered, archive_footage[archive_acquisition]=unavailable, typographic_statement[scene_render_2d]=discovered
++b02 [geography, difficulty 2, 14s] The street in Sarajevo -> geo_map [BLOCKED]
++    takeaway: Geography explains why the motorcade was exposed.
++    why blocked: no viable candidate is runnable here: geo_map[scene_render_2d]=discovered, animated_diagram[scene_render_2d]=discovered, typographic_statement[scene_render_2d]=discovered
++b03 [network, difficulty 3, 18s] The alliance system -> animated_diagram [BLOCKED]
++    takeaway: Every promise made a wider war more likely.
++    why blocked: no viable candidate is runnable here: animated_diagram[scene_render_2d]=discovered, three_d_cutaway[three_d_render]=discovered, typographic_statement[scene_render_2d]=discovered
++b04 [chronology, difficulty 2, 14s] The ultimatum and mobilisation -> timeline [BLOCKED]
++    takeaway: Eleven days of decisions, each narrowing the next.
++    claim (disputed, labeled): Russian mobilisation was read in Berlin as a decision for war.
++    why blocked: no viable candidate is runnable here: timeline[scene_render_2d]=discovered, typographic_statement[scene_render_2d]=discovered
++b05 [causal_chain, difficulty 4, 22s] How a local dispute became a world war -> animated_diagram [BLOCKED]
++    takeaway: No single decision caused the war; the system did.
++    claim (disputed, labeled): Russian mobilisation was read in Berlin as a decision for war.
++    why blocked: no viable candidate is runnable here: animated_diagram[scene_render_2d]=discovered, timeline[scene_render_2d]=discovered, typographic_statement[scene_render_2d]=discovered
++b06 [comparison, difficulty 2, 14s] The scale of it -> comparison_chart [BLOCKED]
++    takeaway: The numbers were beyond any pre-war plan.
++    why blocked: no viable candidate is runnable here: comparison_chart[scene_render_2d]=discovered, animated_diagram[scene_render_2d]=discovered, typographic_statement[scene_render_2d]=discovered
++warnings:
++  - source s1: placeholder domain - this dossier is a schema demonstration, not research
++  - source s1: rights are 'unknown' - do not use its imagery until cleared
++  - source s2: placeholder domain - this dossier is a schema demonstration, not research
++  - source s3: placeholder domain - this dossier is a schema demonstration, not research
++producibility blockers:
++  - media_encode: discovered but not runnable: ffmpeg not on PATH [concepts: -]
++  - media_inspect: discovered but not runnable: ffprobe and ffmpeg both missing [concepts: -]
++  - scene_render_2d: discovered but not runnable: missing: entrypoint, playwright_module, numpy, pillow, chromium_browser, ffmpeg [concepts: k1, k6, k2, k3, k4, k5]
++  - speech_generation: unavailable: studio/CURRENT_STATE.json: the synthesis backend binding is session-specific and not recoverable here [concepts: k1, k6, k2, k3, k4, k5]
++=> BLOCKED: this plan cannot be produced on this machine as specified.
++This is a compiled explanation plan. No frame has been rendered and no footage viewed or heard. 'producible' means every required capability is in the required state on this machine, nothing more.
++
++exit code: 1
++
++$ python3 -m unittest discover -s tests
++Ran 88 tests in 0.048s
++
++OK
+diff --git a/examples/dossiers/july_crisis.json b/examples/dossiers/july_crisis.json
+new file mode 100644
+index 0000000..524c7d4
+--- /dev/null
++++ b/examples/dossiers/july_crisis.json
+@@ -0,0 +1,215 @@
++{
++  "subject": "The July Crisis and the outbreak of the First World War",
++  "language": "en",
++  "audience": "general",
++  "target_seconds": 120,
++  "metadata": {
++    "purpose": "Schema demonstration for the explanation compiler. Sources are placeholders: replace every source with a verified citation before any production use.",
++    "status": "not researched, not rendered"
++  },
++  "sources": [
++    {
++      "id": "s1",
++      "title": "Placeholder reference A",
++      "publisher": "Example Reference Publisher",
++      "url": "https://example.org/july-crisis-a",
++      "accessed_at": "2026-12-11",
++      "kind": "reference",
++      "rights": "unknown"
++    },
++    {
++      "id": "s2",
++      "title": "Placeholder archive B",
++      "publisher": "Example Archive",
++      "url": "https://example.org/archive-b",
++      "accessed_at": "2026-12-11",
++      "kind": "archive",
++      "rights": "cleared"
++    },
++    {
++      "id": "s3",
++      "title": "Placeholder dataset C",
++      "publisher": "Example Data Institute",
++      "url": "https://example.org/data-c",
++      "accessed_at": "2026-12-11",
++      "kind": "dataset",
++      "rights": "cc-by"
++    }
++  ],
++  "claims": [
++    {
++      "id": "c1",
++      "text": "Archduke Franz Ferdinand was assassinated in Sarajevo on 28 June 1914.",
++      "status": "established",
++      "confidence": "high",
++      "source_ids": [
++        "s1",
++        "s2"
++      ],
++      "visual_evidence": true
++    },
++    {
++      "id": "c2",
++      "text": "Austria-Hungary issued an ultimatum to Serbia on 23 July 1914.",
++      "status": "established",
++      "confidence": "high",
++      "source_ids": [
++        "s1"
++      ]
++    },
++    {
++      "id": "c3",
++      "text": "Russian mobilisation was read in Berlin as a decision for war.",
++      "status": "disputed",
++      "confidence": "medium",
++      "source_ids": [
++        "s1"
++      ],
++      "framing": "Historians disagree: some emphasise mobilisation, others the Schlieffen Plan's timetable."
++    },
++    {
++      "id": "c4",
++      "text": "Germany declared war on Russia on 1 August 1914.",
++      "status": "established",
++      "confidence": "high",
++      "source_ids": [
++        "s1"
++      ]
++    },
++    {
++      "id": "c5",
++      "text": "Alliance obligations turned a regional dispute into a continental war.",
++      "status": "established",
++      "confidence": "high",
++      "source_ids": [
++        "s1"
++      ]
++    },
++    {
++      "id": "c6",
++      "text": "The street where the assassination happened, reconstructed in 3D.",
++      "status": "reconstructed",
++      "confidence": "medium",
++      "source_ids": [
++        "s2"
++      ],
++      "reconstruction_note": "Reconstruction from dated photographs; not archival footage."
++    }
++  ],
++  "concepts": [
++    {
++      "id": "k1",
++      "name": "Sarajevo, 28 June 1914",
++      "summary": "The assassination that started the countdown.",
++      "kind": "chronology",
++      "difficulty": 1,
++      "claim_ids": [
++        "c1"
++      ],
++      "takeaway": "A single afternoon in Sarajevo started a five-week countdown."
++    },
++    {
++      "id": "k2",
++      "name": "The alliance system",
++      "summary": "Two blocs, each obliged to mobilise.",
++      "kind": "network",
++      "difficulty": 3,
++      "prerequisite_ids": [
++        "k1"
++      ],
++      "claim_ids": [
++        "c5"
++      ],
++      "takeaway": "Every promise made a wider war more likely."
++    },
++    {
++      "id": "k3",
++      "name": "The ultimatum and mobilisation",
++      "summary": "23 July to 1 August, day by day.",
++      "kind": "chronology",
++      "difficulty": 2,
++      "prerequisite_ids": [
++        "k1",
++        "k2"
++      ],
++      "claim_ids": [
++        "c2",
++        "c3",
++        "c4"
++      ],
++      "takeaway": "Eleven days of decisions, each narrowing the next."
++    },
++    {
++      "id": "k4",
++      "name": "How a local dispute became a world war",
++      "summary": "The causal chain through alliances and timetables.",
++      "kind": "causal_chain",
++      "difficulty": 4,
++      "prerequisite_ids": [
++        "k2",
++        "k3"
++      ],
++      "claim_ids": [
++        "c5",
++        "c3",
++        "c4"
++      ],
++      "takeaway": "No single decision caused the war; the system did."
++    },
++    {
++      "id": "k5",
++      "name": "The scale of it",
++      "summary": "Mobilised men and casualties in the first months.",
++      "kind": "comparison",
++      "difficulty": 2,
++      "prerequisite_ids": [
++        "k4"
++      ],
++      "claim_ids": [
++        "c5"
++      ],
++      "takeaway": "The numbers were beyond any pre-war plan."
++    },
++    {
++      "id": "k6",
++      "name": "The street in Sarajevo",
++      "summary": "Reconstructing the physical space of the assassination.",
++      "kind": "geography",
++      "difficulty": 2,
++      "prerequisite_ids": [
++        "k1"
++      ],
++      "claim_ids": [
++        "c6"
++      ],
++      "takeaway": "Geography explains why the motorcade was exposed."
++    }
++  ],
++  "edges": [
++    {
++      "cause_id": "k1",
++      "effect_id": "k3",
++      "mechanism": "ultimatum",
++      "claim_ids": [
++        "c2"
++      ]
++    },
++    {
++      "cause_id": "k2",
++      "effect_id": "k4",
++      "mechanism": "alliance obligations",
++      "claim_ids": [
++        "c5"
++      ]
++    },
++    {
++      "cause_id": "k3",
++      "effect_id": "k4",
++      "mechanism": "mobilisation timetables",
++      "claim_ids": [
++        "c3",
++        "c4"
++      ]
++    }
++  ]
++}
 diff --git a/examples/jobs/adam_10s.json b/examples/jobs/adam_10s.json
 new file mode 100644
 index 0000000..7430e18
@@ -750,6 +1205,273 @@ index 0000000..01bc2d1
 +        payload = printed.call_args.args[0]
 +        for key in ("available", "ffmpeg", "ffprobe", "targets"):
 +            self.assertIn(key, payload)
++
++
++if __name__ == "__main__":
++    unittest.main()
+diff --git a/tests/test_explain.py b/tests/test_explain.py
+new file mode 100644
+index 0000000..17de36b
+--- /dev/null
++++ b/tests/test_explain.py
+@@ -0,0 +1,261 @@
++import json
++import unittest
++
++from video_engine.capabilities import Capability, CapabilityBook
++from video_engine.explain import (
++    CausalEdge,
++    Claim,
++    Concept,
++    Dossier,
++    REPRESENTATIONS,
++    Source,
++    choose_representation,
++    compile_explanation,
++    explain_plan,
++    topological_order,
++    validate_dossier,
++)
++
++
++def source(source_id="s1", kind="reference", rights="cleared", url=None):
++    return Source(
++        id=source_id,
++        title="t",
++        publisher="p",
++        url=url or f"https://archive.example.net/{source_id}",
++        accessed_at="2026-12-11",
++        kind=kind,
++        rights=rights,
++    )
++
++
++def claim(claim_id="c1", status="established", **kwargs):
++    return Claim(id=claim_id, text="a claim", status=status, source_ids=["s1"], **kwargs)
++
++
++def concept(concept_id="k1", kind="process", **kwargs):
++    kwargs.setdefault("claim_ids", ["c1"])
++    kwargs.setdefault("takeaway", "a takeaway")
++    kwargs.setdefault("difficulty", 2)
++    return Concept(id=concept_id, name=concept_id, summary="s", kind=kind, **kwargs)
++
++
++def dossier(**overrides):
++    base = dict(
++        subject="test subject",
++        concepts=[concept()],
++        claims=[claim()],
++        sources=[source()],
++        edges=[],
++        target_seconds=60.0,
++    )
++    base.update(overrides)
++    return Dossier(**base)
++
++
++class DossierValidationTests(unittest.TestCase):
++    def test_valid_dossier_passes(self):
++        report = validate_dossier(dossier())
++        self.assertTrue(report.ok, report.errors)
++
++    def test_claim_without_source_is_an_error(self):
++        report = validate_dossier(dossier(claims=[Claim(id="c1", text="x")]))
++        self.assertTrue(any("no sources" in error for error in report.errors))
++
++    def test_disputed_claim_needs_framing(self):
++        report = validate_dossier(dossier(claims=[claim(status="disputed")]))
++        self.assertTrue(any("framing" in error for error in report.errors))
++        # with framing it passes
++        ok = validate_dossier(dossier(claims=[claim(status="disputed", framing="Historians disagree.")]))
++        self.assertTrue(ok.ok, ok.errors)
++
++    def test_reconstruction_cannot_claim_archival_evidence(self):
++        report = validate_dossier(
++            dossier(claims=[claim(status="reconstructed", reconstruction_note="from photos", visual_evidence=True)])
++        )
++        self.assertTrue(any("cannot claim archival" in error for error in report.errors))
++
++    def test_reconstruction_needs_a_note(self):
++        report = validate_dossier(dossier(claims=[claim(status="reconstructed")]))
++        self.assertTrue(any("reconstruction_note" in error for error in report.errors))
++
++    def test_unknown_prerequisite_and_claim_are_errors(self):
++        report = validate_dossier(
++            dossier(concepts=[concept(prerequisite_ids=["nope"], claim_ids=["ghost"])])
++        )
++        self.assertTrue(any("unknown prerequisite" in error for error in report.errors))
++        self.assertTrue(any("unknown claim" in error for error in report.errors))
++
++    def test_prerequisite_cycle_is_reported_with_the_cycle(self):
++        a = concept("a", prerequisite_ids=["b"])
++        b = concept("b", prerequisite_ids=["a"])
++        report = validate_dossier(dossier(concepts=[a, b]))
++        self.assertTrue(any("cycle" in error for error in report.errors))
++        self.assertIn("a -> b -> a", " ".join(report.errors))
++
++    def test_runtime_budget_rejects_an_impossible_plan(self):
++        many = [concept(f"k{i}", difficulty=5) for i in range(8)]
++        report = validate_dossier(dossier(concepts=many, target_seconds=60.0))
++        self.assertTrue(any("concepts need" in error for error in report.errors))
++
++    def test_placeholder_sources_warn(self):
++        report = validate_dossier(dossier(sources=[source(url="https://example.org/x")]))
++        self.assertTrue(any("placeholder" in warning for warning in report.warnings))
++
++    def test_cause_after_effect_warns(self):
++        a = concept("a", kind="causal_chain")
++        b = concept("b", kind="chronology", prerequisite_ids=["a"])
++        report = validate_dossier(dossier(concepts=[a, b], edges=[CausalEdge("b", "a")]))
++        self.assertTrue(any("after its effect" in warning for warning in report.warnings))
++
++    def test_unknown_fields_are_tolerated_but_strict_mode_refuses(self):
++        raw = {"subject": "s", "concepts": [{"id": "k", "name": "n", "summary": "s", "colour": "red"}]}
++        parsed = Dossier.from_dict(raw)
++        self.assertEqual(parsed.metadata["unrecognised_fields"]["concept:k"], ["colour"])
++        with self.assertRaises(Exception):
++            Dossier.from_dict({"subject": "s", "concepts": [{"id": "k", "name": "n", "summary": "s", "colour": "red"}]},
++                              strict=True)
++
++
++class OrderingTests(unittest.TestCase):
++    def test_prerequisites_come_first_and_ties_break_deterministically(self):
++        hard = Concept(id="hard", name="h", summary="s", difficulty=5, claim_ids=["c1"])
++        easy = Concept(id="easy", name="e", summary="s", difficulty=1, claim_ids=["c1"], prerequisite_ids=["hard"])
++        tie_b = Concept(id="b", name="b", summary="s", difficulty=2, claim_ids=["c1"])
++        tie_a = Concept(id="a", name="a", summary="s", difficulty=2, claim_ids=["c1"])
++        order, cycle = topological_order(dossier(concepts=[easy, hard, tie_b, tie_a]))
++        self.assertIsNone(cycle)
++        self.assertEqual(order, ["a", "b", "hard", "easy"])
++        self.assertLess(order.index("hard"), order.index("easy"))  # prerequisite precedes dependent
++
++    def test_order_is_stable_across_calls(self):
++        items = [concept("x"), concept("y"), concept("z")]
++        first, _ = topological_order(dossier(concepts=items))
++        second, _ = topological_order(dossier(concepts=list(reversed(items))))
++        self.assertEqual(first, second)
++
++
++class RepresentationTests(unittest.TestCase):
++    def book(self, *runnable):
++        book = CapabilityBook(".")
++        for name in ("three_d_render", "scene_render_2d", "archive_acquisition",
++                     "character_animation", "generative_image_provider", "speech_generation"):
++            book.define(Capability(name=name, status="runnable", evidence={"probe": {"ok": True}}))
++        for name in book.capabilities:
++            if name not in runnable:
++                book.set_status(name, "unavailable", source="probe")
++        return book
++
++    def test_process_prefers_3d_cutaway(self):
++        choice = choose_representation(concept(kind="process"), dossier(), self.book("three_d_render"))
++        self.assertEqual(choice.intended, "three_d_cutaway")
++        self.assertEqual(choice.chosen, "three_d_cutaway")
++        self.assertTrue(choice.available)
++        self.assertFalse(choice.degraded)
++
++    def test_falls_back_when_the_best_representation_is_unavailable(self):
++        choice = choose_representation(concept(kind="process"), dossier(), self.book("scene_render_2d"))
++        self.assertEqual(choice.intended, "three_d_cutaway")
++        self.assertEqual(choice.chosen, "animated_diagram")
++        self.assertTrue(choice.degraded)
++        self.assertTrue(choice.available)
++        self.assertTrue(any("three_d_render" in item["reason"] for item in choice.rejected))
++
++    def test_archive_is_rejected_without_archival_evidence(self):
++        """A film must not invent footage for something with no archive source."""
++        choice = choose_representation(concept(kind="actor"), dossier(), self.book("scene_render_2d"))
++        rejected = {item["representation"] for item in choice.rejected}
++        self.assertIn("portrait_photograph", rejected)
++        self.assertIn("archive_footage", rejected)
++        self.assertTrue(any("fabricate" in item["reason"] for item in choice.rejected))
++
++    def test_archive_is_allowed_with_a_backed_archive_source(self):
++        backed = dossier(
++            sources=[source("s1", kind="archive")],
++            claims=[claim(visual_evidence=True)],
++        )
++        choice = choose_representation(concept(kind="actor"), backed, self.book("archive_acquisition"))
++        self.assertEqual(choice.intended, "portrait_photograph")
++        self.assertEqual(choice.chosen, "portrait_photograph")
++        self.assertTrue(choice.available)
++
++    def test_blocked_when_nothing_is_runnable(self):
++        choice = choose_representation(concept(kind="process"), dossier(), self.book())
++        self.assertFalse(choice.available)
++        self.assertIn("no viable candidate is runnable", choice.blocked_reason)
++        self.assertIn("three_d_render", choice.blocked_reason)
++
++    def test_every_representation_has_a_known_capability(self):
++        book = self.book()
++        for name, representation in REPRESENTATIONS.items():
++            self.assertIn(representation.capability, book.capabilities, name)
++
++
++class CompilerTests(unittest.TestCase):
++    def rich_dossier(self):
++        return dossier(
++            subject="how a dam works",
++            concepts=[
++                Concept(id="k1", name="Water pressure", summary="s", kind="process", difficulty=2,
++                        claim_ids=["c1"], takeaway="Depth creates pressure."),
++                Concept(id="k2", name="Turbine", summary="s", kind="structure", difficulty=3,
++                        prerequisite_ids=["k1"], claim_ids=["c1"], takeaway="Pressure spins the blades."),
++            ],
++            target_seconds=60.0,
++        )
++
++    def fully_runnable_book(self):
++        book = CapabilityBook(".")
++        for name in ("three_d_render", "scene_render_2d", "media_encode", "media_inspect", "speech_generation"):
++            book.define(Capability(name=name, status="runnable", evidence={"probe": {"ok": True}}))
++        return book
++
++    def test_invalid_dossier_produces_no_beats_and_explains_why(self):
++        broken = dossier(claims=[Claim(id="c1", text="unsourced")])
++        plan = compile_explanation(broken, self.fully_runnable_book())
++        self.assertFalse(plan.valid)
++        self.assertEqual(plan.beats, [])
++        self.assertTrue(plan.blockers)
++        self.assertIn("DOSSIER REJECTED", explain_plan(plan))
++
++    def test_beats_follow_reading_order_and_carry_their_claims(self):
++        plan = compile_explanation(self.rich_dossier(), self.fully_runnable_book())
++        self.assertTrue(plan.valid, plan.validation)
++        self.assertEqual([beat.concept_id for beat in plan.beats], ["k1", "k2"])
++        self.assertEqual(plan.beats[0].id, "b01")
++        self.assertEqual(plan.beats[0].claims[0]["status"], "established")
++
++    def test_illustrations_require_an_on_screen_label(self):
++        plan = compile_explanation(self.rich_dossier(), self.fully_runnable_book())
++        self.assertTrue(any("Illustration" in label for label in plan.beats[0].labels_required))
++
++    def test_producible_only_when_every_capability_is_ready(self):
++        plan = compile_explanation(self.rich_dossier(), self.fully_runnable_book())
++        self.assertTrue(plan.producible, plan.blockers)
++        starved = CapabilityBook(".")
++        starved.define(Capability(name="three_d_render", status="unavailable"))
++        plan = compile_explanation(self.rich_dossier(), starved)
++        self.assertFalse(plan.producible)
++        names = {blocker["capability"] for blocker in plan.blockers}
++        self.assertIn("three_d_render", names)
++        self.assertIn("speech_generation", names)
++
++    def test_blockers_name_the_concepts_they_affect(self):
++        starved = CapabilityBook(".")
++        plan = compile_explanation(self.rich_dossier(), starved)
++        blocker = next(b for b in plan.blockers if b["capability"] == "three_d_render")
++        self.assertEqual(blocker["shots"], ["k1", "k2"])
++
++    def test_compilation_is_deterministic(self):
++        first = compile_explanation(self.rich_dossier(), self.fully_runnable_book()).to_dict()
++        second = compile_explanation(self.rich_dossier(), self.fully_runnable_book()).to_dict()
++        self.assertEqual(json.dumps(first, sort_keys=True), json.dumps(second, sort_keys=True))
++
++    def test_plan_never_claims_a_render_happened(self):
++        plan = compile_explanation(self.rich_dossier(), self.fully_runnable_book())
++        text = explain_plan(plan).lower()
++        self.assertIn("no frame has been rendered", text)
 +
 +
 +if __name__ == "__main__":
@@ -1267,10 +1989,10 @@ index 0000000..2292f19
 +fi
 +echo "next: export PATH=\"$DEST:\$PATH\" && python3 -m video_engine.cli capabilities"
 diff --git a/video_engine/README.md b/video_engine/README.md
-index 601d0ec..16f4645 100644
+index 601d0ec..421d540 100644
 --- a/video_engine/README.md
 +++ b/video_engine/README.md
-@@ -5,12 +5,37 @@ This package is the deterministic execution boundary between Arena's AI director
+@@ -5,12 +5,50 @@ This package is the deterministic execution boundary between Arena's AI director
  ## First commands
  
  ```bash
@@ -1284,6 +2006,8 @@ index 601d0ec..16f4645 100644
 +python3 -m video_engine.cli validate path/to/job.json
 +python3 -m video_engine.cli validate path/to/job.json --strict   # continuity + capability coverage
 +python3 -m video_engine.cli coverage path/to/job.json  # can this plan actually be produced?
++python3 -m video_engine.cli explain path/to/dossier.json      # research dossier -> ordered explanation plan
++python3 -m video_engine.cli explain path/to/dossier.json --json --save plan.json
 +python3 -m video_engine.cli qc path/to/final.mp4
 +python3 -m unittest discover -s tests -v
  ```
@@ -1309,10 +2033,21 @@ index 601d0ec..16f4645 100644
 +choreography, mechanical simulation, speech/music, archive and generative providers, semantic review and auto-repair
 +are `unavailable` with recorded reasons. No capability is `quality_verified`.
 +
++## Explainer pipeline
++
++`video_engine/explain/` compiles a research dossier (sources, claims, concepts, causal edges) into an ordered
++explanation plan. It enforces two gates: an **epistemic** one (unsourced claims, unlabelled disputes, reconstructions
++posing as archive all fail) and a **productional** one (does a runnable representation exist for each idea?). Every
++beat carries the claims behind it with their status, the representation chosen, whether it degraded, and the labels
++the film must show. See `docs/EXPLAINER_SYSTEM_2026-12-11.md`.
++
++Not implemented there: web research, citation verification, narration writing, and rendering. The compiler refuses
++bad dossiers; it does not produce good ones.
++
  ## Directing principle
  
  The unit of planning is the story beat, not the sentence and not the shot. The director interprets every line, identifies the viewer takeaway and causal relationships, then selects the medium that best communicates the idea. Several sentences may form one beat; a single complex sentence may need multiple shots. Shot transitions explicitly carry continuity state so visual evidence can flow from one scene into another.
-@@ -19,7 +44,11 @@ The unit of planning is the story beat, not the sentence and not the shot. The d
+@@ -19,7 +57,11 @@ The unit of planning is the story beat, not the sentence and not the shot. The d
  
  Implemented here: typed job/shot models, structured plan normalization, shot graph and continuity validation, safe subprocess invocation, FFmpeg assembly/metadata inspection, CLI and unit tests.
  
@@ -2061,10 +2796,10 @@ index 0000000..f9867f1
 +        )
 +    return book
 diff --git a/video_engine/cli.py b/video_engine/cli.py
-index d54a970..acf3e20 100644
+index d54a970..9f00e93 100644
 --- a/video_engine/cli.py
 +++ b/video_engine/cli.py
-@@ -1,21 +1,147 @@
+@@ -1,21 +1,175 @@
 -"""Small CLI for validating a director-authored production job."""
 -import argparse, json
 -from .models import ProductionJob
@@ -2152,6 +2887,13 @@ index d54a970..acf3e20 100644
 +
 +    qc = sub.add_parser("qc", help="inspect an encoded delivery")
 +    qc.add_argument("video")
++
++    explain = sub.add_parser("explain", help="compile a research dossier into an ordered explanation plan")
++    explain.add_argument("dossier")
++    explain.add_argument("--root", default=".")
++    explain.add_argument("--minimum", default="runnable")
++    explain.add_argument("--json", action="store_true")
++    explain.add_argument("--save", default=None, help="write the compiled plan as JSON")
 +    return parser
 +
 +
@@ -2218,6 +2960,27 @@ index d54a970..acf3e20 100644
 +            print(explain(result))
 +        return 1 if result["status"] != "ready" else 0
 +
++    if args.command == "explain":
++        from .explain import Dossier, DossierError, compile_explanation, explain_plan
++
++        try:
++            dossier = Dossier.load(args.dossier)
++        except (DossierError, OSError) as error:
++            print(json.dumps({"status": "unreadable", "error": str(error)}, indent=2))
++            return 2
++        book = _book(args)
++        plan = compile_explanation(dossier, book, minimum=args.minimum)
++        if args.save:
++            from pathlib import Path
++
++            Path(args.save).parent.mkdir(parents=True, exist_ok=True)
++            Path(args.save).write_text(json.dumps(plan.to_dict(), indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
++        if args.json:
++            print(json.dumps(plan.to_dict(), indent=2, ensure_ascii=False))
++        else:
++            print(explain_plan(plan))
++        return 0 if (plan.valid and plan.producible) else 1
++
 +    if args.command == "qc":
          from .qc import inspect_delivery
 -        result=inspect_delivery(args.video); print(json.dumps(result,indent=2)); raise SystemExit(result["status"]!="pass")
@@ -2272,6 +3035,908 @@ index 36b6156..86e8c83 100644
      @staticmethod
      def directing_instructions() -> str:
          return """For every sentence/claim, infer viewer takeaway and choose the visual medium that best explains it. """ \
+diff --git a/video_engine/explain/__init__.py b/video_engine/explain/__init__.py
+new file mode 100644
+index 0000000..9e21b06
+--- /dev/null
++++ b/video_engine/explain/__init__.py
+@@ -0,0 +1,32 @@
++"""Visual explanation intelligence: research dossier -> verified explanation plan."""
++from .dossier import (
++    CausalEdge,
++    Claim,
++    Concept,
++    Dossier,
++    DossierError,
++    Source,
++    ValidationReport,
++    topological_order,
++    validate_dossier,
++)
++from .strategy import REPRESENTATIONS, RepresentationChoice, choose_representation
++from .compiler import ExplanationPlan, compile_explanation, explain_plan
++
++__all__ = [
++    "CausalEdge",
++    "Claim",
++    "Concept",
++    "Dossier",
++    "DossierError",
++    "Source",
++    "ValidationReport",
++    "topological_order",
++    "validate_dossier",
++    "REPRESENTATIONS",
++    "RepresentationChoice",
++    "choose_representation",
++    "ExplanationPlan",
++    "compile_explanation",
++    "explain_plan",
++]
+diff --git a/video_engine/explain/compiler.py b/video_engine/explain/compiler.py
+new file mode 100644
+index 0000000..7731d00
+--- /dev/null
++++ b/video_engine/explain/compiler.py
+@@ -0,0 +1,233 @@
++"""Compile a validated dossier into an explanation plan the engine can test.
++
++Order of operations — each step can refuse:
++
++1. ``validate_dossier``: is the research fit to build a film from?
++2. ``topological_order``: what must the viewer understand first?
++3. ``choose_representation``: what is the best honest visual for each idea?
++4. ``planning.assess``: can this engine actually render it here and now?
++
++A compiled plan is a *plan*: it states the intended film, the evidence behind
++every claim, which parts are illustration, and which parts are blocked. It never
++claims that anything has been rendered or viewed.
++"""
++from __future__ import annotations
++
++from dataclasses import asdict, dataclass, field
++from typing import Any
++
++from ..capabilities import CapabilityBook
++from ..models import ProductionJob
++from ..planning import assess
++from .dossier import Dossier, topological_order, validate_dossier
++from .strategy import RepresentationChoice, choose_representation
++
++
++@dataclass
++class Beat:
++    index: int
++    id: str
++    concept_id: str
++    title: str
++    takeaway: str
++    kind: str
++    difficulty: int
++    seconds: float
++    prerequisites: list[str]
++    representation: dict[str, Any]
++    claims: list[dict[str, Any]]
++    labels_required: list[str] = field(default_factory=list)
++    narrative_role: str = "explain"
++
++    def to_dict(self) -> dict[str, Any]:
++        return asdict(self)
++
++
++@dataclass
++class ExplanationPlan:
++    subject: str
++    language: str
++    audience: str
++    minimum: str
++    valid: bool
++    validation: dict[str, Any]
++    order: list[str]
++    beats: list[Beat]
++    total_seconds: float
++    target_seconds: float
++    producible: bool
++    blockers: list[dict[str, Any]]
++    capabilities: dict[str, str] = field(default_factory=dict)
++    review_limit: str = (
++        "This is a compiled explanation plan. No frame has been rendered and no footage viewed or heard. "
++        "'producible' means every required capability is in the required state on this machine, nothing more."
++    )
++
++    def to_dict(self) -> dict[str, Any]:
++        payload = asdict(self)
++        payload["beats"] = [beat.to_dict() for beat in self.beats]
++        return payload
++
++
++def _claim_view(dossier: Dossier, claim_ids: list[str]) -> list[dict[str, Any]]:
++    view = []
++    for claim_id in claim_ids:
++        claim = dossier.claim(claim_id)
++        if claim is None:
++            view.append({"id": claim_id, "text": "(missing claim)", "status": "unknown", "framing": ""})
++            continue
++        view.append({
++            "id": claim.id,
++            "text": claim.text,
++            "status": claim.status,
++            "framing": claim.framing,
++            "label_required": claim.must_label() and bool(claim.framing),
++            "sources": list(claim.source_ids),
++        })
++    return view
++
++
++def compile_explanation(
++    dossier: Dossier,
++    book: CapabilityBook,
++    *,
++    minimum: str = "runnable",
++) -> ExplanationPlan:
++    """Build the ordered explanation plan, or explain why it cannot be built."""
++    report = validate_dossier(dossier)
++    capabilities = {name: book.get(name).status for name in book.capabilities}
++
++    if not report.ok:
++        return ExplanationPlan(
++            subject=dossier.subject,
++            language=dossier.language,
++            audience=dossier.audience,
++            minimum=minimum,
++            valid=False,
++            validation=report.to_dict(),
++            order=[],
++            beats=[],
++            total_seconds=0.0,
++            target_seconds=dossier.target_seconds,
++            producible=False,
++            blockers=[{"capability": "dossier", "status": "invalid", "reason": error, "shots": []}
++                      for error in report.errors],
++            capabilities=capabilities,
++        )
++
++    order, cycle = topological_order(dossier)
++    if cycle:  # defensive: validate_dossier already rejected cycles
++        raise ValueError(f"prerequisite cycle: {' -> '.join(cycle)}")
++
++    beats: list[Beat] = []
++    shots: list[dict[str, Any]] = []
++    for index, concept_id in enumerate(order, start=1):
++        concept = dossier.concept(concept_id)
++        assert concept is not None
++        choice: RepresentationChoice = choose_representation(concept, dossier, book, minimum=minimum)
++        labels: list[str] = []
++        if choice.chosen and choice.chosen in {"three_d_cutaway", "three_d_assembly", "generated_illustration"}:
++            labels.append("Illustration - reconstructed, not archival footage")
++        if choice.chosen == "character_scene":
++            labels.append("Dramatic reconstruction - not archival footage")
++
++        beats.append(
++            Beat(
++                index=index,
++                id=f"b{index:02d}",
++                concept_id=concept.id,
++                title=concept.name,
++                takeaway=concept.takeaway or concept.summary,
++                kind=concept.kind,
++                difficulty=int(concept.difficulty),
++                seconds=concept.seconds_needed(),
++                prerequisites=list(concept.prerequisite_ids),
++                representation=choice.to_dict(),
++                claims=_claim_view(dossier, concept.claim_ids),
++                labels_required=labels,
++            )
++        )
++        shots.append(
++            {
++                "id": concept.id,
++                "beat_id": f"b{index:02d}",
++                "purpose": concept.takeaway or concept.name,
++                "medium": choice.medium or "typography",
++                "scene_id": f"{dossier.subject}:{concept.id}"[:120],
++                "actions": [],
++                "audio_cues": [{"kind": "narration"}],
++                "estimated_seconds": concept.seconds_needed(),
++            }
++        )
++
++    job = ProductionJob.from_dict({
++        "job_id": f"explain:{dossier.subject}"[:80],
++        "title": dossier.subject,
++        "language": dossier.language,
++        "shots": shots,
++    })
++    result = assess(job, book, minimum=minimum, include_delivery=True)
++
++    return ExplanationPlan(
++        subject=dossier.subject,
++        language=dossier.language,
++        audience=dossier.audience,
++        minimum=minimum,
++        valid=True,
++        validation=report.to_dict(),
++        order=order,
++        beats=beats,
++        total_seconds=sum(beat.seconds for beat in beats),
++        target_seconds=dossier.target_seconds,
++        producible=result["status"] == "ready",
++        blockers=result["blockers"],
++        capabilities=capabilities,
++    )
++
++
++def explain_plan(plan: ExplanationPlan) -> str:
++    """Render a compiled plan as text a producer can act on."""
++    lines: list[str] = [f"Explanatory film: {plan.subject} ({plan.audience}, {plan.language})"]
++    if not plan.valid:
++        lines.append("DOSSIER REJECTED:")
++        lines.extend(f"  - {error}" for error in plan.validation.get("errors", []))
++        return "\n".join(lines)
++
++    lines.append(
++        f"reading order: {' > '.join(plan.order)}  "
++        f"| {len(plan.beats)} beats, ~{plan.total_seconds:.0f}s of {plan.target_seconds:.0f}s target"
++    )
++    for beat in plan.beats:
++        representation = beat.representation
++        state = "OK" if representation.get("available") else "BLOCKED"
++        fallback = ""
++        if representation.get("degraded"):
++            fallback = f" (degraded from {representation['intended']})"
++        lines.append(
++            f"{beat.id} [{beat.kind}, difficulty {beat.difficulty}, {beat.seconds:.0f}s] "
++            f"{beat.title} -> {representation.get('chosen') or 'none'} [{state}]{fallback}"
++        )
++        lines.append(f"    takeaway: {beat.takeaway}")
++        unlabelled = [claim for claim in beat.claims if claim["status"] in ("disputed", "uncertain")]
++        for claim in unlabelled:
++            flag = "labeled" if claim["label_required"] else "UNLABELED"
++            lines.append(f"    claim ({claim['status']}, {flag}): {claim['text']}")
++        for label in beat.labels_required:
++            lines.append(f"    on-screen label: {label}")
++        if representation.get("blocked_reason"):
++            lines.append(f"    why blocked: {representation['blocked_reason']}")
++
++    warnings = plan.validation.get("warnings", [])
++    if warnings:
++        lines.append("warnings:")
++        lines.extend(f"  - {warning}" for warning in warnings)
++    if plan.blockers:
++        lines.append("producibility blockers:")
++        for blocker in plan.blockers:
++            shots = ", ".join(blocker.get("shots") or []) or "-"
++            lines.append(f"  - {blocker['capability']}: {blocker['reason']} [concepts: {shots}]")
++        lines.append("=> BLOCKED: this plan cannot be produced on this machine as specified.")
++    else:
++        lines.append("=> every represented idea maps to a capability at the required state")
++    lines.append(plan.review_limit)
++    return "\n".join(lines)
+diff --git a/video_engine/explain/dossier.py b/video_engine/explain/dossier.py
+new file mode 100644
+index 0000000..9356f27
+--- /dev/null
++++ b/video_engine/explain/dossier.py
+@@ -0,0 +1,382 @@
++"""Research dossier: what the engine is allowed to claim *before* it visualises.
++
++A cinematic explainer fails for two different reasons, and they need different
++gates:
++
++1. **Epistemic** — the film states something that is not established, or
++   presents a reconstruction as archive. That is caught here: every claim needs
++   a source, disputed claims need explicit framing, reconstructions are labelled
++   and can never be cited as evidence.
++2. **Productional** — the film promises a visual language the engine cannot
++   render. That is caught by ``video_engine.planning`` after compiling a plan.
++
++This module owns (1). It is deliberately data-only: it does not research
++anything and it does not invent sources. A research layer (LLM + web provider,
++or a human) fills the dossier; this code decides whether the dossier is fit to
++build a film from.
++"""
++from __future__ import annotations
++
++import json
++from collections import defaultdict
++from dataclasses import asdict, dataclass, field
++from typing import Any, Iterable
++
++#: How a claim may be presented in the film.
++CLAIM_STATUSES = ("established", "disputed", "uncertain", "reconstructed", "editorial")
++#: Statuses that must never be narrated as plain fact.
++NON_FACTUAL = ("disputed", "uncertain", "reconstructed", "editorial")
++
++CONCEPT_KINDS = (
++    "process",       # something works step by step (how a reactor cools itself)
++    "structure",     # anatomy of a thing (layers of the atmosphere, a cell)
++    "causal_chain",  # A caused B caused C (the July Crisis)
++    "comparison",    # scale/contrast between things (GDP, casualties, speed)
++    "magnitude",     # a single number that must be felt
++    "geography",     # where it happened
++    "chronology",    # when it happened, in order
++    "network",       # many nodes and links (the internet, trade, alliances)
++    "actor",         # a person or organisation and their decisions
++    "abstract",      # a quantity or relation with no physical form (inflation)
++)
++
++
++class DossierError(ValueError):
++    """Raised when a dossier cannot be parsed at all."""
++
++
++@dataclass
++class Source:
++    id: str
++    title: str
++    publisher: str
++    url: str
++    accessed_at: str
++    published_at: str = ""
++    rights: str = "unknown"
++    kind: str = "reference"  # reference | archive | dataset | interview
++    excerpt: str = ""
++
++    def to_dict(self) -> dict[str, Any]:
++        return asdict(self)
++
++
++@dataclass
++class Claim:
++    """A single statement the film may make."""
++
++    id: str
++    text: str
++    status: str = "established"
++    source_ids: list[str] = field(default_factory=list)
++    confidence: str = "medium"  # high | medium | low | unverified
++    framing: str = ""           # required when status is not 'established'
++    reconstruction_note: str = ""  # required when status == 'reconstructed'
++    visual_evidence: bool = False  # True only if a source contains usable imagery
++
++    def must_label(self) -> bool:
++        return self.status in NON_FACTUAL
++
++
++@dataclass
++class Concept:
++    """Something the viewer must understand; the unit of explanation."""
++
++    id: str
++    name: str
++    summary: str
++    kind: str = "process"
++    difficulty: int = 2          # 1 (trivial) .. 5 (needs scaffolding)
++    prerequisite_ids: list[str] = field(default_factory=list)
++    claim_ids: list[str] = field(default_factory=list)
++    takeaway: str = ""
++    must_not_simplify_beyond: str = ""
++
++    def seconds_needed(self) -> float:
++        """Rough screen time: harder ideas need more room to land."""
++        return 6.0 + 4.0 * max(1, min(5, int(self.difficulty)))
++
++
++@dataclass
++class CausalEdge:
++    cause_id: str
++    effect_id: str
++    mechanism: str = ""
++    claim_ids: list[str] = field(default_factory=list)
++
++
++@dataclass
++class Dossier:
++    subject: str
++    concepts: list[Concept] = field(default_factory=list)
++    claims: list[Claim] = field(default_factory=list)
++    sources: list[Source] = field(default_factory=list)
++    edges: list[CausalEdge] = field(default_factory=list)
++    language: str = "en"
++    audience: str = "general"
++    target_seconds: float = 600.0
++    metadata: dict[str, Any] = field(default_factory=dict)
++
++    # ------------------------------------------------------------------ io
++    @classmethod
++    def from_dict(cls, raw: dict[str, Any], *, strict: bool = False) -> "Dossier":
++        if not isinstance(raw, dict):
++            raise DossierError("dossier must be a JSON object")
++        if not raw.get("subject"):
++            raise DossierError("dossier requires 'subject'")
++
++        def build(model, payload, context):
++            known = {f.name for f in model.__dataclass_fields__.values()}
++            extra = sorted(set(payload) - known)
++            if extra:
++                if strict:
++                    raise DossierError(f"{context}: unknown field(s) {extra}")
++                raw.setdefault("metadata", {}).setdefault("unrecognised_fields", {})[context] = extra
++            try:
++                return model(**{k: v for k, v in payload.items() if k in known})
++            except TypeError as error:
++                raise DossierError(f"{context}: {error}") from error
++
++        return cls(
++            subject=raw["subject"],
++            concepts=[build(Concept, item, f"concept:{item.get('id', '?')}") for item in raw.get("concepts", [])],
++            claims=[build(Claim, item, f"claim:{item.get('id', '?')}") for item in raw.get("claims", [])],
++            sources=[build(Source, item, f"source:{item.get('id', '?')}") for item in raw.get("sources", [])],
++            edges=[build(CausalEdge, item, f"edge:{item.get('cause_id', '?')}") for item in raw.get("edges", [])],
++            language=raw.get("language", "en"),
++            audience=raw.get("audience", "general"),
++            target_seconds=float(raw.get("target_seconds", 600.0)),
++            metadata=raw.get("metadata", {}) or {},
++        )
++
++    @classmethod
++    def load(cls, path: str, *, strict: bool = False) -> "Dossier":
++        with open(path, encoding="utf-8") as handle:
++            return cls.from_dict(json.load(handle), strict=strict)
++
++    def save(self, path: str) -> None:
++        with open(path, "w", encoding="utf-8") as handle:
++            json.dump(self.to_dict(), handle, ensure_ascii=False, indent=2)
++
++    def to_dict(self) -> dict[str, Any]:
++        return {
++            "subject": self.subject,
++            "language": self.language,
++            "audience": self.audience,
++            "target_seconds": self.target_seconds,
++            "concepts": [asdict(item) for item in self.concepts],
++            "claims": [asdict(item) for item in self.claims],
++            "sources": [asdict(item) for item in self.sources],
++            "edges": [asdict(item) for item in self.edges],
++            "metadata": self.metadata,
++        }
++
++    # ------------------------------------------------------------- lookups
++    def concept(self, concept_id: str) -> Concept | None:
++        return next((item for item in self.concepts if item.id == concept_id), None)
++
++    def claim(self, claim_id: str) -> Claim | None:
++        return next((item for item in self.claims if item.id == claim_id), None)
++
++
++# ---------------------------------------------------------------------------
++# validation
++# ---------------------------------------------------------------------------
++
++@dataclass
++class ValidationReport:
++    errors: list[str] = field(default_factory=list)
++    warnings: list[str] = field(default_factory=list)
++
++    @property
++    def ok(self) -> bool:
++        return not self.errors
++
++    def to_dict(self) -> dict[str, Any]:
++        return {"status": "pass" if self.ok else "fail", "errors": self.errors, "warnings": self.warnings}
++
++
++def _duplicates(values: Iterable[str]) -> list[str]:
++    counts: dict[str, int] = defaultdict(int)
++    for value in values:
++        counts[value] += 1
++    return sorted(value for value, count in counts.items() if count > 1)
++
++
++def validate_dossier(dossier: Dossier) -> ValidationReport:
++    """Check the dossier is research-complete and epistemically honest.
++
++    Errors block production. Warnings do not, but they are reported to the
++    reviewer because they are the kind of thing that becomes a factual error.
++    """
++    report = ValidationReport()
++
++    if not dossier.concepts:
++        report.errors.append("dossier has no concepts: nothing to explain")
++    if dossier.target_seconds <= 0:
++        report.errors.append("target_seconds must be positive")
++
++    for label, ids in (
++        ("concept", [item.id for item in dossier.concepts]),
++        ("claim", [item.id for item in dossier.claims]),
++        ("source", [item.id for item in dossier.sources]),
++    ):
++        for duplicate in _duplicates(ids):
++            report.errors.append(f"duplicate {label} id: {duplicate}")
++
++    concept_ids = {item.id for item in dossier.concepts}
++    claim_ids = {item.id for item in dossier.claims}
++    source_by_id = {item.id: item for item in dossier.sources}
++
++    # --- sources
++    for source in dossier.sources:
++        if not source.url or not source.url.startswith(("http://", "https://")):
++            report.errors.append(f"source {source.id}: needs an http(s) url")
++        if not source.publisher:
++            report.errors.append(f"source {source.id}: needs a publisher")
++        if not source.accessed_at:
++            report.errors.append(f"source {source.id}: needs accessed_at (retrieval date)")
++        if any(token in source.url for token in ("example.org", "example.com", "localhost", "127.0.0.1")):
++            report.warnings.append(
++                f"source {source.id}: placeholder domain - this dossier is a schema demonstration, not research"
++            )
++        if source.rights in ("", "unknown", "unverified"):
++            report.warnings.append(
++                f"source {source.id}: rights are '{source.rights or 'empty'}' - do not use its imagery until cleared"
++            )
++
++    # --- claims
++    for claim in dossier.claims:
++        if claim.status not in CLAIM_STATUSES:
++            report.errors.append(f"claim {claim.id}: unknown status {claim.status!r}")
++        if not claim.text.strip():
++            report.errors.append(f"claim {claim.id}: empty text")
++        if not claim.source_ids and claim.status != "editorial":
++            report.errors.append(f"claim {claim.id}: no sources (only 'editorial' may be unsourced)")
++        for source_id in claim.source_ids:
++            if source_id not in source_by_id:
++                report.errors.append(f"claim {claim.id}: unknown source {source_id}")
++        if claim.must_label() and not claim.framing.strip() and claim.status != "reconstructed":
++            report.errors.append(
++                f"claim {claim.id}: status '{claim.status}' requires framing text so the film cannot state it as fact"
++            )
++        if claim.status == "reconstructed" and not claim.reconstruction_note.strip():
++            report.errors.append(f"claim {claim.id}: reconstruction requires reconstruction_note")
++        if claim.status == "reconstructed" and claim.visual_evidence:
++            report.errors.append(
++                f"claim {claim.id}: a reconstruction cannot claim archival visual evidence"
++            )
++        if claim.confidence == "unverified" and claim.status == "established":
++            report.warnings.append(f"claim {claim.id}: marked established but confidence is unverified")
++        if claim.visual_evidence:
++            usable = [source_by_id[s] for s in claim.source_ids if s in source_by_id]
++            if not any(source.kind == "archive" for source in usable):
++                report.warnings.append(
++                    f"claim {claim.id}: visual_evidence set but no archive source backs it"
++                )
++
++    # --- concepts
++    for concept in dossier.concepts:
++        if concept.kind not in CONCEPT_KINDS:
++            report.errors.append(f"concept {concept.id}: unknown kind {concept.kind!r}")
++        if not 1 <= int(concept.difficulty) <= 5:
++            report.errors.append(f"concept {concept.id}: difficulty must be 1..5")
++        if not concept.takeaway.strip():
++            report.warnings.append(f"concept {concept.id}: no viewer takeaway")
++        for prereq in concept.prerequisite_ids:
++            if prereq not in concept_ids:
++                report.errors.append(f"concept {concept.id}: unknown prerequisite {prereq}")
++        for claim_id in concept.claim_ids:
++            if claim_id not in claim_ids:
++                report.errors.append(f"concept {concept.id}: unknown claim {claim_id}")
++        if not concept.claim_ids:
++            report.warnings.append(f"concept {concept.id}: no claims - the explanation is ungrounded")
++
++    # --- edges
++    for edge in dossier.edges:
++        if edge.cause_id not in concept_ids:
++            report.errors.append(f"edge: unknown cause {edge.cause_id}")
++        if edge.effect_id not in concept_ids:
++            report.errors.append(f"edge: unknown effect {edge.effect_id}")
++        for claim_id in edge.claim_ids:
++            if claim_id not in claim_ids:
++                report.errors.append(f"edge {edge.cause_id}->{edge.effect_id}: unknown claim {claim_id}")
++
++    # --- ordering
++    order, cycle = topological_order(dossier)
++    if cycle:
++        report.errors.append(f"prerequisite cycle: {' -> '.join(cycle)}")
++    else:
++        position = {concept_id: index for index, concept_id in enumerate(order)}
++        for edge in dossier.edges:
++            if edge.cause_id in position and edge.effect_id in position:
++                if position[edge.cause_id] > position[edge.effect_id]:
++                    report.warnings.append(
++                        f"causal edge {edge.cause_id}->{edge.effect_id} appears after its effect; "
++                        "add the cause as a prerequisite or expect an incoherent argument"
++                    )
++
++    # --- runtime budget
++    needed = sum(concept.seconds_needed() for concept in dossier.concepts)
++    if dossier.target_seconds and needed > dossier.target_seconds * 1.35:
++        report.errors.append(
++            f"{len(dossier.concepts)} concepts need ~{needed:.0f}s but the target is "
++            f"{dossier.target_seconds:.0f}s: cut concepts or extend the runtime"
++        )
++    elif dossier.target_seconds and needed < dossier.target_seconds * 0.35:
++        report.warnings.append(
++            f"concepts need ~{needed:.0f}s of {dossier.target_seconds:.0f}s target: expect air, "
++            "or the runtime target is wrong"
++        )
++
++    return report
++
++
++def topological_order(dossier: Dossier) -> tuple[list[str], list[str] | None]:
++    """Viewer reading order: what must be understood first, hardest last.
++
++    Deterministic: ties break on (difficulty, id) so the same dossier always
++    compiles to the same plan.
++    """
++    by_id = {concept.id: concept for concept in dossier.concepts}
++    indegree = {concept_id: 0 for concept_id in by_id}
++    dependents: dict[str, list[str]] = defaultdict(list)
++    for concept in dossier.concepts:
++        for prereq in concept.prerequisite_ids:
++            if prereq in by_id:
++                indegree[concept.id] += 1
++                dependents[prereq].append(concept.id)
++
++    ready = sorted((cid for cid, degree in indegree.items() if degree == 0),
++                   key=lambda cid: (by_id[cid].difficulty, cid))
++    order: list[str] = []
++    while ready:
++        current = ready.pop(0)
++        order.append(current)
++        for child in dependents[current]:
++            indegree[child] -= 1
++            if indegree[child] == 0:
++                ready.append(child)
++        ready.sort(key=lambda cid: (by_id[cid].difficulty, cid))
++
++    if len(order) != len(by_id):
++        remaining = [cid for cid in by_id if cid not in order]
++        cycle = _find_cycle(by_id, remaining)
++        return order, cycle
++    return order, None
++
++
++def _find_cycle(by_id: dict[str, Concept], candidates: list[str]) -> list[str]:
++    """Return one concrete cycle for the error message."""
++    for start in sorted(candidates):
++        path: list[str] = []
++        seen: set[str] = set()
++        node = start
++        while node is not None and node in by_id:
++            if node in seen:
++                return path[path.index(node):] + [node]
++            seen.add(node)
++            path.append(node)
++            prereqs = [p for p in by_id[node].prerequisite_ids if p in by_id]
++            node = prereqs[0] if prereqs else None
++    return candidates
+diff --git a/video_engine/explain/strategy.py b/video_engine/explain/strategy.py
+new file mode 100644
+index 0000000..b7e121a
+--- /dev/null
++++ b/video_engine/explain/strategy.py
+@@ -0,0 +1,231 @@
++"""Choose the visual representation that best explains an idea — honestly.
++
++The rule this module enforces: a representation is chosen for what it *explains*,
++and it is only promised if the engine can render it. Both facts are returned, so
++a plan never hides a downgrade behind a pretty description.
++
++Example: "how a nuclear reactor cools itself" prefers a 3D cutaway. If
++``three_d_render`` is not runnable the engine says so and offers the best
++available fallback (an animated diagram) instead of quietly shipping a slide,
++and it never offers archive footage for something that is a process.
++"""
++from __future__ import annotations
++
++from dataclasses import asdict, dataclass, field
++from typing import Any
++
++from ..capabilities import RANK, CapabilityBook
++from .dossier import Claim, Concept, Dossier
++
++
++@dataclass(frozen=True)
++class Representation:
++    name: str
++    medium: str          # value handed to ProductionJob.shots[i].medium
++    capability: str      # capability that must be runnable to render it
++    rationale: str
++    limitations: tuple[str, ...] = ()
++    requires_evidence: bool = False   # must be backed by archival sources
++    illustrates: bool = False         # must be labelled "illustration/reconstruction"
++
++
++REPRESENTATIONS: dict[str, Representation] = {
++    "three_d_cutaway": Representation(
++        name="three_d_cutaway",
++        medium="three_d",
++        capability="three_d_render",
++        rationale="A cutaway in real 3D space shows internal geometry and spatial relationships that no flat diagram can hold.",
++        limitations=("needs authored geometry and materials per subject", "expensive to iterate"),
++        illustrates=True,
++    ),
++    "three_d_assembly": Representation(
++        name="three_d_assembly",
++        medium="three_d",
++        capability="three_d_render",
++        rationale="Exploded/assembled 3D parts make a mechanism's order and fit legible.",
++        limitations=("needs part-level models", "animation of the assembly is a separate capability"),
++        illustrates=True,
++    ),
++    "character_scene": Representation(
++        name="character_scene",
++        medium="three_d",
++        capability="character_animation",
++        rationale="A performed human decision is more persuasive than a diagram of it.",
++        limitations=("requires a rigged character pipeline", "must be labelled as reconstruction"),
++        illustrates=True,
++    ),
++    "animated_diagram": Representation(
++        name="animated_diagram",
++        medium="diagram",
++        capability="scene_render_2d",
++        rationale="Motion paths, flow and step order are clearest as a controlled 2D diagram.",
++        limitations=("weak at depth and real-world scale",),
++    ),
++    "geo_map": Representation(
++        name="geo_map",
++        medium="map",
++        capability="scene_render_2d",
++        rationale="Geography is only understood when the viewer sees where it is relative to what they know.",
++        limitations=("the repository ships one geo dataset (assets_global/geo/latam_10m.json); other regions need data",),
++    ),
++    "timeline": Representation(
++        name="timeline",
++        medium="timeline",
++        capability="scene_render_2d",
++        rationale="Sequence and simultaneity read instantly on a single axis.",
++        limitations=("cannot carry cause; pair it with a causal diagram",),
++    ),
++    "comparison_chart": Representation(
++        name="comparison_chart",
++        medium="typography",
++        capability="scene_render_2d",
++        rationale="Magnitude only lands when the viewer can compare it to a known baseline.",
++        limitations=("chart literacy varies; annotate the unit and baseline",),
++    ),
++    "typographic_statement": Representation(
++        name="typographic_statement",
++        medium="typography",
++        capability="scene_render_2d",
++        rationale="A single number or phrase, held, is the strongest punctuation between two explanations.",
++        limitations=("carries no explanation on its own",),
++    ),
++    "archive_footage": Representation(
++        name="archive_footage",
++        medium="archive",
++        capability="archive_acquisition",
++        rationale="Real footage is the only honest way to show that something actually happened.",
++        limitations=("licence and provenance must be cleared per clip",),
++        requires_evidence=True,
++    ),
++    "portrait_photograph": Representation(
++        name="portrait_photograph",
++        medium="photo",
++        capability="archive_acquisition",
++        rationale="A face is evidence of a person; a redrawn face is a claim about them.",
++        limitations=("portrait rights are often restricted",),
++        requires_evidence=True,
++    ),
++    "generated_illustration": Representation(
++        name="generated_illustration",
++        medium="generated_image",
++        capability="generative_image_provider",
++        rationale="Useful when no real image exists and a labelled illustration communicates structure faster.",
++        limitations=("must be labelled as generated", "cannot be used as evidence"),
++        illustrates=True,
++    ),
++}
++
++#: Preference order per concept kind; the first entry is the ideal.
++KIND_PREFERENCE: dict[str, tuple[str, ...]] = {
++    "process": ("three_d_cutaway", "animated_diagram", "typographic_statement"),
++    "structure": ("three_d_cutaway", "generated_illustration", "animated_diagram", "typographic_statement"),
++    "causal_chain": ("animated_diagram", "timeline", "typographic_statement"),
++    "comparison": ("comparison_chart", "animated_diagram", "typographic_statement"),
++    "magnitude": ("comparison_chart", "typographic_statement"),
++    "geography": ("geo_map", "animated_diagram", "typographic_statement"),
++    "chronology": ("timeline", "archive_footage", "typographic_statement"),
++    "network": ("animated_diagram", "three_d_cutaway", "typographic_statement"),
++    "actor": ("portrait_photograph", "archive_footage", "character_scene", "typographic_statement"),
++    "abstract": ("animated_diagram", "comparison_chart", "typographic_statement"),
++}
++
++
++@dataclass
++class RepresentationChoice:
++    concept_id: str
++    intended: str | None
++    chosen: str | None
++    medium: str
++    capability: str
++    rationale: str
++    limitations: list[str] = field(default_factory=list)
++    degraded: bool = False
++    available: bool = False
++    rejected: list[dict[str, Any]] = field(default_factory=list)
++    blocked_reason: str = ""
++
++    def to_dict(self) -> dict[str, Any]:
++        return asdict(self)
++
++
++def _evidence_backed(concept: Concept, dossier: Dossier) -> bool:
++    """True when this concept's claims are carried by an archive-kind source."""
++    archive_ids = {source.id for source in dossier.sources if source.kind == "archive"}
++    for claim_id in concept.claim_ids:
++        claim: Claim | None = dossier.claim(claim_id)
++        if claim and claim.visual_evidence and set(claim.source_ids) & archive_ids:
++            return True
++    return False
++
++
++def choose_representation(
++    concept: Concept,
++    dossier: Dossier,
++    book: CapabilityBook,
++    *,
++    minimum: str = "runnable",
++) -> RepresentationChoice:
++    """Pick the best honest representation for one concept."""
++    preference = KIND_PREFERENCE.get(concept.kind, ("animated_diagram", "typographic_statement"))
++    rejected: list[dict[str, Any]] = []
++    evidence_backed = _evidence_backed(concept, dossier)
++
++    viable: list[Representation] = []
++    for name in preference:
++        representation = REPRESENTATIONS[name]
++        if representation.requires_evidence and not evidence_backed:
++            rejected.append({
++                "representation": name,
++                "capability": representation.capability,
++                "reason": "no archival source with visual evidence backs this concept; using it would fabricate evidence",
++            })
++            continue
++        viable.append(representation)
++
++    if not viable:
++        return RepresentationChoice(
++            concept_id=concept.id,
++            intended=None,
++            chosen=None,
++            medium="",
++            capability="",
++            rationale="",
++            rejected=rejected,
++            blocked_reason="every candidate representation for this concept was rejected",
++        )
++
++    intended = viable[0]
++    runnable: Representation | None = None
++    statuses: list[str] = []
++    for representation in viable:
++        capability = book.capabilities.get(representation.capability)
++        status = capability.status if capability else "unregistered"
++        statuses.append(f"{representation.name}[{representation.capability}]={status}")
++        if capability and RANK.get(status, 0) >= RANK[minimum]:
++            runnable = representation
++            break
++        rejected.append({
++            "representation": representation.name,
++            "capability": representation.capability,
++            "reason": f"capability {representation.capability} is {status} (needs {minimum})",
++        })
++
++    chosen = runnable or intended
++    degraded = bool(runnable and runnable.name != intended.name)
++    return RepresentationChoice(
++        concept_id=concept.id,
++        intended=intended.name,
++        chosen=chosen.name,
++        medium=chosen.medium,
++        capability=chosen.capability,
++        rationale=chosen.rationale,
++        limitations=list(chosen.limitations),
++        degraded=degraded,
++        available=runnable is not None,
++        rejected=rejected,
++        blocked_reason=(
++            ""
++            if runnable
++            else "no viable candidate is runnable here: " + ", ".join(statuses)
++        ),
++    )
 diff --git a/video_engine/models.py b/video_engine/models.py
 index 83a5c60..416ff68 100644
 --- a/video_engine/models.py
@@ -2393,10 +4058,10 @@ index f793376..6755832 100644
                      tmp=receipt_path.with_suffix(".tmp"); tmp.write_text(json.dumps(receipt,indent=2)); os.replace(tmp,receipt_path)
 diff --git a/video_engine/planning.py b/video_engine/planning.py
 new file mode 100644
-index 0000000..a5eba38
+index 0000000..c802cea
 --- /dev/null
 +++ b/video_engine/planning.py
-@@ -0,0 +1,227 @@
+@@ -0,0 +1,229 @@
 +"""Map a director's production plan onto capabilities the engine really has.
 +
 +The failure mode this module exists to prevent: an LLM writes a beautiful
@@ -2433,6 +4098,8 @@ index 0000000..a5eba38
 +    "typography": "scene_render_2d",
 +    "map": "scene_render_2d",
 +    "diagram": "scene_render_2d",
++    "timeline": "scene_render_2d",
++    "chart": "scene_render_2d",
 +    "archive": "archive_acquisition",
 +    "footage": "archive_acquisition",
 +    "photo": "archive_acquisition",
