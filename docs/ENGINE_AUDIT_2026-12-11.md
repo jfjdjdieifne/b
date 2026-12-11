@@ -143,10 +143,15 @@ Ran 62 tests in 0.08s
 OK
 ```
 
-10 upstream tests unchanged and still green; 52 added across
-`test_capabilities.py`, `test_planning.py`, `test_ffmpeg_assembly.py`, `test_ffmpeg_banner.py`,
-`test_chromium_probe.py`, `test_models.py`, `test_registry.py`, `test_qc.py`, `test_cli.py`, plus 3 in
-`test_orchestrator.py`.
+10 upstream tests unchanged and still green; 52 added:
+
+| file | tests | file | tests |
+|---|---|---|---|
+| test_capabilities.py | 12 | test_ffmpeg_banner.py | 3 |
+| test_planning.py | 8 | test_models.py | 3 |
+| test_qc.py | 7 | test_orchestrator.py | +3 (total 5) |
+| test_registry.py | 6 | test_cli.py | 4 |
+| test_ffmpeg_assembly.py | 3 | test_chromium_probe.py | 3 |
 
 End-to-end run on a **copy of the real `g` tree** (`git archive HEAD`), with ffmpeg from `imageio-ffmpeg`:
 
@@ -173,7 +178,7 @@ Full transcript: `docs/evidence/e2e_assembly_2026-12-11.log`.
 | Capability | Status | Why |
 |---|---|---|
 | plan continuity validation | tested | 5 tests, structural only |
-| capability audit | tested | 42 tests in `test_capabilities.py`/`test_cli.py` (counts in the evidence log) |
+| capability audit | tested | `test_capabilities.py` (12) + `test_cli.py` (4) |
 | media encode (assemble) | runnable | ffmpeg present; e2e concat verified |
 | media inspect / QC | runnable | ffprobe or banner fallback; metadata only |
 | motion graphics (node) | runnable | node 22 present, no test yet |
