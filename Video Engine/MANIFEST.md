@@ -131,6 +131,7 @@ Snapshot date: **2026-12-11** · Source: the user's Google Drive (read-only copy
 | `Motivation Is a Bad Boss — The Science of Starting` | `1eFovAUL8Kr2V_t7mIofYt_Wrr_Dl3dU9` |
 | `You Are Not Allowed to Stop — Script Approval` | `1yCd-HR3LFRzJrT3BwSvKp1CWzoRCP7b9` |
 | `5 Skills That Make You More Valuable — Video Project` (رندر نهائي 83.4 MB + scripts — الوثائق مرفوعة) | `1FkRpnmoncc6f8iX2toGfP3xfObN7aGBq` |
+| `GOLD Explainer / WWI V2.1 Independent Intro Review` (`1r1VAKd-SHIfemJwIzgeS4vH_oEEmZO_Z`) | 48.3 + 39.9 MB zips · 28.2 + 23.5 MB mp4 | مشروع كامل + مراجعة بصرية — على درايف |
 
 ---
 
