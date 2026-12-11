@@ -1,0 +1,79 @@
+{
+  "job_id": "adam-observatory-10s",
+  "title": "The Abandoned Observatory — Adam, 10 second test",
+  "language": "en",
+  "aspect_ratio": "16:9",
+  "fps": 24,
+  "width": 1920,
+  "height": 1080,
+  "metadata": {
+    "source_brief": "studio/ARENA_TASK_ADAM_10S.md",
+    "status": "plan transcription only; nothing in this file has been rendered",
+    "note": "Used to test the plan-to-capability gate."
+  },
+  "shots": [
+    {
+      "id": "s01",
+      "beat_id": "b01",
+      "purpose": "Establish storm and the observatory door; Adam pushes in from the rain.",
+      "medium": "three_d",
+      "scene_id": "observatory_exterior",
+      "camera_start": {"position": [4, 2.2, -9], "target": [0, 1.4, 0], "focal_length_mm": 32, "movement": "dolly_in"},
+      "camera_end": {"position": [1.2, 1.8, -4], "target": [0, 1.4, 0], "focal_length_mm": 40, "movement": "dolly_in"},
+      "actions": [{"subject": "adam", "verb": "walk", "duration_seconds": 2.5}],
+      "audio_cues": [{"kind": "ambience", "description": "storm wind and rain"}],
+      "estimated_seconds": 3.0
+    },
+    {
+      "id": "s02",
+      "beat_id": "b02",
+      "purpose": "Adam stops inside; a strange metallic sound pulls his attention.",
+      "medium": "three_d",
+      "scene_id": "observatory_interior",
+      "camera_start": {"position": [-2, 1.7, 2], "target": [0, 1.5, 0], "focal_length_mm": 50, "movement": "track"},
+      "camera_end": {"position": [-1.4, 1.65, 1.6], "target": [0.4, 1.5, 0], "focal_length_mm": 65, "movement": "track"},
+      "actions": [{"subject": "adam", "verb": "turn", "duration_seconds": 1.2}],
+      "audio_cues": [{"kind": "sfx", "description": "distant brass groan"}],
+      "estimated_seconds": 2.5
+    },
+    {
+      "id": "s03",
+      "beat_id": "b03",
+      "purpose": "Curiosity turns to surprise as the mechanism wakes.",
+      "medium": "three_d",
+      "scene_id": "observatory_interior",
+      "camera_start": {"position": [0.2, 1.6, 1.2], "target": [0.1, 1.62, 0.9], "focal_length_mm": 85, "movement": "push"},
+      "camera_end": {"position": [0.2, 1.6, 1.05], "target": [0.1, 1.62, 0.9], "focal_length_mm": 85, "movement": "push"},
+      "actions": [{"subject": "adam", "verb": "react", "duration_seconds": 1.0}],
+      "audio_cues": [{"kind": "sfx", "description": "riser into light bloom"}],
+      "estimated_seconds": 1.5
+    },
+    {
+      "id": "s04",
+      "beat_id": "b04",
+      "purpose": "The antique astronomical mechanism activates and rotates.",
+      "medium": "three_d",
+      "scene_id": "observatory_interior",
+      "camera_start": {"position": [-1.8, 2.6, -1.6], "target": [0.6, 1.8, 0], "focal_length_mm": 28, "movement": "orbit"},
+      "camera_end": {"position": [0.4, 2.4, -2.2], "target": [0.6, 1.8, 0], "focal_length_mm": 28, "movement": "orbit"},
+      "actions": [{"subject": "mechanism", "verb": "rotate", "mechanism": "brass_orbit_assembly", "duration_seconds": 2.0}],
+      "audio_cues": [{"kind": "sfx", "description": "gears engaging"}],
+      "estimated_seconds": 2.0
+    },
+    {
+      "id": "s05",
+      "beat_id": "b05",
+      "purpose": "Adam approaches and reaches toward the rotating assembly.",
+      "medium": "three_d",
+      "scene_id": "observatory_interior",
+      "camera_start": {"position": [1.0, 1.5, 1.4], "target": [0.5, 1.4, 0], "focal_length_mm": 45, "movement": "follow"},
+      "camera_end": {"position": [0.9, 1.45, 0.9], "target": [0.5, 1.35, 0], "focal_length_mm": 55, "movement": "follow"},
+      "actions": [
+        {"subject": "adam", "verb": "walk", "duration_seconds": 1.0},
+        {"subject": "adam", "verb": "reach", "duration_seconds": 0.8}
+      ],
+      "audio_cues": [{"kind": "ambience", "description": "room tone"}],
+      "estimated_seconds": 1.0
+    }
+  ]
+}

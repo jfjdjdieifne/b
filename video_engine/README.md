@@ -1,0 +1,55 @@
+# Universal Video Engine — runtime core
+
+This package is the deterministic execution boundary between Arena's AI director and the rendering toolchain. It is intentionally not an AI model: Arena supplies structured story/shot plans; this package validates continuity, invokes adapters safely and records machine-checkable delivery properties.
+
+## First commands
+
+```bash
+python3 -m video_engine.cli probe                      # real dependency probe, per backend
+python3 -m video_engine.cli capabilities               # evidence-backed capability table
+python3 -m video_engine.cli capabilities --json --save .engine/capabilities.json
+python3 -m video_engine.cli validate path/to/job.json
+python3 -m video_engine.cli validate path/to/job.json --strict   # continuity + capability coverage
+python3 -m video_engine.cli coverage path/to/job.json  # can this plan actually be produced?
+python3 -m video_engine.cli qc path/to/final.mp4
+python3 -m unittest discover -s tests -v
+```
+
+`bash tools/install_media_toolchain.sh` installs ffmpeg from PyPI (no root, no paid API) if the machine has none;
+without ffprobe the adapter falls back to parsing ffmpeg's stream banner and labels the result `"source": "ffmpeg-banner"`.
+
+## Capability truth
+
+`video_engine/capabilities.py` is the single source of truth for what the engine can do. The ladder is
+`unavailable -> discovered -> runnable -> tested -> quality_verified` and it is enforced, not decorative:
+
+* `runnable` needs a passing environment probe of the **real** dependency chain (a file on disk is not enough);
+* `tested` needs recorded passing tests with counts;
+* `quality_verified` needs a delivered artifact, a named reviewer, a timestamp and findings, after `tested`.
+
+`python3 -m video_engine.cli coverage job.json` maps every shot medium, action verb, mechanism, audio cue and camera
+move onto that book. Anything the engine cannot do comes back as a blocker with a reason and the shots affected —
+never as a silent pass, never as a storyboard.
+
+State at 2026-12-11 (see `docs/ENGINE_AUDIT_2026-12-11.md`): plan validation and media encode/inspect are real and
+tested; 2D/3D renderers are `discovered` (dependencies absent); character animation, facial performance, camera
+choreography, mechanical simulation, speech/music, archive and generative providers, semantic review and auto-repair
+are `unavailable` with recorded reasons. No capability is `quality_verified`.
+
+## Directing principle
+
+The unit of planning is the story beat, not the sentence and not the shot. The director interprets every line, identifies the viewer takeaway and causal relationships, then selects the medium that best communicates the idea. Several sentences may form one beat; a single complex sentence may need multiple shots. Shot transitions explicitly carry continuity state so visual evidence can flow from one scene into another.
+
+## Current implementation boundary
+
+Implemented here: typed job/shot models, structured plan normalization, shot graph and continuity validation, safe subprocess invocation, FFmpeg assembly/metadata inspection, CLI and unit tests.
+
+Also implemented: evidence-backed capability book with enforced status gates and environment probing, plan-to-capability
+coverage gating, input-hash-aware resumable receipts, metadata QC with an ffmpeg-banner fallback, and honest adapter
+probes.
+
+Not yet implemented or verified: LLM reasoning itself, web research provider, Blender scene generator, character rig/animation, facial performance, lip-sync, mechanical simulation, automatic camera choreography, archive search/download, speech generation, music generation, semantic visual review and automatic repair. Those must be added as tested adapters; do not advertise them as available until a cloud smoke test renders and reviews real output.
+
+## Render safety
+
+Subprocesses are argv-based and never use shell=True. Adapters must validate all paths and options, avoid executing model-generated shell text, and write artifacts into an isolated per-job workspace. Keep secrets in the cloud secret manager, never in job JSON or Git.
