@@ -1,0 +1,145 @@
+# 3D rendering and sequence control — 2026-12-11
+
+Two pieces of the engine that did not exist before: a renderer that produces **real 3D from a scene document**,
+and a sequence layer that makes **repetition a test failure** instead of a matter of taste.
+
+Everything here runs through `video_engine/`. Nothing is a standalone film script.
+
+---
+
+## 1. The complaint this answers
+
+> «المحرك ما فيه 3D، ما يقدر يعمل مشاهد ثلاثية الأبعاد… والمونتاج الحلو بس أول دقيقة، وبعدها نفس الحركات بتتكرر.»
+
+Two separate defects were named, so two separate subsystems answer them:
+
+| Defect | Answer | Proof |
+|---|---|---|
+| No 3D; flat zoom on stills; boxes and rectangles | `video_engine/three_d` — authored geometry, moving camera, lighting, shadows, fog | `out/backbone_shot.mp4` rendered by `python3 -m video_engine.three_d render …` |
+| Montage repeats after minute one | `video_engine/sequence` — shot grammar + anti-repetition audit, enforced in code | 20 × 10-minute plans, 0 violations, every minute 5–8 shot kinds, 6–8 camera moves, 18–41 distinct cards |
+
+---
+
+## 2. `video_engine/three_d` — how the pixels are made
+
+```
+scene.json
+  └─ SceneSpec            validation: unknown shape / material / light / odd size → refuse
+      └─ mesh_for()       primitives + procedural geometry, cached per shape+params
+          └─ scene_triangles(t)   keyframed position/scale, rotation matrix, per-triangle material
+              └─ clip_near()      triangles straddling the camera are clipped, not dropped
+                  └─ _rasterize() z-buffer, perspective-correct barycentrics, screen bbox per triangle
+                      └─ _shade() directional + point lights, Blinn specular, roughness/metallic,
+                                  emission, orthographic shadow map, fog
+                          └─ _background_image() sky gradient behind geometry
+                              └─ _tonemap() ACES approximation + gamma
+                                  └─ ffmpeg (libx264, yuv420p, faststart)
+```
+
+Camera moves are keyframed (`position`/`target`), with an optional deterministic shake built from summed
+incommensurate sines, so a shot is reproducible frame for frame.
+
+### Geometry is generative, not a box library
+
+| Builder | What it makes | Typical use |
+|---|---|---|
+| `sweep` | closed 2D profile swept along a 3D path (rotation-minimising frames) | arches, conduits, cables, rails |
+| `extrude` | profile extruded along Z with optional bevel | signage, plates, letters |
+| `revolve` | lathed `[radius, height]` profile | dishes, drums, vessels |
+| `loft` | stack of cross-sections with per-section scale/offset/rotation | towers with setbacks, hulls |
+| `icosphere` | subdivided icosahedron with seeded noise displacement | data shards, debris, rock |
+| `superellipsoid` | rounded-box family (`e1`,`e2`) | designed hardware, not a cube |
+| `helix` | tube wound along a helix | fibre bundles, springs |
+| `terrain` | fractal sine field with normals | ground that is not a flat card |
+
+Set pieces in `sets.py` compose these: `arch()` (gothic-ish sweep), `arcade()` (receding run of arches),
+`pylon()` (lofted setbacks), `dish()` (lathed paraboloid), `conduit()`, `shard()`, `ribbed_tunnel()`.
+
+`examples/scenes/build_backbone.py` authors the proof shot from those pieces; `examples/scenes/backbone.json`
+is the data it writes. The scene uses **no `box` and no `plane`** — `sweep`, `loft`, `revolve`, `icosphere`,
+`torus`, `terrain` only.
+
+### Measured cost (2 vCPU, no GPU)
+
+| Output | Triangles | Samples | Seconds / frame |
+|---|---|---|---|
+| 640×360 | ≈ 30,000 after near clipping | 1 | ≈ 4.7 |
+| 720×404 | same scene | 2 | ≈ 9.8 |
+
+The proof clip (`out/backbone_shot.mp4`) is 5 s at 640×360/24 fps, rendered in ≈ 10 minutes on 2 vCPU.
+
+Consequence, stated plainly: a 1080p30 minute of this backend is not affordable on this host. Shots must be
+short, resolution chosen deliberately, and triangle budgets designed — that is a production decision, not a bug.
+
+### Honest limits of the 3D backend
+
+* Direct lighting only; **no global illumination, no reflections, no refraction, no soft area-light penumbra.**
+* One orthographic shadow map from the first directional light; point lights do not cast shadows.
+* No textures, no normal maps, no transparency sorting, no skinned meshes, no character rigs.
+* Motion blur and depth of field come from jittered samples, so they cost linearly.
+* It renders a **scene document**; it does not invent cinematography, story or staging.
+
+---
+
+## 3. `video_engine/sequence` — variety as a constraint
+
+`plan(seconds, bank, profile=…)` walks the film beat by beat; each beat draws a **technique card** from the
+project's own bank (`technique_db_94cards.json`: 94 cards, 7 engine-ready, 87 still `concept`). A shot cannot be
+invented — it must be justified by a card, and cards that have no engine yet are flagged `needs_engine` so the
+film's real producibility is visible instead of implied.
+
+Rules (see `Rules`): no camera move returns within 3 shots; no transition within 2; a shot kind never repeats
+back to back; no more than 2 consecutive shots through one lens; no more than 3 consecutive shots from one
+backend; a card may not exceed 30 % of any minute; a source may not exceed 60 % of any minute
+(the handoff's "this is becoming a template, not a cocktail"); every minute keeps ≥ 5 shot kinds, ≥ 1 shot
+≤ 1.2 s, and a duration spread ≥ 30 % of the mean.
+
+### Grounded in the project's measured references
+
+Numbers below are read from `MOTION_LAB`, `TRANSITION_ATLAS` and `DIRECTING_RULEBOOK v1.3` — they are
+measurements of the reference videos, not estimates:
+
+| Reference | Cuts/min | Mean shot | Soft transitions | Cut context (in / into / mixed / out of motion) |
+|---|---|---|---|---|
+| Vaping (27:27) | 4.0 | 3–8 s | many, smoke wipes | — |
+| WW2 P1 (13:45) | 15.0 | 3.1–5.3 s by act | 17.3 % | 43.2 / 27.2 / 16.5 / 13.1 % |
+| WW2 P2 (15:32) | 9.7 (7.1 in the last act) | up to 39.8 s | 14.7 % | — |
+
+These are encoded as `PROFILES` (`magnates`, `oversimplified`, `oversimplified_slow`) and as the masking
+distribution used when a cut is hidden (`in_motion`, `into_motion`, `mixed`, `out_of_motion`). The planner reports
+the achieved cut rate and soft share in `audit.stats`, so a profile is a target that is **measured back**, not a
+claim.
+
+### Repetition is a failing test
+
+`audit()` returns named violations (`REPEAT_MOVE`, `REPEAT_KIND`, `REPEAT_TRANSITION`, `CARD_DOMINANCE`,
+`SOURCE_DOMINANCE`, `FEW_KINDS`, `NO_SHORT_SHOT`, `MONOTONE_RHYTHM`, `LENS_RUN`, `BACKEND_RUN`, `PROFILE_DRIFT`).
+`plan()` never silently ships a violating sequence: if an attempt leaves violations, `plan_robust()` retries with a
+derived seed and returns the best attempt with `ok: false` and `attempts` recorded.
+
+Measured result on this machine after the final tuning: **10 seeds × 600 s → 0 violations**, zero relaxations, and
+per-minute variety of 5–7 shot kinds (the audit floor is 5), 6–8 camera moves and 18–41 distinct cards.
+
+---
+
+## 4. Tests
+
+`python3 -m unittest discover -s tests` → **140 tests, OK**.
+
+* `tests/test_three_d.py` (20): geometry validity and normals, procedural builders, loft arity, camera basis,
+  degenerate camera, frame shape/range, motion between frames, supersampling, **shadow map darkens ground under
+  an occluder**, near-plane clipping keeps large surfaces, odd dimensions refused by the encoder, capability probe.
+* `tests/test_sequence.py` (14): each audit rule is provoked deliberately (repetition, card dominance, monotone
+  rhythm, no short shot, few kinds), clean sequences pass, planner determinism, seed variety, hook length,
+  measured profiles respected, masking follows the atlas, `needs_engine` honesty.
+
+## 5. What is still missing (stated, not hidden)
+
+1. **A card → shot compiler**: the sequence chooses a card and a backend for each shot; it does not yet translate
+   each card's `params` into a concrete scene document. That is the next module, and it is where a card like
+   `smoke_wipe` becomes real footage instead of a label.
+2. **87 of 94 cards are `concept`** — the planner flags them, so a 3-minute film currently reports most of its
+   shots as not-yet-producible. That number is the honest readiness of the bank.
+3. **No text, narration, music or sound design** in the 3D backend.
+4. **No QC pass on the rendered 3D clip** (no frame-by-frame review yet); it is a render, not a `quality_verified`
+   artifact.

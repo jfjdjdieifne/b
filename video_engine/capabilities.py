@@ -230,6 +230,8 @@ class CapabilityBook:
             result = targets[target]
             if name == "scene_render_2d":
                 result = self._composite_2d(result, targets)
+            if name == "three_d_render":
+                result = self._native_3d(result, targets)
             capability.last_probe = report["generated_at"]
             capability.evidence["probe"] = result
             if result["ok"]:
@@ -266,6 +268,29 @@ class CapabilityBook:
             merged["reason"] = ""
         elif result.get("ok"):
             merged["mode"] = "chromium_scene"
+        return merged
+
+    @staticmethod
+    def _native_3d(result: dict[str, Any], targets: dict[str, Any]) -> dict[str, Any]:
+        """Blender and the native rasterizer are two backends for one capability.
+
+        Blender is absent on this host, so the honest claim is: the engine can
+        render 3D *that it authored itself*, through its own software renderer.
+        The limitations of that backend travel with the status.
+        """
+        native = targets.get("native_3d", {})
+        merged = dict(result)
+        merged["backends"] = {
+            "blender": {"ok": bool(result.get("ok")), "reason": result.get("reason", "")},
+            "native_3d": {"ok": bool(native.get("ok")), "reason": native.get("reason", "")},
+        }
+        if not result.get("ok") and native.get("ok"):
+            merged["ok"] = True
+            merged["mode"] = "native_3d"
+            merged["reason"] = ""
+            merged["renderer"] = native.get("renderer", "")
+        elif result.get("ok"):
+            merged["mode"] = "blender"
         return merged
 
     def _implementation_present(self, capability: Capability) -> bool:
@@ -374,6 +399,7 @@ PROBE_TARGETS: dict[str, str] = {
     "media_encode": "ffmpeg",
     "media_inspect": "ffprobe",
     "three_d_render": "blender",
+    "sequence_planner": "sequence_planner",
     "scene_render_2d": "chromium_scene",
     "frame_compositor": "frame_compositor",
     "motion_graphics_js": "node",
@@ -447,6 +473,23 @@ def probe_environment(project_root: str | os.PathLike[str] = ".") -> dict[str, A
             },
             "reason": "",
         },
+        "sequence_planner": {
+            "ok": (root / "video_engine" / "sequence" / "grammar.py").is_file(),
+            "checks": {"grammar": (root / "video_engine" / "sequence" / "grammar.py").is_file()},
+            "reason": "" if (root / "video_engine" / "sequence" / "grammar.py").is_file() else "sequence layer missing",
+        },
+        "native_3d": {
+            "ok": bool(_module_installed("numpy") and _ffmpeg_any()
+                       and (root / "video_engine" / "three_d" / "raster.py").is_file()),
+            "checks": {
+                "numpy": _module_installed("numpy"),
+                "ffmpeg": _ffmpeg_any(),
+                "rasterizer": (root / "video_engine" / "three_d" / "raster.py").is_file(),
+                "scene_spec": (root / "video_engine" / "three_d" / "spec.py").is_file(),
+            },
+            "renderer": "video_engine.three_d software rasterizer (z-buffer, shadow map, DOF) -> ffmpeg",
+            "reason": "",
+        },
         "node": {
             "ok": bool(node),
             "checks": {"node": node},
@@ -501,13 +544,28 @@ def default_catalog(project_root: str | os.PathLike[str] = ".") -> CapabilityBoo
     )
     add(
         name="three_d_render",
-        summary="Headless render of an already authored .blend scene.",
-        implementation="video_engine/adapters/blender.py",
-        requires=["blender"],
-        io_contract={"blend_file": "path", "output": "image sequence or mp4"},
+        summary="Render authored 3D scenes (Blender .blend when present, else the native rasterizer).",
+        implementation="video_engine/adapters/blender.py, video_engine/three_d/",
+        requires=["numpy", "ffmpeg"],
+        io_contract={"scene_json": "path", "output": "mp4"},
+        tests=["tests/test_three_d.py"],
         limitations=[
-            "renders an authored scene only; it does not author geometry, rigs or animation",
-            "no scene-authoring or character pipeline exists in this repository",
+            "renders a scene document; it does not invent cinematography on its own",
+            "native backend: direct lighting + one shadow map, no global illumination",
+            "native backend: no skinned meshes or character rigs",
+            "CPU only: measured cost must be checked before promising a duration",
+        ],
+        status="discovered",
+    )
+    add(
+        name="sequence_planner",
+        summary="Assemble shots into a sequence under anti-repetition and pacing constraints.",
+        implementation="video_engine/sequence/grammar.py",
+        requires=["numpy"],
+        io_contract={"beats": "list", "technique_cards": "list", "output": "sequence json"},
+        tests=["tests/test_sequence.py"],
+        limitations=[
+            "enforces variety and pacing rules; it does not judge whether a shot is beautiful",
         ],
         status="discovered",
     )

@@ -38,6 +38,25 @@ tested; 2D/3D renderers are `discovered` (dependencies absent); character animat
 choreography, mechanical simulation, speech/music, archive and generative providers, semantic review and auto-repair
 are `unavailable` with recorded reasons. No capability is `quality_verified`.
 
+## 3D and sequence (added 2026-12-11)
+
+Two new engine subsystems, both renderer-agnostic:
+
+* `video_engine/three_d/` renders **authored 3D** on CPU with no GPU, no browser and no Blender:
+  scene JSON -> world transforms -> near-plane clipping -> z-buffer triangle raster -> per-pixel normals ->
+  directional/point lighting with Blinn specular -> orthographic shadow map -> fog and sky gradient ->
+  ACES tone map -> ffmpeg. Geometry is generative (`sweep`, `extrude`, `revolve`, `loft`, `icosphere`,
+  `superellipsoid`, `helix`, `terrain`) plus authored set pieces (arch arcades, lofted pylons, lathed dishes,
+  conduits, shards). Run `python3 -m video_engine.three_d render scene.json --out out/shot.mp4`.
+* `video_engine/sequence/` turns beats into a shot list under **hard anti-repetition rules**: no camera move or
+  transition returns inside a window, no card exceeds a share of any minute, no source exceeds the handoff's 60 %,
+  every minute keeps five or more shot kinds and at least one short cut, and the rhythm spread stays alive.
+  Run `python3 -m video_engine.sequence plan --seconds 180 --bank <technique_db.json> --out out/sequence.json`.
+
+Honest limits: the 3D backend has direct lighting, one shadow map, no global illumination, no skinned meshes and
+no textures; it renders what a scene document describes and does not invent cinematography. The sequence layer
+enforces variety and pacing, not taste. See `docs/THREE_D_AND_SEQUENCE_2026-12-11.md`.
+
 ## Explainer pipeline
 
 `video_engine/explain/` compiles a research dossier (sources, claims, concepts, causal edges) into an ordered
