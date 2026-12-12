@@ -1,0 +1,69 @@
+{
+  "series": "THE ENGINE · EP 02",
+  "palette": "paper",
+  "fps": 24,
+  "width": 1920,
+  "height": 1080,
+  "scenes": [
+    {
+      "type": "title",
+      "t0": 0.0,
+      "t1": 2.4,
+      "kicker": "EXPLAINED",
+      "headline": "HOW GPS KNOWS\nWHERE YOU ARE",
+      "sub": "four clocks in orbit and one very fast signal",
+      "ticks": [0.5, 1.2]
+    },
+    {
+      "type": "flow",
+      "t0": 2.4,
+      "t1": 6.2,
+      "nodes": [
+        {"label": "SATELLITE", "value": "20,200 km"},
+        {"label": "YOUR PHONE", "value": "4 signals"},
+        {"label": "YOUR POSITION", "value": "1 point"}
+      ],
+      "edges": [
+        {"label": "time stamp"},
+        {"label": "trilateration"}
+      ],
+      "note": {
+        "text": "EACH SIGNAL IS A SPHERE",
+        "sub": "three spheres meet at two points — a fourth says which one you are",
+        "at": 1.9
+      },
+      "ticks": [0.35, 0.8, 1.25, 1.95]
+    },
+    {
+      "type": "counter",
+      "t0": 6.2,
+      "t1": 9.8,
+      "steps": [
+        {"value": "30 cm", "at": 0.25, "label": "PER 1 NANOSECOND"},
+        {"value": "3 m", "at": 1.05, "label": "PER 10 NANOSECONDS"},
+        {"value": "300 m", "at": 1.85, "label": "PER 1 MICROSECOND"}
+      ],
+      "caption": "that is why the clocks are atomic",
+      "caption_at": 2.6,
+      "blocks": [
+        {"label": "1 satellite  →  one sphere", "at": 0.30},
+        {"label": "2 satellites  →  a circle", "at": 0.90, "color": "panel2"},
+        {"label": "3 satellites  →  two points", "at": 1.50},
+        {"label": "4 satellites  →  you", "at": 2.10, "color": "panel2"}
+      ],
+      "ticks": [0.25, 1.05, 1.85]
+    },
+    {
+      "type": "outro",
+      "t0": 9.8,
+      "t1": 12.4,
+      "headline": "FOUR CLOCKS, ONE ANSWER",
+      "chips": [
+        {"a": "20,200 km", "b": "how high they fly"},
+        {"a": "11 h 58 m", "b": "one full orbit"},
+        {"a": "±1 ns", "b": "clock accuracy needed"}
+      ],
+      "ticks": [0.45, 0.6, 0.75]
+    }
+  ]
+}

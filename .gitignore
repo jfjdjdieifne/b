@@ -1,0 +1,6 @@
+.venv/
+outputs/**/*.mp4
+outputs/**/*.wav
+*.wav
+__pycache__/
+*.pyc

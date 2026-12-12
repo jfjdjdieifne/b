@@ -1,0 +1,190 @@
+{
+  "series": "THE ENGINE · EP 01",
+  "palette": "ink",
+  "fps": 24,
+  "width": 1920,
+  "height": 1080,
+  "scenes": [
+    {
+      "type": "title",
+      "t0": 0.0,
+      "t1": 2.6,
+      "kicker": "EXPLAINED",
+      "headline": "HOW BANKS\nMAKE MONEY",
+      "sub": "it is not the vault. it is the gap.",
+      "ticks": [
+        0.6,
+        1.4
+      ]
+    },
+    {
+      "type": "flow",
+      "t0": 2.6,
+      "t1": 6.9,
+      "nodes": [
+        {
+          "label": "YOU",
+          "value": "€1,000"
+        },
+        {
+          "label": "THE BANK",
+          "value": "€1,000"
+        },
+        {
+          "label": "A BORROWER",
+          "value": "€900"
+        }
+      ],
+      "edges": [
+        {
+          "label": "you get 1%"
+        },
+        {
+          "label": "they charge 5%"
+        }
+      ],
+      "note": {
+        "text": "THE 4% GAP IS THE BUSINESS",
+        "sub": "the money never leaves the system — it changes hands",
+        "at": 2.05
+      },
+      "ticks": [
+        0.4,
+        0.9,
+        1.4,
+        2.1
+      ]
+    },
+    {
+      "type": "bars",
+      "t0": 6.9,
+      "t1": 10.2,
+      "items": [
+        {
+          "label": "PAYS YOU",
+          "value": 1.0,
+          "value_label": "1.0%",
+          "color": "accent2"
+        },
+        {
+          "label": "CHARGES THEM",
+          "value": 5.0,
+          "value_label": "5.0%",
+          "color": "accent"
+        }
+      ],
+      "note": {
+        "text": "THE GAP IS THE PROFIT",
+        "at": 1.6,
+        "y": 2.35
+      },
+      "ticks": [
+        0.3,
+        0.5
+      ],
+      "gap": {
+        "label": "Δ 4.0%",
+        "x": 3.4,
+        "at": 1.15
+      }
+    },
+    {
+      "type": "counter",
+      "t0": 10.2,
+      "t1": 13.9,
+      "steps": [
+        {
+          "value": "€1,000",
+          "at": 0.25,
+          "label": "DEPOSITED"
+        },
+        {
+          "value": "€1,900",
+          "at": 1.05,
+          "label": "LENT ONCE"
+        },
+        {
+          "value": "€2,710",
+          "at": 1.85,
+          "label": "LENT AGAIN"
+        },
+        {
+          "value": "€10,000",
+          "at": 2.65,
+          "label": "ON PAPER, TOTAL"
+        }
+      ],
+      "caption": "the same money, counted more than once",
+      "caption_at": 3.15,
+      "blocks": [
+        {
+          "label": "deposit  €1,000",
+          "at": 0.3
+        },
+        {
+          "label": "loan  €900",
+          "at": 0.9,
+          "color": "panel"
+        },
+        {
+          "label": "re-deposit  €810",
+          "at": 1.55
+        },
+        {
+          "label": "loan  €729",
+          "at": 2.15,
+          "color": "panel"
+        },
+        {
+          "label": "…",
+          "at": 2.7
+        }
+      ],
+      "ticks": [
+        0.25,
+        1.05,
+        1.85,
+        2.65
+      ]
+    },
+    {
+      "type": "photo",
+      "t0": 13.9,
+      "t1": 17.4,
+      "image": "bank_branch.jpg",
+      "tint": 0.18,
+      "drift": 1.2,
+      "headline": "FINE — UNTIL EVERYONE ASKS AT ONCE",
+      "sub": "that is a bank run, and it is why the 4% needs a safety net",
+      "at": 0.7,
+      "ticks": [
+        0.9
+      ]
+    },
+    {
+      "type": "outro",
+      "t0": 17.4,
+      "t1": 20.2,
+      "headline": "FRACTIONAL RESERVE BANKING",
+      "chips": [
+        {
+          "a": "10%",
+          "b": "kept as reserve"
+        },
+        {
+          "a": "90%",
+          "b": "lent out again"
+        },
+        {
+          "a": "10×",
+          "b": "the same euro, on paper"
+        }
+      ],
+      "ticks": [
+        0.5,
+        0.66,
+        0.82
+      ]
+    }
+  ]
+}
