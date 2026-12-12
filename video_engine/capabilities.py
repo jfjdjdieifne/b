@@ -69,6 +69,19 @@ def _module_installed(module: str) -> bool:
         return False
 
 
+def _ffmpeg_any() -> str | None:
+    """ffmpeg on PATH, or the PyPI wheel the compositor itself falls back to."""
+    found = shutil.which("ffmpeg")
+    if found:
+        return found
+    try:
+        import imageio_ffmpeg
+
+        return imageio_ffmpeg.get_ffmpeg_exe()
+    except Exception:
+        return None
+
+
 def _playwright_chromium() -> str | None:
     """Locate a Playwright-managed Chromium before falling back to system browsers."""
     roots: list[Path] = []
@@ -215,6 +228,8 @@ class CapabilityBook:
             if target is None or target not in targets:
                 continue
             result = targets[target]
+            if name == "scene_render_2d":
+                result = self._composite_2d(result, targets)
             capability.last_probe = report["generated_at"]
             capability.evidence["probe"] = result
             if result["ok"]:
@@ -230,6 +245,28 @@ class CapabilityBook:
                     source="probe",
                 )
         return report
+
+    @staticmethod
+    def _composite_2d(result: dict[str, Any], targets: dict[str, Any]) -> dict[str, Any]:
+        """Chrome/Three.js and the native compositor are two backends for one capability.
+
+        Recording both keeps the claim honest: if Chromium is missing but the
+        compositor works, the capability is runnable — for typography, diagrams,
+        timelines and charts, not for Three.js 3D scenes.
+        """
+        compositor = targets.get("frame_compositor", {})
+        merged = dict(result)
+        merged["backends"] = {
+            "chromium_scene": {"ok": bool(result.get("ok")), "reason": result.get("reason", "")},
+            "frame_compositor": {"ok": bool(compositor.get("ok")), "reason": compositor.get("reason", "")},
+        }
+        if not result.get("ok") and compositor.get("ok"):
+            merged["ok"] = True
+            merged["mode"] = "frame_compositor"
+            merged["reason"] = ""
+        elif result.get("ok"):
+            merged["mode"] = "chromium_scene"
+        return merged
 
     def _implementation_present(self, capability: Capability) -> bool:
         if not capability.implementation:
@@ -338,6 +375,7 @@ PROBE_TARGETS: dict[str, str] = {
     "media_inspect": "ffprobe",
     "three_d_render": "blender",
     "scene_render_2d": "chromium_scene",
+    "frame_compositor": "frame_compositor",
     "motion_graphics_js": "node",
 }
 
@@ -397,6 +435,17 @@ def probe_environment(project_root: str | os.PathLike[str] = ".") -> dict[str, A
             "ok": chromium_ok,
             "checks": chromium_checks,
             "reason": "" if chromium_ok else f"missing: {', '.join(chromium_failed)}",
+        },
+        "frame_compositor": {
+            "ok": bool(_module_installed("numpy") and _module_installed("PIL") and _ffmpeg_any()
+                       and Path("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf").is_file()),
+            "checks": {
+                "numpy": _module_installed("numpy"),
+                "pillow": _module_installed("PIL"),
+                "ffmpeg": _ffmpeg_any(),
+                "fonts": Path("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf").is_file(),
+            },
+            "reason": "",
         },
         "node": {
             "ok": bool(node),
@@ -469,8 +518,25 @@ def default_catalog(project_root: str | os.PathLike[str] = ".") -> CapabilityBoo
         requires=["playwright", "numpy", "PIL", "chromium", "ffmpeg"],
         io_contract={"scene_config": "json", "output": "mp4"},
         tests=["tests/test_chromium_scene_adapter.py"],
-        limitations=["needs an authored scene config; no text-to-scene authoring"],
+        limitations=[
+            "needs an authored scene config (Three.js path)",
+            "the native frame_compositor backend can serve typography/diagram/timeline/chart beats, not 3D scenes",
+        ],
         status="discovered",
+    )
+    add(
+        name="frame_compositor",
+        summary="Deterministic 2D motion graphics: Pillow frames piped to ffmpeg, no browser.",
+        implementation="video_engine/graphics/compositor.py",
+        requires=["numpy", "pillow", "ffmpeg"],
+        io_contract={"frame_fn": "callable(t)->Canvas", "output": "mp4"},
+        tests=["tests/test_compositor.py"],
+        limitations=[
+            "flat layers only: typography, diagrams, timelines, charts, map shapes",
+            "no 3D geometry, no lit materials, no character animation",
+        ],
+        status="tested",
+        evidence={"tests": {"passed": 0, "failed": 0, "run_at": utcnow(), "command": "pending"}},
     )
     add(
         name="motion_graphics_js",

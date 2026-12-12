@@ -162,3 +162,47 @@ class ProbeTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class CompositeBackendTests(unittest.TestCase):
+    """One capability, two backends: the claim must record which one served it."""
+
+    def report(self, chromium_ok, compositor_ok):
+        return {
+            "generated_at": "2026-12-11T00:00:00Z",
+            "project_root": ".",
+            "python": "3.11",
+            "targets": {
+                "ffmpeg": {"ok": False, "checks": {"ffmpeg": None}, "reason": "ffmpeg not on PATH"},
+                "ffprobe": {"ok": False, "checks": {"ffprobe": None}, "reason": "missing"},
+                "blender": {"ok": False, "checks": {"executable": None}, "reason": "blender not on PATH"},
+                "chromium_scene": {"ok": chromium_ok, "checks": {"entrypoint": None}, "reason": "" if chromium_ok else "missing: playwright_module"},
+                "frame_compositor": {"ok": compositor_ok, "checks": {"numpy": compositor_ok}, "reason": "" if compositor_ok else "numpy missing"},
+                "node": {"ok": False, "checks": {"node": None}, "reason": "node not on PATH"},
+            },
+        }
+
+    def test_compositor_backend_makes_2d_runnable_and_says_so(self):
+        book = default_catalog(".")
+        with patch("video_engine.capabilities.probe_environment", return_value=self.report(False, True)):
+            book.probe()
+        capability = book.get("scene_render_2d")
+        self.assertEqual(capability.status, "runnable")
+        probe = capability.evidence["probe"]
+        self.assertEqual(probe["mode"], "frame_compositor")
+        self.assertFalse(probe["backends"]["chromium_scene"]["ok"])
+        self.assertTrue(probe["backends"]["frame_compositor"]["ok"])
+
+    def test_no_backend_keeps_it_discovered(self):
+        book = default_catalog(".")
+        with patch("video_engine.capabilities.probe_environment", return_value=self.report(False, False)):
+            book.probe()
+        self.assertEqual(book.get("scene_render_2d").status, "discovered")
+        # the module exists, so a failing probe leaves it discoverable, never runnable
+        self.assertEqual(book.get("frame_compositor").status, "discovered")
+
+    def test_chromium_is_preferred_when_both_work(self):
+        book = default_catalog(".")
+        with patch("video_engine.capabilities.probe_environment", return_value=self.report(True, True)):
+            book.probe()
+        self.assertEqual(book.get("scene_render_2d").evidence["probe"]["mode"], "chromium_scene")
