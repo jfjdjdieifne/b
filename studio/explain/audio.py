@@ -115,8 +115,10 @@ def render_bed(spec, out_path):
         sig = {"tick": _tick, "impact": _impact, "riser": _riser}.get(kind, _tick)()
         add(sig, e["t"], e.get("gain", 0.3))
 
-    # gentle master: soft clip + fade out
-    mix = np.tanh(mix * 1.4) * 0.9
+    # gentle master: soft clip, normalise to -1.5 dBFS, fade out
+    mix = np.tanh(mix * 1.6)
+    peak = float(np.abs(mix).max()) or 1.0
+    mix = mix * (0.84 / peak)
     fade = int(0.6 * SR)
     mix[-fade:] *= np.linspace(1, 0, fade)
     mix[: int(0.15 * SR)] *= np.linspace(0, 1, int(0.15 * SR))
