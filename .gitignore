@@ -1,0 +1,3 @@
+out/*.wav
+out/*.bed.*
+__pycache__/

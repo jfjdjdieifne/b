@@ -1,0 +1,230 @@
+{
+  "sample_fps": 2.0,
+  "motion_hz": 8.0,
+  "videos": [
+    {
+      "ref": "R01",
+      "frames": 288,
+      "fps": 24.0,
+      "duration_s": 12.0,
+      "size": [
+        1276,
+        718
+      ],
+      "halfsecond_samples": 24,
+      "candidate_cuts": 0,
+      "motion_rows": 96,
+      "pages": 1
+    },
+    {
+      "ref": "R02",
+      "frames": 556,
+      "fps": 29.97040427703611,
+      "duration_s": 18.552,
+      "size": [
+        668,
+        370
+      ],
+      "halfsecond_samples": 38,
+      "candidate_cuts": 0,
+      "motion_rows": 139,
+      "pages": 2
+    },
+    {
+      "ref": "R03",
+      "frames": 1834,
+      "fps": 30.0,
+      "duration_s": 61.133,
+      "size": [
+        960,
+        720
+      ],
+      "halfsecond_samples": 123,
+      "candidate_cuts": 1,
+      "motion_rows": 459,
+      "pages": 6
+    },
+    {
+      "ref": "R04",
+      "frames": 651,
+      "fps": 24.0,
+      "duration_s": 27.125,
+      "size": [
+        720,
+        1280
+      ],
+      "halfsecond_samples": 55,
+      "candidate_cuts": 11,
+      "motion_rows": 217,
+      "pages": 3
+    },
+    {
+      "ref": "R05",
+      "frames": 420,
+      "fps": 30.0,
+      "duration_s": 14.0,
+      "size": [
+        1268,
+        718
+      ],
+      "halfsecond_samples": 28,
+      "candidate_cuts": 1,
+      "motion_rows": 105,
+      "pages": 2
+    },
+    {
+      "ref": "R06",
+      "frames": 2436,
+      "fps": 30.0,
+      "duration_s": 81.2,
+      "size": [
+        720,
+        1280
+      ],
+      "halfsecond_samples": 163,
+      "candidate_cuts": 0,
+      "motion_rows": 609,
+      "pages": 7
+    },
+    {
+      "ref": "R07",
+      "frames": 1200,
+      "fps": 30.0,
+      "duration_s": 40.0,
+      "size": [
+        720,
+        392
+      ],
+      "halfsecond_samples": 80,
+      "candidate_cuts": 4,
+      "motion_rows": 300,
+      "pages": 4
+    },
+    {
+      "ref": "R08",
+      "frames": 216,
+      "fps": 15.0,
+      "duration_s": 14.4,
+      "size": [
+        1280,
+        720
+      ],
+      "halfsecond_samples": 27,
+      "candidate_cuts": 5,
+      "motion_rows": 108,
+      "pages": 2
+    },
+    {
+      "ref": "R09",
+      "frames": 656,
+      "fps": 30.0,
+      "duration_s": 21.867,
+      "size": [
+        720,
+        1280
+      ],
+      "halfsecond_samples": 44,
+      "candidate_cuts": 0,
+      "motion_rows": 164,
+      "pages": 2
+    },
+    {
+      "ref": "R10",
+      "frames": 290,
+      "fps": 24.0,
+      "duration_s": 12.083,
+      "size": [
+        720,
+        1280
+      ],
+      "halfsecond_samples": 25,
+      "candidate_cuts": 0,
+      "motion_rows": 97,
+      "pages": 2
+    },
+    {
+      "ref": "R11",
+      "frames": 1200,
+      "fps": 30.0,
+      "duration_s": 40.0,
+      "size": [
+        1280,
+        720
+      ],
+      "halfsecond_samples": 80,
+      "candidate_cuts": 2,
+      "motion_rows": 300,
+      "pages": 4
+    },
+    {
+      "ref": "R12",
+      "frames": 601,
+      "fps": 30.0,
+      "duration_s": 20.033,
+      "size": [
+        1276,
+        720
+      ],
+      "halfsecond_samples": 41,
+      "candidate_cuts": 1,
+      "motion_rows": 151,
+      "pages": 2
+    },
+    {
+      "ref": "R13",
+      "frames": 729,
+      "fps": 23.976,
+      "duration_s": 30.405,
+      "size": [
+        1276,
+        720
+      ],
+      "halfsecond_samples": 61,
+      "candidate_cuts": 6,
+      "motion_rows": 243,
+      "pages": 3
+    },
+    {
+      "ref": "R14",
+      "frames": 384,
+      "fps": 15.0,
+      "duration_s": 25.6,
+      "size": [
+        716,
+        1274
+      ],
+      "halfsecond_samples": 48,
+      "candidate_cuts": 0,
+      "motion_rows": 192,
+      "pages": 2
+    },
+    {
+      "ref": "R15",
+      "frames": 1387,
+      "fps": 30.0,
+      "duration_s": 46.233,
+      "size": [
+        624,
+        350
+      ],
+      "halfsecond_samples": 93,
+      "candidate_cuts": 48,
+      "motion_rows": 347,
+      "pages": 4
+    },
+    {
+      "ref": "R16",
+      "frames": 1751,
+      "fps": 30.0,
+      "duration_s": 58.367,
+      "size": [
+        548,
+        300
+      ],
+      "halfsecond_samples": 117,
+      "candidate_cuts": 10,
+      "motion_rows": 438,
+      "pages": 5
+    }
+  ]
+}

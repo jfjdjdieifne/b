@@ -1,0 +1,43 @@
+{
+  "snapshot_date": "2026-12-11",
+  "source": "google_drive",
+  "note": "فهرس مجلدات وأصول الفيديو على درايف لحظة السحب. كل شي هنا للقراءة فقط ولم يُنقل من مكانه.",
+  "root_folders": [
+    {"name": "VIDEO STUDIO — START HERE", "id": "1wyEvNfgln5bvlquVQwKmhl2N0xEQepNp", "role": "onboarding + media index", "files": 8},
+    {"name": "AutoVideo Engine — V6 Multi-Style Studio", "id": "1zzINUmipU18_wd5eHB-h_fOkKYYdZE-b", "role": "engine v6", "files": 16},
+    {"name": "GOLD ENGINE — script→video (from approved WWI v2)", "id": "17ic1VjyRhaBh_dAE6XpIu_MbF2euvali", "role": "engine + WWI production", "files": 50},
+    {"name": "GOLD Explainer Engine", "id": "1LKhjUpjC_1X9uv6vcKXc5zYYxT-6JLln", "role": "engine package + forensic docs", "files": 15},
+    {"name": "Ref Studies — دراسات المراجع (فریم-فریم)", "id": "1hYHn40_IawAQkBO1u0zoFPU1h4-6KXYC", "role": "reference studies + tooling", "files": 73},
+    {"name": "YouTube Downloads", "id": "1E0hB3aF-_oJ3l45NC_NmPmAZAwmPcf4V", "role": "reference clips + probe tools", "files": 18},
+    {"name": "مراجع تعليمية", "id": "1b4wtrSarcin4XFfANLDtK63Yvxp_Q4jr", "role": "16 reference clips measured by GOLD", "files": 16, "total_bytes": 195736000},
+    {"name": "Pablo Escobar V5 — Motion Style", "id": "1TdMTFMsIvv8cCqpp2HAfA30quRykJzPo", "role": "legacy engine + motion prototypes", "files": 51},
+    {"name": "5 Skills That Make You More Valuable — Video Project", "id": "1FkRpnmoncc6f8iX2toGfP3xfObN7aGBq", "role": "production example", "files": 8},
+    {"name": "Pablo Escobar Documentary v3 — Final", "id": "1C3jz0kMXz9cMl2E2yCA2MPkd8Lz0NeAx", "role": "film output"},
+    {"name": "Pablo Escobar YouTube Revised 2026-10-12", "id": "1c_tLNH9P9Ok5Y6VfqvUTgjW2L2IedeC_", "role": "film output"},
+    {"name": "V10 Final Video", "id": "169nojZdMOtmiAX1Hc7ZlmWqLM86Dl6Ot", "role": "film output"},
+    {"name": "Five Rules for Success — Script Approval", "id": "1dSky1YcoB1K4rzN7ldt9tdhSDR5LihUH", "role": "script approval"},
+    {"name": "Motivation Reset — Script Approval", "id": "1V6NE6TWkTQR9mHPxEXffFoCopHNaXxYq", "role": "script approval"},
+    {"name": "Motivation Is a Bad Boss — The Science of Starting", "id": "1eFovAUL8Kr2V_t7mIofYt_Wrr_Dl3dU9", "role": "film output"},
+    {"name": "You Are Not Allowed to Stop — Script Approval", "id": "1yCd-HR3LFRzJrT3BwSvKp1CWzoRCP7b9", "role": "script approval"}
+  ],
+  "engine_subfolders": [
+    {"name": "AI Director Kit — عدة الأيجنت", "id": "14HxMPs32AKd7V72wMOw2g9M60mvYdTl7", "parent": "YouTube Downloads", "files": 11},
+    {"name": "Escobar Demos — 01 Vaping style", "id": "1eKXnqrO9dzA8liNAbnTFcYxQgQheOAG7", "parent": "YouTube Downloads", "files": 41},
+    {"name": "Phone Ad Mystery / Stickman engine", "id": "1IdIBX_2rHJrjq2nFjaoFGhD1e0J-HxQr", "files": 31},
+    {"name": "5 Skills project internals (quality_gate.py)", "id": "1dktrcxf8M2utu4dxUqpYjgC-s4k0d1wg"},
+    {"name": "VIDEO STUDIO / 01_FILMS — APPROVAL STATUS IN NAMES", "id": "1ffdAu5V2mUAswbvULghVZXoKy0DydsNa"},
+    {"name": "VIDEO STUDIO / 02_VOICE AND RECOVERY", "id": "1UgyHLZ1LVKEfqsSU-gtWWdunxj8NPmXh"},
+    {"name": "VIDEO STUDIO / 90_HISTORY", "id": "1whG6Gwwqcshlf0OUlOQLyaVFRq2cFfFk"},
+    {"name": "GOLD Explainer / WWI V2.1 Independent Intro Review", "id": "1r1VAKd-SHIfemJwIzgeS4vH_oEEmZO_Z", "parent": "GOLD Explainer Engine"},
+    {"name": "Ref Studies / Titan V2 — Full Film and Recovery", "id": "1tfo6kEDDQRa6K6oThEwoXLb3g8LbUevD", "parent": "Ref Studies"}
+  ],
+  "embedded_engine": {
+    "source_zip": "GOLD_Explainer_Engine_2026-10-23.zip",
+    "drive_id": "1bgKcvFn-6IitNETjMWMfNv1Q2DdggsTM",
+    "bytes": 41234928,
+    "extracted_to": "01-engines/gold-explainer/gold/",
+    "entry_point": "01-engines/gold-explainer/gold/README.md",
+    "reference_clips_manifest": "01-engines/gold-explainer/gold/reference_study/manifest.json"
+  },
+  "committed_totals": {"files": 410, "bytes_approx": 105906176}
+}

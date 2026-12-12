@@ -1,0 +1,15 @@
+Have you ever been talking to a friend about something oddly specific—and then, later, you open your phone and there’s an ad for it?
+
+Say you’re chatting about getting a parrot. Your phone’s face down. You haven’t searched for birds. Then you open an app—and there’s an ad for bird cages.
+
+You’d stop for a second, right? And think: wait… is that really just a coincidence? Or was my phone listening?
+
+Honestly, it’s a creepy thought. And when I started looking into it, I found real stories—and some claims—that make the whole thing sound even stranger.
+
+But an ad showing up after a conversation doesn’t tell us what caused it. So let’s separate what’s documented from what people suspect.
+
+Back in 2016, the FTC warned twelve app developers whose apps appeared to contain SilverPush code. The technology could use a phone’s microphone to detect hidden sound markers in TV ads—almost like an inaudible barcode. That’s not the same as understanding your conversation, and those warning letters didn’t prove that ordinary conversations were being recorded. SilverPush said its service wasn’t then used in the United States.
+
+Years later, the FTC finalized orders over “Active Listening” marketing claims. The agency said that service wasn’t based on voice data. And those orders didn’t prove that phones secretly recorded customers.
+
+So if your phone doesn’t need to record your conversation to show you a weirdly specific ad… how do companies like Facebook seem to know what you might be interested in? And how can we tell the difference between clever targeting and something more troubling?

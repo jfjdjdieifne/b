@@ -1,0 +1,43 @@
+You tell a friend you’re thinking about a parrot.
+
+Your phone lies face down beside you, locked, untouched.
+
+No bird search. No click. Nothing on the screen.
+
+Minutes later, you open an app.
+
+A birdcage ad appears. The match feels uncomfortably exact.
+
+Did your phone hear that conversation?
+
+Maybe. But suspicion isn’t proof.
+
+And an ad appearing after a chat tells us timing, not cause.
+
+To find out what the evidence really says, we need to separate documented facts from claims.
+
+Let’s put the public record beside the speculation.
+
+First, the detail that gave this fear a real foothold.
+
+In 2016, the FTC warned 12 app developers; their apps appeared to contain Silver Push code.
+
+That code could use a phone mic to detect hidden sound markers in TV ads.
+
+Like a bar code: the mic recognizes a signal, not the words in a room.
+
+Recognizing a marker isn’t understanding a conversation. The letters didn’t prove ordinary chats were recorded.
+
+Silver Push said its service wasn’t then used in the United States.
+
+Years later, another FTC case addressed “Active Listening” marketing claims.
+
+The agency said that service wasn’t based on voice data.
+
+Those orders don’t prove phones secretly recorded customers either.
+
+So if a phone needn’t record to show an ad, what else can connect an interest? Searches, app use, purchases, even shared devices.
+
+The ad is real. The cause is still unknown.
+
+How might platforms infer what matters to you? Let’s trace the routes.

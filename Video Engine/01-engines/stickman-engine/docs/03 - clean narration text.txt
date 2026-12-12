@@ -1,0 +1,9 @@
+You tell a friend you want a parrot. Your phone is face down. No bird searches. Then you open an app, and there’s an ad for bird cages. Did it hear you? If not, why does the ad feel so perfectly timed? Coincidence, or something behind the screen?
+
+In 2016, the Federal Trade Commission, an American agency that polices unfair business practices, warned twelve app developers. Their apps appeared to contain SilverPush code. SilverPush means software that helped advertisers identify which TV ads played nearby. It could use a phone microphone to detect a hidden sound marker, like an inaudible barcode, not understand your conversation. Did the letters prove those apps tracked people? No. SilverPush said its service wasn’t then used in the United States.
+
+A decade later, the same agency finalized orders over “Active Listening” claims. Active Listening means a marketing service claimed to target ads from smart-device conversations. The agency said it did not use audio data. The orders settled allegations of deceptive marketing; they did not prove phones secretly recorded customers. So what caused the bird-cage ad: listening, another clue, or coincidence?
+
+The ad alone can’t tell us. We’ll trace what microphones can detect, how ads can use other clues, and what the evidence can show, and what it cannot. ...
+
+There are documented ways to detect sounds from TV ads, and claims about listening-based ads. But neither record proves your phone recorded you, or explains this ad. That’s what we’re going to investigate.

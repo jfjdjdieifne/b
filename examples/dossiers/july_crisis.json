@@ -1,0 +1,215 @@
+{
+  "subject": "The July Crisis and the outbreak of the First World War",
+  "language": "en",
+  "audience": "general",
+  "target_seconds": 120,
+  "metadata": {
+    "purpose": "Schema demonstration for the explanation compiler. Sources are placeholders: replace every source with a verified citation before any production use.",
+    "status": "not researched, not rendered"
+  },
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Placeholder reference A",
+      "publisher": "Example Reference Publisher",
+      "url": "https://example.org/july-crisis-a",
+      "accessed_at": "2026-12-11",
+      "kind": "reference",
+      "rights": "unknown"
+    },
+    {
+      "id": "s2",
+      "title": "Placeholder archive B",
+      "publisher": "Example Archive",
+      "url": "https://example.org/archive-b",
+      "accessed_at": "2026-12-11",
+      "kind": "archive",
+      "rights": "cleared"
+    },
+    {
+      "id": "s3",
+      "title": "Placeholder dataset C",
+      "publisher": "Example Data Institute",
+      "url": "https://example.org/data-c",
+      "accessed_at": "2026-12-11",
+      "kind": "dataset",
+      "rights": "cc-by"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "text": "Archduke Franz Ferdinand was assassinated in Sarajevo on 28 June 1914.",
+      "status": "established",
+      "confidence": "high",
+      "source_ids": [
+        "s1",
+        "s2"
+      ],
+      "visual_evidence": true
+    },
+    {
+      "id": "c2",
+      "text": "Austria-Hungary issued an ultimatum to Serbia on 23 July 1914.",
+      "status": "established",
+      "confidence": "high",
+      "source_ids": [
+        "s1"
+      ]
+    },
+    {
+      "id": "c3",
+      "text": "Russian mobilisation was read in Berlin as a decision for war.",
+      "status": "disputed",
+      "confidence": "medium",
+      "source_ids": [
+        "s1"
+      ],
+      "framing": "Historians disagree: some emphasise mobilisation, others the Schlieffen Plan's timetable."
+    },
+    {
+      "id": "c4",
+      "text": "Germany declared war on Russia on 1 August 1914.",
+      "status": "established",
+      "confidence": "high",
+      "source_ids": [
+        "s1"
+      ]
+    },
+    {
+      "id": "c5",
+      "text": "Alliance obligations turned a regional dispute into a continental war.",
+      "status": "established",
+      "confidence": "high",
+      "source_ids": [
+        "s1"
+      ]
+    },
+    {
+      "id": "c6",
+      "text": "The street where the assassination happened, reconstructed in 3D.",
+      "status": "reconstructed",
+      "confidence": "medium",
+      "source_ids": [
+        "s2"
+      ],
+      "reconstruction_note": "Reconstruction from dated photographs; not archival footage."
+    }
+  ],
+  "concepts": [
+    {
+      "id": "k1",
+      "name": "Sarajevo, 28 June 1914",
+      "summary": "The assassination that started the countdown.",
+      "kind": "chronology",
+      "difficulty": 1,
+      "claim_ids": [
+        "c1"
+      ],
+      "takeaway": "A single afternoon in Sarajevo started a five-week countdown."
+    },
+    {
+      "id": "k2",
+      "name": "The alliance system",
+      "summary": "Two blocs, each obliged to mobilise.",
+      "kind": "network",
+      "difficulty": 3,
+      "prerequisite_ids": [
+        "k1"
+      ],
+      "claim_ids": [
+        "c5"
+      ],
+      "takeaway": "Every promise made a wider war more likely."
+    },
+    {
+      "id": "k3",
+      "name": "The ultimatum and mobilisation",
+      "summary": "23 July to 1 August, day by day.",
+      "kind": "chronology",
+      "difficulty": 2,
+      "prerequisite_ids": [
+        "k1",
+        "k2"
+      ],
+      "claim_ids": [
+        "c2",
+        "c3",
+        "c4"
+      ],
+      "takeaway": "Eleven days of decisions, each narrowing the next."
+    },
+    {
+      "id": "k4",
+      "name": "How a local dispute became a world war",
+      "summary": "The causal chain through alliances and timetables.",
+      "kind": "causal_chain",
+      "difficulty": 4,
+      "prerequisite_ids": [
+        "k2",
+        "k3"
+      ],
+      "claim_ids": [
+        "c5",
+        "c3",
+        "c4"
+      ],
+      "takeaway": "No single decision caused the war; the system did."
+    },
+    {
+      "id": "k5",
+      "name": "The scale of it",
+      "summary": "Mobilised men and casualties in the first months.",
+      "kind": "comparison",
+      "difficulty": 2,
+      "prerequisite_ids": [
+        "k4"
+      ],
+      "claim_ids": [
+        "c5"
+      ],
+      "takeaway": "The numbers were beyond any pre-war plan."
+    },
+    {
+      "id": "k6",
+      "name": "The street in Sarajevo",
+      "summary": "Reconstructing the physical space of the assassination.",
+      "kind": "geography",
+      "difficulty": 2,
+      "prerequisite_ids": [
+        "k1"
+      ],
+      "claim_ids": [
+        "c6"
+      ],
+      "takeaway": "Geography explains why the motorcade was exposed."
+    }
+  ],
+  "edges": [
+    {
+      "cause_id": "k1",
+      "effect_id": "k3",
+      "mechanism": "ultimatum",
+      "claim_ids": [
+        "c2"
+      ]
+    },
+    {
+      "cause_id": "k2",
+      "effect_id": "k4",
+      "mechanism": "alliance obligations",
+      "claim_ids": [
+        "c5"
+      ]
+    },
+    {
+      "cause_id": "k3",
+      "effect_id": "k4",
+      "mechanism": "mobilisation timetables",
+      "claim_ids": [
+        "c3",
+        "c4"
+      ]
+    }
+  ]
+}

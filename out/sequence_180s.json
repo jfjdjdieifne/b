@@ -1,0 +1,1803 @@
+{
+  "duration": 180.0,
+  "shots": [
+    {
+      "index": 0,
+      "start": 0.0,
+      "duration": 0.633,
+      "kind": "insert",
+      "move": "push",
+      "lens": "normal",
+      "transition": "sound_bridge",
+      "card": "smoke_wipe",
+      "sources": [
+        "vaping"
+      ],
+      "backend": "three_d",
+      "subject": "",
+      "needs_engine": true
+    },
+    {
+      "index": 1,
+      "start": 0.633,
+      "duration": 0.883,
+      "kind": "reveal",
+      "move": "pull",
+      "lens": "wide",
+      "transition": "whip_zoom",
+      "card": "archive_block_caption",
+      "sources": [
+        "ww2p1"
+      ],
+      "backend": "footage",
+      "subject": "",
+      "needs_engine": true
+    },
+    {
+      "index": 2,
+      "start": 1.516,
+      "duration": 1.007,
+      "kind": "insert",
+      "move": "static",
+      "lens": "wide",
+      "transition": "match_cut",
+      "card": "unit_block_crawl",
+      "sources": [
+        "ww2p2"
+      ],
+      "backend": "graphics_2d",
+      "subject": "",
+      "needs_engine": true
+    },
+    {
+      "index": 3,
+      "start": 2.523,
+      "duration": 0.704,
+      "kind": "detail",
+      "move": "orbit",
+      "lens": "macro",
+      "transition": "whip_pan",
+      "card": "city_labels_slide",
+      "sources": [
+        "ww2p1"
+      ],
+      "backend": "graphics_2d",
+      "subject": "",
+      "needs_engine": true
+    },
+    {
+      "index": 4,
+      "start": 3.227,
+      "duration": 0.503,
+      "kind": "insert",
+      "move": "push",
+      "lens": "normal",
+      "transition": "j_cut",
+      "card": "meta_self_reference",
+      "sources": [
+        "ww2p2"
+      ],
+      "backend": "footage",
+      "subject": "",
+      "needs_engine": true
+    },
+    {
+      "index": 5,
+      "start": 3.731,
+      "duration": 2.251,
+      "kind": "macro",
+      "move": "pull",
+      "lens": "macro",
+      "transition": "cut",
+      "card": "big_product_crosses",
+      "sources": [
+        "vaping"
+      ],
+      "backend": "three_d",
+      "subject": "",
+      "needs_engine": true
+    },
+    {
+      "index": 6,
+      "start": 5.982,
+      "duration": 2.223,
+      "kind": "establishing",
+      "move": "crane",
+      "lens": "wide",
+      "transition": "dip",
+      "card": "hedge_caption_joke",
+      "sources": [
+        "ww2p1"
+      ],
+      "backend": "footage",
+      "subject": "",
+      "needs_engine": true
+    },
+    {
+      "index": 7,
+      "start": 8.205,
+      "duration": 2.414,
+      "kind": "wide",
+      "move": "static",
+      "lens": "wide",
+      "transition": "sound_bridge",
+      "card": "drawn_arrow_telegraph",
+      "sources": [
+        "ww2p2"
+      ],
+      "backend": "graphics_2d",
+      "subject": "",
+      "needs_engine": true
+    },
+    {
+      "index": 8,
+      "start": 10.619,
+      "duration": 1.612,
+      "kind": "detail",
+      "move": "orbit",
+      "lens": "macro",
+      "transition": "j_cut",
+      "card": "one_delta_compare",
+      "sources": [
+        "ww2p1"
+      ],
+      "backend": "graphics_2d",
+      "subject": "",
+      "needs_engine": true
+    },
+    {
+      "index": 9,
+      "start": 12.23,
+      "duration": 0.677,
+      "kind": "establishing",
+      "move": "push",
+      "lens": "normal",
+      "transition": "light_leak",
+      "card": "black_beat_inscene",
+      "sources": [
+        "vaping"
+      ],
+      "backend": "footage",
+      "subject": "",
+      "needs_engine": false
+    },
+    {
+      "index": 10,
+      "start": 12.907,
+      "duration": 1.698,
+      "kind": "detail",
+      "move": "pull",
+      "lens": "wide",
+      "transition": "dip",
+      "card": "red_danger_icon",
+      "sources": [
+        "vaping"
+      ],
+      "backend": "three_d",
+      "subject": "",
+      "needs_engine": true
+    },
+    {
+      "index": 11,
+      "start": 14.605,
+      "duration": 1.747,
+      "kind": "macro",
+      "move": "static",
+      "lens": "macro",
+      "transition": "sound_bridge",
+      "card": "western_parody_card",
+      "sources": [
+        "ww2p2"
+      ],
+      "backend": "footage",
+      "subject": "",
+      "needs_engine": true
+    },
+    {
+      "index": 12,
+      "start": 16.352,
+      "duration": 0.648,
+      "kind": "wide",
+      "move": "track",
+      "lens": "normal",
+      "transition": "match_cut",
+      "card": "tool_cut_archive",
+      "sources": [
+        "ww2p1"
+      ],
+      "backend": "three_d",
+      "subject": "",
+      "needs_engine": true
+    },
+    {
+      "index": 13,
+      "start": 17.0,
+      "duration": 1.296,
+      "kind": "macro",
+      "move": "orbit",
+      "lens": "wide",
+      "transition": "whip_pan",
+      "card": "smoke_wipe",
+      "sources": [
+        "vaping"
+      ],
+      "backend": "graphics_2d",
+      "subject": "",
+      "needs_engine": true
+    },
+    {
+      "index": 14,
+      "start": 18.296,
+      "duration": 0.722,
+      "kind": "reaction",
+      "move": "pull",
+      "lens": "normal",
+      "transition": "dip",
+      "card": "mirror_gag_motif",
+      "sources": [
+        "ww2p2"
+      ],
+      "backend": "footage",
+      "subject": "",
+      "needs_engine": true
+    },
+    {
+      "index": 15,
+      "start": 19.018,
+      "duration": 0.669,
+      "kind": "reveal",
+      "move": "static",
+      "lens": "tele",
+      "transition": "whip_zoom",
+      "card": "red_flood_expansion",
+      "sources": [
+        "ww2p1"
+      ],
+      "backend": "three_d",
+      "subject": "",
+      "needs_engine": true
+    },
+    {
+      "index": 16,
+      "start": 19.687,
+      "duration": 1.111,
+      "kind": "detail",
+      "move": "push",
+      "lens": "macro",
+      "transition": "cut",
+      "card": "terrain_layer_map",
+      "sources": [
+        "ww2p2"
+      ],
+      "backend": "graphics_2d",
+      "subject": "",
+      "needs_engine": true
+    },
+    {
+      "index": 17,
+      "start": 20.798,
+      "duration": 0.938,
+      "kind": "insert",
+      "move": "orbit",
+      "lens": "wide",
+      "transition": "match_cut",
+      "card": "costume_change_state",
+      "sources": [
+        "ww2p1"
+      ],
+      "backend": "footage",
+      "subject": "",
+      "needs_engine": true
+    },
+    {
+      "index": 18,
+      "start": 21.736,
+      "duration": 0.877,
+      "kind": "wide",
+      "move": "track",
+      "lens": "normal",
+      "transition": "light_leak",
+      "card": "long_compare_hold",
+      "sources": [
+        "ww2p2"
+      ],
+      "backend": "graphics_2d",
+      "subject": "",
+      "needs_engine": true
+    },
+    {
+      "index": 19,
+      "start": 22.614,
+      "duration": 0.868,
+      "kind": "insert",
+      "move": "pull",
+      "lens": "normal",
+      "transition": "whip_pan",
+      "card": "empty_bubble_silence",
+      "sources": [
+        "ww2p1"
+      ],
+      "backend": "graphics_2d",
+      "subject": "",
+      "needs_engine": true
+    },
+    {
+      "index": 20,
+      "start": 23.482,
+      "duration": 0.701,
+      "kind": "macro",
+      "move": "push",
+      "lens": "macro",
+      "transition": "cut",
+      "card": "chapter_question_card",
+      "sources": [
+        "ww2p2"
+      ],
+      "backend": "footage",
+      "subject": "",
+      "needs_engine": true
+    },
+    {
+      "index": 21,
+      "start": 24.183,
+      "duration": 1.218,
+      "kind": "reveal",
+      "move": "orbit",
+      "lens": "tele",
+      "transition": "sound_bridge",
+      "card": "accumulate_sentence_static",
+      "sources": [
+        "ww2p1"
+      ],
+      "backend": "three_d",
+      "subject": "",
+      "needs_engine": true
+    },
+    {
+      "index": 22,
+      "start": 25.401,
+      "duration": 0.789,
+      "kind": "detail",
+      "move": "static",
+      "lens": "wide",
+      "transition": "match_cut",
+      "card": "character_card_hold",
+      "sources": [
+        "vaping"
+      ],
+      "backend": "graphics_2d",
+      "subject": "",
+      "needs_engine": true
+    },
+    {
+      "index": 23,
+      "start": 26.19,
+      "duration": 0.648,
+      "kind": "insert",
+      "move": "pull",
+      "lens": "normal",
+      "transition": "whip_zoom",
+      "card": "name_caption_photo_series",
+      "sources": [
+        "ww2p2"
+      ],
+      "backend": "footage",
+      "subject": "",
+      "needs_engine": true
+    },
+    {
+      "index": 24,
+      "start": 26.838,
+      "duration": 3.12,
+      "kind": "detail",
+      "move": "push",
+      "lens": "macro",
+      "transition": "dip",
+      "card": "white_space_pause",
+      "sources": [
+        "ww2p1"
+      ],
+      "backend": "graphics_2d",
+      "subject": "",
+      "needs_engine": true
+    },
+    {
+      "index": 25,
+      "start": 29.958,
+      "duration": 1.173,
+      "kind": "insert",
+      "move": "orbit",
+      "lens": "wide",
+      "transition": "sound_bridge",
+      "card": "globe_character",
+      "sources": [
+        "ww2p2"
+      ],
+      "backend": "footage",
+      "subject": "",
+      "needs_engine": true
+    },
+    {
+      "index": 26,
+      "start": 31.131,
+      "duration": 0.875,
+      "kind": "reaction",
+      "move": "handheld",
+      "lens": "normal",
+      "transition": "light_leak",
+      "card": "counter_escalate_black",
+      "sources": [
+        "ww2p1"
+      ],
+      "backend": "graphics_2d",
+      "subject": "",
+      "needs_engine": true
+    },
+    {
+      "index": 27,
+      "start": 32.006,
+      "duration": 0.628,
+      "kind": "macro",
+      "move": "static",
+      "lens": "wide",
+      "transition": "cut",
+      "card": "black_beat_inscene",
+      "sources": [
+        "vaping"
+      ],
+      "backend": "footage",
+      "subject": "",
+      "needs_engine": false
+    },
+    {
+      "index": 28,
+      "start": 32.634,
+      "duration": 1.176,
+      "kind": "insert",
+      "move": "pull",
+      "lens": "wide",
+      "transition": "j_cut",
+      "card": "word_quote_accumulate",
+      "sources": [
+        "vaping"
+      ],
+      "backend": "graphics_2d",
+      "subject": "",
+      "needs_engine": false
+    },
+    {
+      "index": 29,
+      "start": 33.81,
+      "duration": 0.66,
+      "kind": "detail",
+      "move": "orbit",
+      "lens": "macro",
+      "transition": "whip_pan",
+      "card": "overlay_link_persist",
+      "sources": [
+        "ww2p2"
+      ],
+      "backend": "footage",
+      "subject": "",
+      "needs_engine": true
+    },
+    {
+      "index": 30,
+      "start": 34.47,
+      "duration": 0.858,
+      "kind": "wide",
+      "move": "push",
+      "lens": "wide",
+      "transition": "whip_zoom",
+      "card": "map_blob_with_eyes",
+      "sources": [
+        "ww2p1"
+      ],
+      "backend": "footage",
+      "subject": "",
+      "needs_engine": true
+    },
+    {
+      "index": 31,
+      "start": 35.328,
+      "duration": 2.347,
+      "kind": "insert",
+      "move": "static",
+      "lens": "normal",
+      "transition": "sound_bridge",
+      "card": "big_product_crosses",
+      "sources": [
+        "vaping"
+      ],
+      "backend": "graphics_2d",
+      "subject": "",
+      "needs_engine": true
+    },
+    {
+      "index": 32,
+      "start": 37.675,
+      "duration": 2.878,
+      "kind": "reaction",
+      "move": "handheld",
+      "lens": "normal",
+      "transition": "match_cut",
+      "card": "army_name_blocks",
+      "sources": [
+        "ww2p2"
+      ],
+      "backend": "three_d",
+      "subject": "",
+      "needs_engine": true
+    },
+    {
+      "index": 33,
+      "start": 40.554,
+      "duration": 2.76,
+      "kind": "macro",
+      "move": "pull",
+      "lens": "macro",
+      "transition": "j_cut",
+      "card": "pun_caption",
+      "sources": [
+        "ww2p1"
+      ],
+      "backend": "three_d",
+      "subject": "",
+      "needs_engine": true
+    },
+    {
+      "index": 34,
+      "start": 43.313,
+      "duration": 1.106,
+      "kind": "reveal",
+      "move": "orbit",
+      "lens": "wide",
+      "transition": "light_leak",
+      "card": "big_product_crosses",
+      "sources": [
+        "vaping"
+      ],
+      "backend": "footage",
+      "subject": "",
+      "needs_engine": true
+    },
+    {
+      "index": 35,
+      "start": 44.42,
+      "duration": 0.946,
+      "kind": "detail",
+      "move": "static",
+      "lens": "wide",
+      "transition": "sound_bridge",
+      "card": "logo_sting_build",
+      "sources": [
+        "ww2p1"
+      ],
+      "backend": "graphics_2d",
+      "subject": "",
+      "needs_engine": true
+    },
+    {
+      "index": 36,
+      "start": 45.366,
+      "duration": 0.59,
+      "kind": "reveal",
+      "move": "push",
+      "lens": "tele",
+      "transition": "whip_zoom",
+      "card": "terrain_layer_map",
+      "sources": [
+        "ww2p2"
+      ],
+      "backend": "three_d",
+      "subject": "",
+      "needs_engine": true
+    },
+    {
+      "index": 37,
+      "start": 45.955,
+      "duration": 1.002,
+      "kind": "wide",
+      "move": "pull",
+      "lens": "normal",
+      "transition": "cut",
+      "card": "tinted_archive",
+      "sources": [
+        "vaping"
+      ],
+      "backend": "three_d",
+      "subject": "",
+      "needs_engine": false
+    },
+    {
+      "index": 38,
+      "start": 46.957,
+      "duration": 0.773,
+      "kind": "insert",
+      "move": "orbit",
+      "lens": "wide",
+      "transition": "match_cut",
+      "card": "industry_montage_grid",
+      "sources": [
+        "ww2p2"
+      ],
+      "backend": "three_d",
+      "subject": "",
+      "needs_engine": true
+    },
+    {
+      "index": 39,
+      "start": 47.73,
+      "duration": 0.667,
+      "kind": "detail",
+      "move": "static",
+      "lens": "wide",
+      "transition": "sound_bridge",
+      "card": "headline_cold_open",
+      "sources": [
+        "vaping"
+      ],
+      "backend": "graphics_2d",
+      "subject": "",
+      "needs_engine": true
+    },
+    {
+      "index": 40,
+      "start": 48.397,
+      "duration": 2.483,
+      "kind": "reveal",
+      "move": "push",
+      "lens": "tele",
+      "transition": "j_cut",
+      "card": "plane_swarm_sky",
+      "sources": [
+        "ww2p1"
+      ],
+      "backend": "graphics_2d",
+      "subject": "",
+      "needs_engine": true
+    },
+    {
+      "index": 41,
+      "start": 50.88,
+      "duration": 1.243,
+      "kind": "reaction",
+      "move": "handheld",
+      "lens": "normal",
+      "transition": "cut",
+      "card": "numbered_caption_series",
+      "sources": [
+        "ww2p1"
+      ],
+      "backend": "footage",
+      "subject": "",
+      "needs_engine": true
+    },
+    {
+      "index": 42,
+      "start": 52.123,
+      "duration": 0.767,
+      "kind": "insert",
+      "move": "orbit",
+      "lens": "wide",
+      "transition": "whip_pan",
+      "card": "long_compare_hold",
+      "sources": [
+        "ww2p2"
+      ],
+      "backend": "three_d",
+      "subject": "",
+      "needs_engine": true
+    },
+    {
+      "index": 43,
+      "start": 52.889,
+      "duration": 1.03,
+      "kind": "detail",
+      "move": "static",
+      "lens": "wide",
+      "transition": "dip",
+      "card": "character_card_hold",
+      "sources": [
+        "vaping"
+      ],
+      "backend": "graphics_2d",
+      "subject": "",
+      "needs_engine": true
+    },
+    {
+      "index": 44,
+      "start": 53.919,
+      "duration": 0.721,
+      "kind": "reveal",
+      "move": "pull",
+      "lens": "tele",
+      "transition": "light_leak",
+      "card": "solid_bed_sfx",
+      "sources": [
+        "vaping"
+      ],
+      "backend": "graphics_2d",
+      "subject": "",
+      "needs_engine": true
+    },
+    {
+      "index": 45,
+      "start": 54.64,
+      "duration": 0.815,
+      "kind": "reaction",
+      "move": "push",
+      "lens": "wide",
+      "transition": "match_cut",
+      "card": "comparison_result_card",
+      "sources": [
+        "ww2p2"
+      ],
+      "backend": "footage",
+      "subject": "",
+      "needs_engine": true
+    },
+    {
+      "index": 46,
+      "start": 55.454,
+      "duration": 0.954,
+      "kind": "reveal",
+      "move": "orbit",
+      "lens": "wide",
+      "transition": "j_cut",
+      "card": "flag_legend_build",
+      "sources": [
+        "ww2p1"
+      ],
+      "backend": "graphics_2d",
+      "subject": "",
+      "needs_engine": true
+    },
+    {
+      "index": 47,
+      "start": 56.408,
+      "duration": 2.257,
+      "kind": "wide",
+      "move": "track",
+      "lens": "normal",
+      "transition": "whip_zoom",
+      "card": "counter_on_object",
+      "sources": [
+        "vaping"
+      ],
+      "backend": "graphics_2d",
+      "subject": "",
+      "needs_engine": false
+    },
+    {
+      "index": 48,
+      "start": 58.666,
+      "duration": 0.599,
+      "kind": "macro",
+      "move": "static",
+      "lens": "wide",
+      "transition": "light_leak",
+      "card": "tinted_archive",
+      "sources": [
+        "vaping"
+      ],
+      "backend": "footage",
+      "subject": "",
+      "needs_engine": false
+    },
+    {
+      "index": 49,
+      "start": 59.265,
+      "duration": 1.119,
+      "kind": "wide",
+      "move": "push",
+      "lens": "normal",
+      "transition": "match_cut",
+      "card": "labeled_figures_card",
+      "sources": [
+        "ww2p2"
+      ],
+      "backend": "footage",
+      "subject": "",
+      "needs_engine": true
+    },
+    {
+      "index": 50,
+      "start": 60.383,
+      "duration": 1.096,
+      "kind": "detail",
+      "move": "pull",
+      "lens": "macro",
+      "transition": "whip_pan",
+      "card": "phone_ui_motif",
+      "sources": [
+        "ww2p1"
+      ],
+      "backend": "footage",
+      "subject": "",
+      "needs_engine": true
+    },
+    {
+      "index": 51,
+      "start": 61.48,
+      "duration": 2.247,
+      "kind": "reaction",
+      "move": "handheld",
+      "lens": "normal",
+      "transition": "dip",
+      "card": "negotiation_props",
+      "sources": [
+        "ww2p1"
+      ],
+      "backend": "three_d",
+      "subject": "",
+      "needs_engine": true
+    },
+    {
+      "index": 52,
+      "start": 63.727,
+      "duration": 1.106,
+      "kind": "reveal",
+      "move": "static",
+      "lens": "wide",
+      "transition": "sound_bridge",
+      "card": "comparison_result_card",
+      "sources": [
+        "ww2p2"
+      ],
+      "backend": "three_d",
+      "subject": "",
+      "needs_engine": true
+    },
+    {
+      "index": 53,
+      "start": 64.833,
+      "duration": 0.961,
+      "kind": "reaction",
+      "move": "push",
+      "lens": "wide",
+      "transition": "light_leak",
+      "card": "text_short_brackets",
+      "sources": [
+        "vaping"
+      ],
+      "backend": "graphics_2d",
+      "subject": "",
+      "needs_engine": true
+    },
+    {
+      "index": 54,
+      "start": 65.794,
+      "duration": 0.62,
+      "kind": "insert",
+      "move": "orbit",
+      "lens": "normal",
+      "transition": "cut",
+      "card": "part_title_card",
+      "sources": [
+        "ww2p2"
+      ],
+      "backend": "graphics_2d",
+      "subject": "",
+      "needs_engine": true
+    },
+    {
+      "index": 55,
+      "start": 66.414,
+      "duration": 2.469,
+      "kind": "wide",
+      "move": "track",
+      "lens": "normal",
+      "transition": "match_cut",
+      "card": "gag_empty_landscape",
+      "sources": [
+        "ww2p1"
+      ],
+      "backend": "graphics_2d",
+      "subject": "",
+      "needs_engine": true
+    },
+    {
+      "index": 56,
+      "start": 68.884,
+      "duration": 0.873,
+      "kind": "macro",
+      "move": "static",
+      "lens": "macro",
+      "transition": "whip_pan",
+      "card": "country_dialogue_labels",
+      "sources": [
+        "ww2p1"
+      ],
+      "backend": "footage",
+      "subject": "",
+      "needs_engine": true
+    },
+    {
+      "index": 57,
+      "start": 69.757,
+      "duration": 0.98,
+      "kind": "wide",
+      "move": "pull",
+      "lens": "wide",
+      "transition": "light_leak",
+      "card": "empire_paint_wave",
+      "sources": [
+        "ww2p2"
+      ],
+      "backend": "footage",
+      "subject": "",
+      "needs_engine": true
+    },
+    {
+      "index": 58,
+      "start": 70.737,
+      "duration": 2.88,
+      "kind": "reveal",
+      "move": "orbit",
+      "lens": "wide",
+      "transition": "dip",
+      "card": "document_list_card",
+      "sources": [
+        "ww2p2"
+      ],
+      "backend": "graphics_2d",
+      "subject": "",
+      "needs_engine": true
+    },
+    {
+      "index": 59,
+      "start": 73.617,
+      "duration": 1.021,
+      "kind": "macro",
+      "move": "push",
+      "lens": "macro",
+      "transition": "j_cut",
+      "card": "vehicle_motif_bus",
+      "sources": [
+        "ww2p2"
+      ],
+      "backend": "graphics_2d",
+      "subject": "",
+      "needs_engine": true
+    },
+    {
+      "index": 60,
+      "start": 74.638,
+      "duration": 0.733,
+      "kind": "reaction",
+      "move": "static",
+      "lens": "wide",
+      "transition": "whip_zoom",
+      "card": "red_flood_expansion",
+      "sources": [
+        "ww2p1"
+      ],
+      "backend": "footage",
+      "subject": "",
+      "needs_engine": true
+    },
+    {
+      "index": 61,
+      "start": 75.371,
+      "duration": 0.988,
+      "kind": "wide",
+      "move": "pull",
+      "lens": "normal",
+      "transition": "sound_bridge",
+      "card": "ending_formula",
+      "sources": [
+        "vaping"
+      ],
+      "backend": "graphics_2d",
+      "subject": "",
+      "needs_engine": true
+    },
+    {
+      "index": 62,
+      "start": 76.359,
+      "duration": 1.087,
+      "kind": "insert",
+      "move": "orbit",
+      "lens": "normal",
+      "transition": "match_cut",
+      "card": "thought_bubble_dashed",
+      "sources": [
+        "ww2p1"
+      ],
+      "backend": "three_d",
+      "subject": "",
+      "needs_engine": true
+    },
+    {
+      "index": 63,
+      "start": 77.446,
+      "duration": 0.659,
+      "kind": "reveal",
+      "move": "push",
+      "lens": "wide",
+      "transition": "cut",
+      "card": "tinted_archive",
+      "sources": [
+        "vaping"
+      ],
+      "backend": "three_d",
+      "subject": "",
+      "needs_engine": false
+    },
+    {
+      "index": 64,
+      "start": 78.105,
+      "duration": 0.658,
+      "kind": "insert",
+      "move": "static",
+      "lens": "normal",
+      "transition": "j_cut",
+      "card": "easel_frame_story",
+      "sources": [
+        "ww2p2"
+      ],
+      "backend": "three_d",
+      "subject": "",
+      "needs_engine": true
+    },
+    {
+      "index": 65,
+      "start": 78.762,
+      "duration": 0.736,
+      "kind": "detail",
+      "move": "pull",
+      "lens": "macro",
+      "transition": "whip_zoom",
+      "card": "stamp_impact_card",
+      "sources": [
+        "ww2p2"
+      ],
+      "backend": "graphics_2d",
+      "subject": "",
+      "needs_engine": true
+    },
+    {
+      "index": 66,
+      "start": 79.498,
+      "duration": 0.742,
+      "kind": "reaction",
+      "move": "handheld",
+      "lens": "wide",
+      "transition": "whip_pan",
+      "card": "red_danger_icon",
+      "sources": [
+        "vaping"
+      ],
+      "backend": "graphics_2d",
+      "subject": "",
+      "needs_engine": true
+    },
+    {
+      "index": 67,
+      "start": 80.24,
+      "duration": 0.816,
+      "kind": "insert",
+      "move": "push",
+      "lens": "wide",
+      "transition": "light_leak",
+      "card": "prop_held_announcement",
+      "sources": [
+        "ww2p1"
+      ],
+      "backend": "three_d",
+      "subject": "",
+      "needs_engine": true
+    },
+    {
+      "index": 68,
+      "start": 81.056,
+      "duration": 2.774,
+      "kind": "detail",
+      "move": "orbit",
+      "lens": "macro",
+      "transition": "j_cut",
+      "card": "headline_cold_open",
+      "sources": [
+        "vaping"
+      ],
+      "backend": "graphics_2d",
+      "subject": "",
+      "needs_engine": true
+    },
+    {
+      "index": 69,
+      "start": 83.83,
+      "duration": 0.551,
+      "kind": "wide",
+      "move": "pull",
+      "lens": "normal",
+      "transition": "dip",
+      "card": "ending_formula",
+      "sources": [
+        "vaping"
+      ],
+      "backend": "footage",
+      "subject": "",
+      "needs_engine": true
+    },
+    {
+      "index": 70,
+      "start": 84.381,
+      "duration": 0.979,
+      "kind": "detail",
+      "move": "static",
+      "lens": "wide",
+      "transition": "whip_zoom",
+      "card": "tiny_sorry_bubble",
+      "sources": [
+        "ww2p1"
+      ],
+      "backend": "three_d",
+      "subject": "",
+      "needs_engine": true
+    },
+    {
+      "index": 71,
+      "start": 85.36,
+      "duration": 1.236,
+      "kind": "wide",
+      "move": "push",
+      "lens": "normal",
+      "transition": "sound_bridge",
+      "card": "symbol_over_city",
+      "sources": [
+        "ww2p1"
+      ],
+      "backend": "graphics_2d",
+      "subject": "",
+      "needs_engine": true
+    },
+    {
+      "index": 72,
+      "start": 86.596,
+      "duration": 0.882,
+      "kind": "detail",
+      "move": "orbit",
+      "lens": "macro",
+      "transition": "light_leak",
+      "card": "overlay_link_persist",
+      "sources": [
+        "ww2p2"
+      ],
+      "backend": "graphics_2d",
+      "subject": "",
+      "needs_engine": true
+    },
+    {
+      "index": 73,
+      "start": 87.478,
+      "duration": 2.842,
+      "kind": "insert",
+      "move": "pull",
+      "lens": "normal",
+      "transition": "j_cut",
+      "card": "fading_grey_character",
+      "sources": [
+        "ww2p1"
+      ],
+      "backend": "three_d",
+      "subject": "",
+      "needs_engine": true
+    },
+    {
+      "index": 74,
+      "start": 90.319,
+      "duration": 0.794,
+      "kind": "wide",
+      "move": "track",
+      "lens": "normal",
+      "transition": "whip_zoom",
+      "card": "red_danger_icon",
+      "sources": [
+        "vaping"
+      ],
+      "backend": "footage",
+      "subject": "",
+      "needs_engine": true
+    },
+    {
+      "index": 75,
+      "start": 91.114,
+      "duration": 0.849,
+      "kind": "reaction",
+      "move": "handheld",
+      "lens": "wide",
+      "transition": "cut",
+      "card": "supply_line_draw",
+      "sources": [
+        "ww2p2"
+      ],
+      "backend": "three_d",
+      "subject": "",
+      "needs_engine": true
+    },
+    {
+      "index": 76,
+      "start": 91.963,
+      "duration": 1.199,
+      "kind": "insert",
+      "move": "static",
+      "lens": "wide",
+      "transition": "sound_bridge",
+      "card": "archive_portrait_plate",
+      "sources": [
+        "ww2p2"
+      ],
+      "backend": "graphics_2d",
+      "subject": "",
+      "needs_engine": true
+    },
+    {
+      "index": 77,
+      "start": 93.161,
+      "duration": 0.821,
+      "kind": "detail",
+      "move": "push",
+      "lens": "macro",
+      "transition": "match_cut",
+      "card": "quote_then_break",
+      "sources": [
+        "ww2p1"
+      ],
+      "backend": "three_d",
+      "subject": "",
+      "needs_engine": true
+    },
+    {
+      "index": 78,
+      "start": 93.983,
+      "duration": 3.361,
+      "kind": "insert",
+      "move": "pull",
+      "lens": "wide",
+      "transition": "whip_pan",
+      "card": "info_side_panel",
+      "sources": [
+        "ww2p2"
+      ],
+      "backend": "footage",
+      "subject": "",
+      "needs_engine": true
+    },
+    {
+      "index": 79,
+      "start": 97.344,
+      "duration": 1.19,
+      "kind": "wide",
+      "move": "track",
+      "lens": "normal",
+      "transition": "whip_zoom",
+      "card": "spreading_map_dots",
+      "sources": [
+        "vaping"
+      ],
+      "backend": "footage",
+      "subject": "",
+      "needs_engine": false
+    },
+    {
+      "index": 80,
+      "start": 98.533,
+      "duration": 0.677,
+      "kind": "detail",
+      "move": "static",
+      "lens": "wide",
+      "transition": "cut",
+      "card": "solid_bed_sfx",
+      "sources": [
+        "vaping"
+      ],
+      "backend": "footage",
+      "subject": "",
+      "needs_engine": true
+    },
+    {
+      "index": 81,
+      "start": 99.211,
+      "duration": 3.246,
+      "kind": "reaction",
+      "move": "push",
+      "lens": "wide",
+      "transition": "dip",
+      "card": "two_column_compare_card",
+      "sources": [
+        "ww2p1"
+      ],
+      "backend": "graphics_2d",
+      "subject": "",
+      "needs_engine": true
+    },
+    {
+      "index": 82,
+      "start": 102.456,
+      "duration": 3.068,
+      "kind": "reveal",
+      "move": "orbit",
+      "lens": "tele",
+      "transition": "j_cut",
+      "card": "same_line_two_leaders",
+      "sources": [
+        "ww2p1"
+      ],
+      "backend": "footage",
+      "subject": "",
+      "needs_engine": true
+    },
+    {
+      "index": 83,
+      "start": 105.524,
+      "duration": 2.896,
+      "kind": "reaction",
+      "move": "handheld",
+      "lens": "normal",
+      "transition": "light_leak",
+      "card": "ending_formula",
+      "sources": [
+        "vaping"
+      ],
+      "backend": "footage",
+      "subject": "",
+      "needs_engine": true
+    },
+    {
+      "index": 84,
+      "start": 108.42,
+      "duration": 1.692,
+      "kind": "reveal",
+      "move": "static",
+      "lens": "tele",
+      "transition": "match_cut",
+      "card": "solid_bed_sfx",
+      "sources": [
+        "vaping"
+      ],
+      "backend": "graphics_2d",
+      "subject": "",
+      "needs_engine": true
+    },
+    {
+      "index": 85,
+      "start": 110.112,
+      "duration": 2.665,
+      "kind": "reaction",
+      "move": "push",
+      "lens": "wide",
+      "transition": "sound_bridge",
+      "card": "archive_portrait_plate",
+      "sources": [
+        "ww2p2"
+      ],
+      "backend": "graphics_2d",
+      "subject": "",
+      "needs_engine": true
+    },
+    {
+      "index": 86,
+      "start": 112.776,
+      "duration": 1.946,
+      "kind": "detail",
+      "move": "pull",
+      "lens": "wide",
+      "transition": "j_cut",
+      "card": "crowd_rows_counter",
+      "sources": [
+        "ww2p2"
+      ],
+      "backend": "three_d",
+      "subject": "",
+      "needs_engine": true
+    },
+    {
+      "index": 87,
+      "start": 114.723,
+      "duration": 2.09,
+      "kind": "insert",
+      "move": "orbit",
+      "lens": "normal",
+      "transition": "light_leak",
+      "card": "encirclement_boxes",
+      "sources": [
+        "ww2p1"
+      ],
+      "backend": "graphics_2d",
+      "subject": "",
+      "needs_engine": true
+    },
+    {
+      "index": 88,
+      "start": 116.813,
+      "duration": 1.394,
+      "kind": "detail",
+      "move": "static",
+      "lens": "wide",
+      "transition": "whip_pan",
+      "card": "supply_line_draw",
+      "sources": [
+        "ww2p2"
+      ],
+      "backend": "graphics_2d",
+      "subject": "",
+      "needs_engine": true
+    },
+    {
+      "index": 89,
+      "start": 118.207,
+      "duration": 2.734,
+      "kind": "insert",
+      "move": "push",
+      "lens": "wide",
+      "transition": "match_cut",
+      "card": "ww2p2_neutral_yellow",
+      "sources": [
+        "ww2p2"
+      ],
+      "backend": "graphics_2d",
+      "subject": "",
+      "needs_engine": true
+    },
+    {
+      "index": 90,
+      "start": 120.94,
+      "duration": 0.749,
+      "kind": "reveal",
+      "move": "pull",
+      "lens": "tele",
+      "transition": "whip_zoom",
+      "card": "event_scene_minimal",
+      "sources": [
+        "ww2p1"
+      ],
+      "backend": "footage",
+      "subject": "",
+      "needs_engine": true
+    },
+    {
+      "index": 91,
+      "start": 121.689,
+      "duration": 2.31,
+      "kind": "insert",
+      "move": "orbit",
+      "lens": "wide",
+      "transition": "sound_bridge",
+      "card": "visual_equation",
+      "sources": [
+        "vaping"
+      ],
+      "backend": "three_d",
+      "subject": "",
+      "needs_engine": true
+    },
+    {
+      "index": 92,
+      "start": 123.999,
+      "duration": 1.756,
+      "kind": "establishing",
+      "move": "static",
+      "lens": "normal",
+      "transition": "cut",
+      "card": "globe_character",
+      "sources": [
+        "ww2p2"
+      ],
+      "backend": "graphics_2d",
+      "subject": "",
+      "needs_engine": true
+    },
+    {
+      "index": 93,
+      "start": 125.755,
+      "duration": 3.791,
+      "kind": "reaction",
+      "move": "handheld",
+      "lens": "wide",
+      "transition": "match_cut",
+      "card": "world_scale_hold",
+      "sources": [
+        "ww2p1"
+      ],
+      "backend": "graphics_2d",
+      "subject": "",
+      "needs_engine": true
+    },
+    {
+      "index": 94,
+      "start": 129.546,
+      "duration": 3.456,
+      "kind": "establishing",
+      "move": "pull",
+      "lens": "wide",
+      "transition": "j_cut",
+      "card": "disposable_crowd",
+      "sources": [
+        "ww2p1"
+      ],
+      "backend": "footage",
+      "subject": "",
+      "needs_engine": true
+    },
+    {
+      "index": 95,
+      "start": 133.002,
+      "duration": 2.583,
+      "kind": "detail",
+      "move": "push",
+      "lens": "macro",
+      "transition": "light_leak",
+      "card": "crowd_rows_counter",
+      "sources": [
+        "ww2p2"
+      ],
+      "backend": "footage",
+      "subject": "",
+      "needs_engine": true
+    },
+    {
+      "index": 96,
+      "start": 135.585,
+      "duration": 1.516,
+      "kind": "reveal",
+      "move": "orbit",
+      "lens": "tele",
+      "transition": "sound_bridge",
+      "card": "tinted_archive",
+      "sources": [
+        "vaping"
+      ],
+      "backend": "three_d",
+      "subject": "",
+      "needs_engine": false
+    },
+    {
+      "index": 97,
+      "start": 137.101,
+      "duration": 4.495,
+      "kind": "reaction",
+      "move": "static",
+      "lens": "normal",
+      "transition": "match_cut",
+      "card": "mirror_gag_motif",
+      "sources": [
+        "ww2p2"
+      ],
+      "backend": "three_d",
+      "subject": "",
+      "needs_engine": true
+    },
+    {
+      "index": 98,
+      "start": 141.596,
+      "duration": 4.173,
+      "kind": "transition",
+      "move": "whip",
+      "lens": "normal",
+      "transition": "whip_pan",
+      "card": "map_inline_label",
+      "sources": [
+        "ww2p1"
+      ],
+      "backend": "footage",
+      "subject": "",
+      "needs_engine": false
+    },
+    {
+      "index": 99,
+      "start": 145.768,
+      "duration": 0.473,
+      "kind": "wide",
+      "move": "pull",
+      "lens": "wide",
+      "transition": "light_leak",
+      "card": "industry_montage_grid",
+      "sources": [
+        "ww2p2"
+      ],
+      "backend": "three_d",
+      "subject": "",
+      "needs_engine": true
+    },
+    {
+      "index": 100,
+      "start": 146.242,
+      "duration": 2.993,
+      "kind": "reaction",
+      "move": "handheld",
+      "lens": "wide",
+      "transition": "j_cut",
+      "card": "date_card_number",
+      "sources": [
+        "ww2p1"
+      ],
+      "backend": "three_d",
+      "subject": "",
+      "needs_engine": true
+    },
+    {
+      "index": 101,
+      "start": 149.234,
+      "duration": 3.505,
+      "kind": "wide",
+      "move": "track",
+      "lens": "normal",
+      "transition": "cut",
+      "card": "unit_block_crawl",
+      "sources": [
+        "ww2p2"
+      ],
+      "backend": "three_d",
+      "subject": "",
+      "needs_engine": true
+    },
+    {
+      "index": 102,
+      "start": 152.739,
+      "duration": 4.099,
+      "kind": "establishing",
+      "move": "static",
+      "lens": "normal",
+      "transition": "dip",
+      "card": "accumulate_sentence_static",
+      "sources": [
+        "ww2p1"
+      ],
+      "backend": "footage",
+      "subject": "",
+      "needs_engine": true
+    },
+    {
+      "index": 103,
+      "start": 156.838,
+      "duration": 4.999,
+      "kind": "insert",
+      "move": "push",
+      "lens": "wide",
+      "transition": "whip_zoom",
+      "card": "empire_paint_wave",
+      "sources": [
+        "ww2p2"
+      ],
+      "backend": "footage",
+      "subject": "",
+      "needs_engine": true
+    },
+    {
+      "index": 104,
+      "start": 161.837,
+      "duration": 1.226,
+      "kind": "establishing",
+      "move": "pull",
+      "lens": "normal",
+      "transition": "match_cut",
+      "card": "logo_sting_build",
+      "sources": [
+        "ww2p1"
+      ],
+      "backend": "footage",
+      "subject": "",
+      "needs_engine": true
+    },
+    {
+      "index": 105,
+      "start": 163.063,
+      "duration": 4.362,
+      "kind": "wide",
+      "move": "track",
+      "lens": "normal",
+      "transition": "cut",
+      "card": "archive_with_cartoon_overlay",
+      "sources": [
+        "ww2p1"
+      ],
+      "backend": "three_d",
+      "subject": "",
+      "needs_engine": true
+    },
+    {
+      "index": 106,
+      "start": 167.425,
+      "duration": 5.755,
+      "kind": "establishing",
+      "move": "static",
+      "lens": "wide",
+      "transition": "light_leak",
+      "card": "counter_on_object",
+      "sources": [
+        "vaping"
+      ],
+      "backend": "three_d",
+      "subject": "",
+      "needs_engine": false
+    },
+    {
+      "index": 107,
+      "start": 173.18,
+      "duration": 1.169,
+      "kind": "reveal",
+      "move": "orbit",
+      "lens": "wide",
+      "transition": "dip",
+      "card": "cost_number_card",
+      "sources": [
+        "ww2p2"
+      ],
+      "backend": "footage",
+      "subject": "",
+      "needs_engine": true
+    },
+    {
+      "index": 108,
+      "start": 174.35,
+      "duration": 4.084,
+      "kind": "establishing",
+      "move": "push",
+      "lens": "normal",
+      "transition": "whip_zoom",
+      "card": "big_product_crosses",
+      "sources": [
+        "vaping"
+      ],
+      "backend": "footage",
+      "subject": "",
+      "needs_engine": true
+    },
+    {
+      "index": 109,
+      "start": 178.434,
+      "duration": 1.566,
+      "kind": "wide",
+      "move": "track",
+      "lens": "wide",
+      "transition": "sound_bridge",
+      "card": "smoke_wipe",
+      "sources": [
+        "vaping"
+      ],
+      "backend": "three_d",
+      "subject": "",
+      "needs_engine": true
+    }
+  ],
+  "audit": {
+    "ok": true,
+    "violations": [],
+    "stats": {
+      "shots": 110,
+      "seconds": 180.0,
+      "distinct_moves": 8,
+      "distinct_kinds": 8,
+      "distinct_cards": 77,
+      "distinct_transitions": 8,
+      "sources": [
+        "vaping",
+        "ww2p1",
+        "ww2p2"
+      ],
+      "backend_mix": {
+        "three_d": 32,
+        "graphics_2d": 40,
+        "footage": 38
+      },
+      "needs_engine": 99,
+      "mean_shot_s": 1.64
+    },
+    "rules": {
+      "move_gap": 3,
+      "transition_gap": 3,
+      "lens_run": 2,
+      "backend_run": 3,
+      "max_card_share": 0.3,
+      "max_source_share": 0.6,
+      "min_kinds": 5,
+      "short_s": 1.2
+    }
+  },
+  "relaxations": [],
+  "cards_used": 77,
+  "bank_size": 94,
+  "attempts": 1
+}
