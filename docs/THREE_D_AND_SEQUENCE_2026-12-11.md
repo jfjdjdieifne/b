@@ -63,10 +63,12 @@ is the data it writes. The scene uses **no `box` and no `plane`** — `sweep`, `
 
 | Output | Triangles | Samples | Seconds / frame |
 |---|---|---|---|
-| 640×360 | ≈ 30,000 after near clipping | 1 | ≈ 4.7 |
+| 640×360 | 29,176 after near clipping | 1 | ≈ 8.3 |
 | 720×404 | same scene | 2 | ≈ 9.8 |
 
-The proof clip (`out/backbone_shot.mp4`) is 5 s at 640×360/24 fps, rendered in ≈ 10 minutes on 2 vCPU.
+The proof clip (`out/backbone_shot.mp4`) is 6 s at 640×360/24 fps (144 frames), rendered in 1,191 s on 2 vCPU
+(8.27 s/frame). The 8.3 s figure is the *current* one: fixing the light falloff and the winding bug made the
+shader do real work on every face instead of skipping half of them.
 
 Consequence, stated plainly: a 1080p30 minute of this backend is not affordable on this host. Shots must be
 short, resolution chosen deliberately, and triangle budgets designed — that is a production decision, not a bug.
@@ -108,7 +110,7 @@ otherwise. Geometry is baked in world space per frame (0.02 s) instead of using 
 | 480×270 | 16 | 1.6 |
 | 480×270 | 24 | 2.4 |
 
-A 72-frame 480×270 clip at spp 24 renders in ≈ 3 minutes. Quality is honest: spp 16 is visibly grainy, spp ≥ 96
+A 72-frame 480×270 clip at spp 24 renders in 160 s (2.22 s/frame): `out/backbone_mitsuba.mp4`, 3 s of film. Quality is honest: spp 16 is visibly grainy, spp ≥ 96
 is clean enough to judge lighting, and there is no denoiser (`oidn` is not available in this build).
 
 ### Four geometry bugs the path tracer exposed (all fixed at the source)
