@@ -19,11 +19,73 @@ class Mesh:
 
 
 def _finalise(vertices, normals, faces) -> Mesh:
+    """Normalise normals and orient every triangle with the normal field.
+
+    Builders emit faces in whatever order is convenient, which leaves many
+    meshes inside-out. A path tracer then self-shadows completely (every shadow
+    ray starts under the surface); a shadow-mapped rasterizer gets acne. Flipping
+    each triangle so its geometric normal agrees with its shading normals fixes
+    both renderers at once.
+    """
     vertices = np.asarray(vertices, dtype=np.float32)
     normals = np.asarray(normals, dtype=np.float32)
+    faces = np.asarray(faces, dtype=np.int32).reshape(-1, 3)
+    if len(normals) != len(vertices):
+        # a builder added geometry after computing normals (e.g. cap centroids):
+        # derive smooth area-weighted normals from the faces instead
+        normals = _normals_from_faces(vertices, faces)
     lengths = np.linalg.norm(normals, axis=1, keepdims=True)
     normals = normals / np.maximum(lengths, 1e-8)
-    return Mesh(vertices, normals, np.asarray(faces, dtype=np.int32))
+    if len(faces):
+        # Degenerate triangles have no geometric normal, so any shader that uses
+        # one gets NaNs: drop them (a repeated path point in a sweep is enough to
+        # create a ring of them).
+        areas = np.linalg.norm(np.cross(vertices[faces[:, 1]] - vertices[faces[:, 0]],
+                                        vertices[faces[:, 2]] - vertices[faces[:, 0]]), axis=1)
+        keep = areas > 1e-10
+        if not keep.all():
+            faces = faces[keep]
+    if len(faces):
+        # A closed mesh wound inside-out has negative signed volume: fix it once,
+        # globally, instead of fighting every builder's face order.
+        volume = float(np.einsum("ij,ij->i", vertices[faces[:, 0]],
+                                 np.cross(vertices[faces[:, 1]], vertices[faces[:, 2]])).sum()) / 6.0
+        if volume < 0.0:
+            # flipping the faces alone is enough — negating the normal array as
+            # well would make the two cancel out again
+            faces = faces[:, ::-1]
+            normals = _normals_from_faces(vertices, faces)
+        a, b, c = vertices[faces[:, 0]], vertices[faces[:, 1]], vertices[faces[:, 2]]
+        geometric = np.cross(b - a, c - a)
+        reference = normals[faces].mean(axis=1)
+        flip = np.einsum("ij,ij->i", geometric, reference) < 0
+        if flip.any():
+            faces = faces.copy()
+            faces[flip] = faces[flip][:, ::-1]
+    lengths = np.linalg.norm(normals, axis=1, keepdims=True)
+    normals = normals / np.maximum(lengths, 1e-8)
+    # Duplicated seam vertices can cancel to a zero normal; a zero normal is a
+    # NaN in most shaders, so fall back to the direction away from the centroid.
+    degenerate = lengths[:, 0] < 1e-6
+    if degenerate.any():
+        fallback = vertices - vertices.mean(axis=0)
+        fallback_lengths = np.linalg.norm(fallback, axis=1, keepdims=True)
+        fallback = fallback / np.maximum(fallback_lengths, 1e-8)
+        fallback[fallback_lengths[:, 0] < 1e-6] = (0.0, 1.0, 0.0)
+        normals[degenerate] = fallback[degenerate]
+    return Mesh(vertices, normals, faces)
+
+
+def _normals_from_faces(vertices: np.ndarray, faces: np.ndarray) -> np.ndarray:
+    """Area-weighted vertex normals, used when a builder cannot supply them."""
+    normals = np.zeros_like(vertices, dtype=np.float32)
+    if not len(faces):
+        return normals
+    a, b, c = vertices[faces[:, 0]], vertices[faces[:, 1]], vertices[faces[:, 2]]
+    face_normals = np.cross(b - a, c - a)
+    for corner in range(3):
+        np.add.at(normals, faces[:, corner], face_normals)
+    return normals
 
 
 def box() -> Mesh:

@@ -84,18 +84,20 @@ def backbone() -> dict:
         },
         "objects": objects,
         "materials": {
-            "wet":       {"albedo": [0.030, 0.034, 0.042], "roughness": 0.22, "metallic": 0.55},
+            "wet":       {"albedo": [0.045, 0.050, 0.060], "roughness": 0.18, "metallic": 0.6},
             "stone":     {"albedo": [0.11, 0.12, 0.14], "roughness": 0.72},
             "stone_lit": {"albedo": [0.16, 0.17, 0.20], "roughness": 0.66},
             "edge":      {"albedo": [0.35, 0.85, 1.0], "emission": 0.7, "emission_colour": [0.30, 0.80, 1.0], "roughness": 0.3},
-            "metal":     {"albedo": [0.20, 0.23, 0.27], "roughness": 0.30, "metallic": 0.8},
+            "metal":     {"albedo": [0.62, 0.66, 0.72], "roughness": 0.32, "metallic": 0.9},
             "plasma":    {"albedo": [0.10, 0.62, 0.92], "emission": 1.1, "emission_colour": [0.22, 0.78, 1.0], "roughness": 0.25},
             "plasma_hot":{"albedo": [0.85, 0.95, 1.0], "emission": 2.4, "emission_colour": [0.65, 0.92, 1.0], "roughness": 0.2},
             "amber":     {"albedo": [1.0, 0.62, 0.24], "emission": 3.4, "emission_colour": [1.0, 0.62, 0.22], "roughness": 0.18},
             "amber_dim": {"albedo": [1.0, 0.55, 0.20], "emission": 1.7, "emission_colour": [1.0, 0.55, 0.18], "roughness": 0.25},
         },
         "lights": [
-            {"type": "directional", "direction": [-0.35, -0.75, -0.55], "colour": [0.62, 0.74, 1.0], "intensity": 2.2},
+            {"type": "directional", "direction": [-0.35, -0.75, -0.55], "colour": [0.62, 0.74, 1.0], "intensity": 9.0},
+            {"type": "point", "position": [1.8, 3.6, 8.0], "colour": [0.80, 0.86, 1.0], "intensity": 90, "radius": 2.0},
+            {"type": "point", "position": [-4.4, 2.4, -1.6], "colour": [1.0, 0.60, 0.28], "intensity": 55, "radius": 1.2},
             {"type": "directional", "direction": [0.30, -0.35, 0.90], "colour": [0.35, 0.55, 1.0], "intensity": 0.55},
             {"type": "point", "position": [0.0, 2.1, -2.2], "colour": [1.0, 0.55, 0.20], "intensity": 11, "radius": 0.8},
             {"type": "point", "position": [0.0, 2.2, -9.6], "colour": [0.30, 0.68, 1.0], "intensity": 10, "radius": 0.8},
@@ -104,11 +106,11 @@ def backbone() -> dict:
             {"type": "point", "position": [-5.4, 6.0, -2.0], "colour": [0.30, 0.45, 1.0], "intensity": 7, "radius": 1.4},
         ],
         "environment": {
-            "ambient": [0.020, 0.026, 0.040],
+            "ambient": [0.035, 0.045, 0.070],
             "sky": [[0.006, 0.010, 0.020], [0.035, 0.070, 0.130]],
             "fog": {"colour": [0.010, 0.020, 0.038], "density": 0.030},
         },
-        "render": {"samples": 3, "supersample": 1.0, "shadows": True, "aperture": 0.025, "exposure": 0.95},
+        "render": {"samples": 3, "supersample": 1.0, "shadows": True, "aperture": 0.025, "exposure": 0.6},
     }
 
 

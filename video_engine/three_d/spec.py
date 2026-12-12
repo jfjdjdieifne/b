@@ -138,12 +138,13 @@ class SceneObject:
 
 @dataclass
 class Light:
-    type: str = "directional"           # directional | point | spot
+    type: str = "directional"           # directional | point | spot | area
     direction: tuple[float, float, float] = (-0.4, -1.0, -0.3)
     position: tuple[float, float, float] = (0.0, 4.0, 0.0)
     colour: tuple[float, float, float] = (1.0, 1.0, 1.0)
     intensity: float = 1.0
     radius: float = 0.5
+    size: float = 2.0                   # half-extent of an area light
 
 
 @dataclass
@@ -208,6 +209,7 @@ class SceneSpec:
     shadows: bool = True
     aperture: float = 0.0
     exposure: float = 1.0
+    path_depth: int = 6
     background: tuple[float, float, float] = (0.01, 0.015, 0.025)
     sky_top: tuple[float, float, float] | None = None
     sky_bottom: tuple[float, float, float] | None = None
@@ -271,6 +273,7 @@ class SceneSpec:
                 colour=_rgb(item.get("colour", [1, 1, 1]), "light.colour"),
                 intensity=float(item.get("intensity", 1.0)),
                 radius=float(item.get("radius", 0.5)),
+                size=float(item.get("size", 2.0)),
             )
             for item in raw.get("lights", [])
         ]
@@ -295,6 +298,7 @@ class SceneSpec:
             shadows=bool(render.get("shadows", True)),
             aperture=float(render.get("aperture", 0.0)),
             exposure=float(render.get("exposure", 1.0)),
+            path_depth=int(render.get("path_depth", 6)),
             background=_rgb(raw.get("background", environment.get("background", [0.01, 0.015, 0.025])), "background"),
             sky_top=_rgb(environment["sky"][0], "environment.sky[0]") if environment.get("sky") else None,
             sky_bottom=_rgb(environment["sky"][1], "environment.sky[1]") if environment.get("sky") else None,

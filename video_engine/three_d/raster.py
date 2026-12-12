@@ -277,11 +277,13 @@ def _shade(spec: SceneSpec, position, normal, material_index, emission, view_dir
             direction = -_normalise(np.asarray(light.direction, dtype=np.float64)).astype(np.float32)
             to_light = np.broadcast_to(direction, normal.shape).astype(np.float32)
             light_colour = base_colour[None, :]
-        else:
+        else:  # point and area lights share the punctual approximation here
             delta = np.asarray(light.position, dtype=np.float32)[None, :] - position
             distance = np.linalg.norm(delta, axis=1, keepdims=True) + 1e-4
             to_light = delta / distance
-            attenuation = 1.0 / (1.0 + 0.09 * distance + 0.02 * distance ** 2)
+            # physical inverse-square falloff: the same rig must look the same in
+            # the path-traced backend, which does not have a made-up falloff curve
+            attenuation = 1.0 / np.maximum(distance * distance, 1e-4)
             light_colour = base_colour[None, :] * attenuation
 
         lambert = np.clip((normal * to_light).sum(axis=1, keepdims=True), 0.0, 1.0)

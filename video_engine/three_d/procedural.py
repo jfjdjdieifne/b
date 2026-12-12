@@ -35,8 +35,9 @@ def _connect_rings(vertices: list[np.ndarray], closed_rings: bool = True) -> lis
         last = count if closed_rings else count - 1
         for i in range(last):
             j = (i + 1) % count
-            faces.append((offset + i, following + i, following + j))
-            faces.append((offset + i, following + j, offset + j))
+            # wound so the face normal points away from the ring centre
+            faces.append((offset + i, following + j, following + i))
+            faces.append((offset + i, offset + j, following + j))
     return faces
 
 
@@ -67,11 +68,20 @@ def _frames(points: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
     return tangents, normals
 
 
-def _cap(vertices: np.ndarray, faces: list, reverse: bool = False) -> None:
-    """Fan-cap a ring using its centroid."""
-    count = len(vertices)
-    centroid = vertices.mean(axis=0)
-    base = count
+def _cap(ring: np.ndarray, vertex_rows: list[np.ndarray], faces: list, outward) -> None:
+    """Fan-cap a ring with its centroid, facing `outward`.
+
+    The centroid vertex is *appended*: an earlier version referenced an index one
+    past the ring, which silently produced triangles connecting unrelated
+    vertices — the source of the speckled, inside-out look in path tracing.
+    """
+    count = len(ring)
+    base = len(vertex_rows)
+    vertex_rows.append(ring.mean(axis=0)[None, :])
+    # Newell's method: the polygon normal tells us which fan winding faces outward
+    following = np.roll(ring, -1, axis=0)
+    polygon_normal = np.cross(ring - ring.mean(axis=0), following - ring.mean(axis=0)).sum(axis=0)
+    reverse = float(np.dot(polygon_normal, np.asarray(outward, dtype=float))) < 0.0
     faces.extend(
         (base, (i + 1) % count, i) if reverse else (base, i, (i + 1) % count)
         for i in range(count)
@@ -95,17 +105,16 @@ def sweep(params: dict[str, Any]):
     for index, origin in enumerate(path):
         binormal = np.cross(tangents[index], normals[index])
         rings.append(_ring(profile, origin, normals[index], binormal))
-    vertices: list[np.ndarray] = []
+    rows: list[np.ndarray] = []
     faces: list[tuple[int, int, int]] = []
     for ring in rings:
-        vertices.extend(ring)
+        rows.append(ring)
     faces.extend(_connect_rings(rings))
     if params.get("caps", True):
-        _cap(rings[0], faces, reverse=True)
-        _cap(rings[-1], faces)
-    verts = np.asarray(vertices)
-    normals_out = _ring_normals(rings, verts)
-    return _finalise(verts, normals_out, faces)
+        _cap(rings[0], rows, faces, outward=-tangents[0])
+        _cap(rings[-1], rows, faces, outward=tangents[-1])
+    verts = np.vstack(rows)
+    return _finalise(verts, np.zeros((0, 3)), faces)
 
 
 def _ring_normals(rings: Sequence[np.ndarray], vertices: np.ndarray) -> np.ndarray:
@@ -131,11 +140,11 @@ def extrude(params: dict[str, Any]):
     else:
         layers = [(profile, -depth / 2), (profile, depth / 2)]
     rings = [np.column_stack([points, np.full(len(points), z)]) for points, z in layers]
-    vertices = [ring for ring in rings]
+    rows = list(rings)
     faces = _connect_rings(rings)
-    _cap(rings[0], faces, reverse=True)
-    _cap(rings[-1], faces)
-    verts = np.concatenate(vertices)
+    _cap(rings[0], rows, faces, outward=[0.0, 0.0, -1.0])
+    _cap(rings[-1], rows, faces, outward=[0.0, 0.0, 1.0])
+    verts = np.vstack(rows)
     ring_normals = []
     for ring in rings:
         ring_centre = ring.mean(axis=0)
@@ -195,10 +204,11 @@ def loft(params: dict[str, Any]):
     counts = {len(ring) for ring in rings}
     if len(counts) != 1:
         raise ValueError("loft sections must all have the same point count")
+    rows = list(rings)
     faces = _connect_rings(rings)
-    _cap(rings[0], faces, reverse=True)
-    _cap(rings[-1], faces)
-    verts = np.concatenate(rings)
+    _cap(rings[0], rows, faces, outward=[0.0, 0.0, -1.0])
+    _cap(rings[-1], rows, faces, outward=[0.0, 0.0, 1.0])
+    verts = np.vstack(rows)
     normals = []
     for ring in rings:
         ring_normals = ring - ring.mean(axis=0)

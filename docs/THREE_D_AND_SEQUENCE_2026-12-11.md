@@ -79,6 +79,69 @@ short, resolution chosen deliberately, and triangle budgets designed — that is
 * Motion blur and depth of field come from jittered samples, so they cost linearly.
 * It renders a **scene document**; it does not invent cinematography, story or staging.
 
+
+---
+
+## 2b. A second backend: Mitsuba 3.9.1 (path tracing the same scene document)
+
+A scene document is not tied to the rasterizer. `video_engine/three_d/mitsuba_backend.py` translates the same
+`SceneSpec` into a Mitsuba scene dictionary and renders it with the `path` integrator in the `scalar_rgb` variant
+(CPU, single thread — `llvm_ad_rgb` cannot initialise LLVM on this host).
+
+```
+python -m video_engine.three_d render examples/scenes/backbone.json \
+    --out out/backbone_mitsuba.mp4 --backend mitsuba --spp 24 --scale 0.375 --exposure 1.9
+```
+
+Material mapping: `metallic ≥ 0.35` → `roughconductor` (Al, α = roughness²); `emission > 0` → `diffuse` plus a
+spherical `area` emitter at the object centre (only for compact, roughly round emitters — see below); otherwise
+`roughplastic`. Sky = `constant` background. Camera = `thinlens` when the scene has an aperture, `perspective`
+otherwise. Geometry is baked in world space per frame (0.02 s) instead of using animated scene-graph transforms.
+
+### Measured cost (2 vCPU, no GPU, single-threaded)
+
+| Resolution | spp | Seconds / frame |
+|---|---|---|
+| 640×360 | 32 | 4.9 |
+| 640×360 | 64 | 7.7 (scene 2.6 s) |
+| 640×360 | 128 | 18.2 |
+| 480×270 | 16 | 1.6 |
+| 480×270 | 24 | 2.4 |
+
+A 72-frame 480×270 clip at spp 24 renders in ≈ 3 minutes. Quality is honest: spp 16 is visibly grainy, spp ≥ 96
+is clean enough to judge lighting, and there is no denoiser (`oidn` is not available in this build).
+
+### Four geometry bugs the path tracer exposed (all fixed at the source)
+
+The rasterizer tolerated these; a path tracer does not. They are the reason the same meshes now look different
+in *both* backends, and they are covered by `MeshIntegrityTests`:
+
+1. **Inverted winding** — `primitives.mesh_for("torus")` had 0 % of face normals agreeing with its shading
+   normals, so every shadow ray started under the surface and the mesh self-shadowed to black.
+   Fixed in `_finalise`: flip faces so they agree with the normal field.
+2. **Caps referencing a vertex past the ring** — the fan cap pointed at index `len(ring)`, which existed but
+   belonged to a different ring, spraying triangles across the object. Fixed in `procedural._cap`, which now
+   appends the centroid it references.
+3. **Degenerate triangles** — a duplicated profile point left zero-area triangles whose geometric normal is `(0,0,0)`,
+   which is a NaN in most shaders (white speckle over every surface). Zero-area faces are now dropped, and
+   zero-length vertex normals fall back to the direction away from the centroid.
+4. **Ring winding** — `_connect_rings` produced inward-facing quads (measured: 0 % outward on a test tube).
+   Fixed, with caps oriented by Newell's polygon normal against the sweep tangent.
+
+Also learned: an emissive *long* object (a conduit, an arch) must not get a spherical stand-in light — the sphere
+sits inside neighbouring geometry and every shadow ray flickers. Stand-in lights are now only created for compact
+emitters (bbox aspect ≤ 2.5).
+
+### Limits, stated plainly
+
+* CPU-only, single-threaded on this host: no real-time anything.
+* No denoiser; noise is linear in samples.
+* No volumetric scattering, no mesh emitters, no sky textures (the `sky` plugin is absent from the build).
+* The two backends do **not** share a photometric scale yet: a `--exposure` multiplier per render is required
+  (raster 0.6, Mitsuba ≈ 1.9 for this scene). That is an open calibration item, not a hidden fudge.
+* The rasterizer uses inverse-square falloff for point lights as of this round, so one rig now produces
+  comparable images in both backends.
+
 ---
 
 ## 3. `video_engine/sequence` — variety as a constraint

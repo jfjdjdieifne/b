@@ -5289,12 +5289,12 @@
   "materials": {
     "wet": {
       "albedo": [
-        0.03,
-        0.034,
-        0.042
+        0.045,
+        0.05,
+        0.06
       ],
-      "roughness": 0.22,
-      "metallic": 0.55
+      "roughness": 0.18,
+      "metallic": 0.6
     },
     "stone": {
       "albedo": [
@@ -5328,12 +5328,12 @@
     },
     "metal": {
       "albedo": [
-        0.2,
-        0.23,
-        0.27
+        0.62,
+        0.66,
+        0.72
       ],
-      "roughness": 0.3,
-      "metallic": 0.8
+      "roughness": 0.32,
+      "metallic": 0.9
     },
     "plasma": {
       "albedo": [
@@ -5405,7 +5405,37 @@
         0.74,
         1.0
       ],
-      "intensity": 2.2
+      "intensity": 9.0
+    },
+    {
+      "type": "point",
+      "position": [
+        1.8,
+        3.6,
+        8.0
+      ],
+      "colour": [
+        0.8,
+        0.86,
+        1.0
+      ],
+      "intensity": 90,
+      "radius": 2.0
+    },
+    {
+      "type": "point",
+      "position": [
+        -4.4,
+        2.4,
+        -1.6
+      ],
+      "colour": [
+        1.0,
+        0.6,
+        0.28
+      ],
+      "intensity": 55,
+      "radius": 1.2
     },
     {
       "type": "directional",
@@ -5499,9 +5529,9 @@
   ],
   "environment": {
     "ambient": [
-      0.02,
-      0.026,
-      0.04
+      0.035,
+      0.045,
+      0.07
     ],
     "sky": [
       [
@@ -5529,6 +5559,6 @@
     "supersample": 1.0,
     "shadows": true,
     "aperture": 0.025,
-    "exposure": 0.95
+    "exposure": 0.6
   }
 }
