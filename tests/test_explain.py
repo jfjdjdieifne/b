@@ -206,7 +206,8 @@ class CompilerTests(unittest.TestCase):
 
     def fully_runnable_book(self):
         book = CapabilityBook(".")
-        for name in ("three_d_render", "scene_render_2d", "media_encode", "media_inspect", "speech_generation"):
+        for name in ("three_d_render", "scene_render_2d", "media_encode", "media_inspect",
+                     "speech_generation", "sound_design"):
             book.define(Capability(name=name, status="runnable", evidence={"probe": {"ok": True}}))
         return book
 
@@ -238,7 +239,16 @@ class CompilerTests(unittest.TestCase):
         self.assertFalse(plan.producible)
         names = {blocker["capability"] for blocker in plan.blockers}
         self.assertIn("three_d_render", names)
-        self.assertIn("speech_generation", names)
+        # no speech backend: narration degrades to a caption track, so the
+        # audio requirement becomes procedural sound design
+        self.assertIn("sound_design", names)
+        self.assertTrue(any("caption" in note for note in plan.delivery_notes))
+
+    def test_narration_cue_used_when_speech_is_available(self):
+        plan = compile_explanation(self.rich_dossier(), self.fully_runnable_book())
+        self.assertEqual(plan.delivery_notes, [])
+        self.assertTrue(plan.shots)
+        self.assertTrue(all(shot["audio_cues"][0]["kind"] == "narration" for shot in plan.shots))
 
     def test_blockers_name_the_concepts_they_affect(self):
         starved = CapabilityBook(".")

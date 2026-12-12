@@ -1,0 +1,106 @@
+{
+  "frames": 600,
+  "geometry": [
+    "(1920, 1080)"
+  ],
+  "fps": 30,
+  "duration_s": 20.0,
+  "duplicates": 0,
+  "temporal_delta": {
+    "median": 0.27133857381687243,
+    "mean": 0.5200908704901688,
+    "max": 18.91873247813786,
+    "min": 0.0,
+    "near_frozen_count": 147
+  },
+  "luminance": {
+    "mean": 0.10780646205162019,
+    "min": 0.046921810069192285,
+    "max": 0.11885984023238925
+  },
+  "probes": {
+    "caption_present_0_5s": [
+      15,
+      500
+    ],
+    "caption_present_4_5s": [
+      135,
+      500
+    ],
+    "caption_present_8_5s": [
+      255,
+      500
+    ],
+    "caption_present_12_5s": [
+      375,
+      500
+    ],
+    "caption_present_16_5s": [
+      495,
+      500
+    ],
+    "end_card_text": [
+      590,
+      8000
+    ],
+    "occlusion_pass_1": [
+      248,
+      85
+    ],
+    "occlusion_pass_2": [
+      468,
+      50
+    ],
+    "route_visible": [
+      375,
+      3000
+    ],
+    "server_visible": [
+      465,
+      15000
+    ],
+    "merged_card": [
+      525,
+      400
+    ],
+    "phone_present_early": [
+      60,
+      5000
+    ],
+    "phone_present_late": [
+      540,
+      5000
+    ]
+  },
+  "probe_values": {
+    "caption_present_0_5s": 8115.0,
+    "caption_present_4_5s": 9547.0,
+    "caption_present_8_5s": 8193.0,
+    "caption_present_12_5s": 8060.0,
+    "caption_present_16_5s": 9073.0,
+    "end_card_text": 22604.0,
+    "occlusion_pass_1": 92.7,
+    "occlusion_pass_2": 59.7,
+    "route_visible": 7184.0,
+    "server_visible": 58877.0,
+    "merged_card": 2043.0,
+    "phone_present_early": 24020.0,
+    "phone_present_late": 27228.0
+  },
+  "audio": {
+    "path": "audio/sfx.wav",
+    "channels": 2,
+    "sample_rate": 48000,
+    "frames": 960000,
+    "duration_s": 20.0
+  },
+  "warnings": [
+    "147 near-frozen transitions (first: [1, 2, 3, 4, 5, 6, 7, 8]); expected inside the two occlusion holds and the end-card settle, not a defect unless they cluster outside those beats"
+  ],
+  "failures": [],
+  "verdict": "pass",
+  "limits": [
+    "No vision model was available in this environment; checks are geometric and statistical, not perceptual.",
+    "Typography legibility and colour harmony were not machine-verified."
+  ]
+}

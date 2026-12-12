@@ -91,9 +91,17 @@ class Concept:
     claim_ids: list[str] = field(default_factory=list)
     takeaway: str = ""
     must_not_simplify_beyond: str = ""
+    duration_override: float = 0.0
 
     def seconds_needed(self) -> float:
-        """Rough screen time: harder ideas need more room to land."""
+        """Rough screen time: harder ideas need more room to land.
+
+        ``duration_override`` lets an authored short-form cut allocate measured
+        screen time per idea instead of the difficulty heuristic; it is opt-in
+        so the default runtime model for long-form films is unchanged.
+        """
+        if self.duration_override > 0:
+            return float(self.duration_override)
         return 6.0 + 4.0 * max(1, min(5, int(self.difficulty)))
 
 

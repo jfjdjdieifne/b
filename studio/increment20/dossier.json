@@ -1,0 +1,191 @@
+{
+  "subject": "How a message travels from your phone to another person's phone",
+  "language": "en",
+  "audience": "general",
+  "target_seconds": 20.0,
+  "concepts": [
+    {
+      "id": "packetization",
+      "name": "The message becomes packets",
+      "summary": "The app hands the message to the transport layer, which cuts it into numbered pieces small enough to share links with other traffic.",
+      "kind": "process",
+      "difficulty": 2,
+      "duration_override": 4.8,
+      "prerequisite_ids": [],
+      "takeaway": "One message leaves as many small, numbered pieces rather than one large block.",
+      "claim_ids": ["p1", "p2"]
+    },
+    {
+      "id": "addressing",
+      "name": "Each piece carries an address",
+      "summary": "Every packet repeats the destination information in its own header, so no single piece has to carry the whole conversation.",
+      "kind": "structure",
+      "difficulty": 2,
+      "duration_override": 3.6,
+      "prerequisite_ids": ["packetization"],
+      "takeaway": "The header, not the payload, is what makes a packet routable.",
+      "claim_ids": ["h1", "s1"]
+    },
+    {
+      "id": "routing",
+      "name": "Routers pass it along, hop by hop",
+      "summary": "Local network equipment and internet routers read the destination address and hand each packet to the next link toward its destination.",
+      "kind": "network",
+      "difficulty": 3,
+      "duration_override": 3.2,
+      "prerequisite_ids": ["addressing"],
+      "takeaway": "Delivery is a relay of independent forwarding decisions, not a single continuous pipe.",
+      "claim_ids": ["r1", "r2"]
+    },
+    {
+      "id": "route",
+      "name": "The route crosses an undersea cable to a server",
+      "summary": "Between continents the path usually runs through fibre-optic submarine cables to a data centre, where a server holds or fetches the recipient's copy of the conversation.",
+      "kind": "network",
+      "difficulty": 3,
+      "duration_override": 4.0,
+      "prerequisite_ids": ["routing"],
+      "takeaway": "The long leg of the journey is physical infrastructure, not wireless.",
+      "claim_ids": ["u1", "srv1"]
+    },
+    {
+      "id": "reassembly",
+      "name": "The pieces are reassembled in order",
+      "summary": "At the destination the packets are put back in order; missing pieces are requested again before the message is released to the app.",
+      "kind": "process",
+      "difficulty": 3,
+      "duration_override": 4.2,
+      "prerequisite_ids": ["route"],
+      "takeaway": "Order and completeness are reconstructed at the receiver, not guaranteed by the network.",
+      "claim_ids": ["re1", "re2"]
+    }
+  ],
+  "claims": [
+    {
+      "id": "p1",
+      "text": "Data sent over the internet is divided into packets, each carrying a piece of the original message.",
+      "status": "established",
+      "source_ids": ["rfc791", "rfc793"],
+      "confidence": "high"
+    },
+    {
+      "id": "p2",
+      "text": "Packets are forwarded independently of one another, so one message can travel as several separate datagrams.",
+      "status": "established",
+      "source_ids": ["rfc791"],
+      "confidence": "high"
+    },
+    {
+      "id": "h1",
+      "text": "An IPv4 header carries source and destination addresses together with fields used for fragmentation, time-to-live and error detection.",
+      "status": "established",
+      "source_ids": ["rfc791"],
+      "confidence": "high"
+    },
+    {
+      "id": "s1",
+      "text": "TCP numbers the bytes of each segment so the receiver can detect loss and place data back in the correct order.",
+      "status": "established",
+      "source_ids": ["rfc793"],
+      "confidence": "high"
+    },
+    {
+      "id": "r1",
+      "text": "A router forwards each packet onward based on the destination address in its header; it does not deliver the whole conversation itself.",
+      "status": "established",
+      "source_ids": ["rfc791", "rfc1122"],
+      "confidence": "high"
+    },
+    {
+      "id": "r2",
+      "text": "Forwarding decisions are made per packet, so a conversation can be spread across several paths at the same time.",
+      "status": "established",
+      "source_ids": ["rfc791"],
+      "confidence": "high"
+    },
+    {
+      "id": "u1",
+      "text": "The majority of intercontinental internet traffic is carried by fibre-optic submarine telecommunications cables rather than satellites.",
+      "status": "established",
+      "source_ids": ["wiki_cable"],
+      "confidence": "medium"
+    },
+    {
+      "id": "srv1",
+      "text": "A server is a networked computer that provides data or services to requesting devices; in this film it stands for the destination host and its network services.",
+      "status": "editorial",
+      "source_ids": ["rfc1122"],
+      "framing": "The server is a generic stand-in for the destination host; the illustration does not depict a specific company or facility.",
+      "confidence": "medium"
+    },
+    {
+      "id": "re1",
+      "text": "The receiving host reassembles the packets in the correct order before the application reads the message.",
+      "status": "established",
+      "source_ids": ["rfc793"],
+      "confidence": "high"
+    },
+    {
+      "id": "re2",
+      "text": "If a segment does not arrive, TCP requests it again rather than silently delivering a gap.",
+      "status": "established",
+      "source_ids": ["rfc793"],
+      "confidence": "high"
+    }
+  ],
+  "sources": [
+    {
+      "id": "rfc791",
+      "title": "Internet Protocol (RFC 791)",
+      "publisher": "IETF",
+      "url": "https://www.rfc-editor.org/rfc/rfc791",
+      "accessed_at": "2026-12-12",
+      "published_at": "1981-09",
+      "rights": "public specification",
+      "kind": "reference",
+      "excerpt": "Datagram format, forwarding and addressing."
+    },
+    {
+      "id": "rfc793",
+      "title": "Transmission Control Protocol (RFC 793)",
+      "publisher": "IETF",
+      "url": "https://www.rfc-editor.org/rfc/rfc793",
+      "accessed_at": "2026-12-12",
+      "published_at": "1981-09",
+      "rights": "public specification",
+      "kind": "reference",
+      "excerpt": "Segment sequencing, retransmission and reassembly."
+    },
+    {
+      "id": "rfc1122",
+      "title": "Requirements for Internet Hosts - Communication Layers (RFC 1122)",
+      "publisher": "IETF",
+      "url": "https://www.rfc-editor.org/rfc/rfc1122",
+      "accessed_at": "2026-12-12",
+      "published_at": "1989-10",
+      "rights": "public specification",
+      "kind": "reference",
+      "excerpt": "Host forwarding and protocol behaviour."
+    },
+    {
+      "id": "wiki_cable",
+      "title": "Undersea telecommunications cable",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Undersea_telecommunications_cable",
+      "accessed_at": "2026-12-12",
+      "rights": "unknown",
+      "kind": "reference",
+      "excerpt": "Submarine fibre-optic cable systems carry most intercontinental traffic."
+    }
+  ],
+  "edges": [
+    {"cause_id": "packetization", "effect_id": "addressing"},
+    {"cause_id": "addressing", "effect_id": "routing"},
+    {"cause_id": "routing", "effect_id": "route"},
+    {"cause_id": "route", "effect_id": "reassembly"}
+  ],
+  "metadata": {
+    "scope": "20-second proof-of-output test; not general film production",
+    "note": "Illustrative reconstruction; the network shown is schematic, not a literal map."
+  }
+}

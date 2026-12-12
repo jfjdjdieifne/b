@@ -1,0 +1,312 @@
+{
+  "job_id": "how-a-message-travels-20s",
+  "title": "How a message travels from your phone to another person's phone",
+  "language": "en",
+  "aspect_ratio": "16:9",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "shots": [
+    {
+      "id": "s01_packetization",
+      "beat_id": "b01",
+      "purpose": "Show one message leaving the phone as many numbered pieces.",
+      "medium": "motion_graphics",
+      "scene_id": "message-packets",
+      "camera_start": {
+        "position": [
+          1120,
+          540,
+          0
+        ],
+        "target": [
+          1120,
+          540,
+          -1
+        ],
+        "focal_length_mm": 50,
+        "focus_target": "phone",
+        "movement": "push"
+      },
+      "camera_end": {
+        "position": [
+          1104,
+          528,
+          0
+        ],
+        "target": [
+          1104,
+          528,
+          -1
+        ],
+        "focal_length_mm": 50,
+        "focus_target": "phone",
+        "movement": "push"
+      },
+      "actions": [
+        {
+          "subject": "camera",
+          "verb": "push",
+          "start_seconds": 0.0,
+          "duration_seconds": 4.15
+        }
+      ],
+      "audio_cues": [
+        {
+          "kind": "sfx"
+        }
+      ],
+      "transition_out": {
+        "kind": "match_move",
+        "motivation": "the same packets continue on screen into the next beat",
+        "next_shot_id": "s02_addressing"
+      },
+      "continuity_out": "packet geometry and screen position carried forward",
+      "continuity_in": "packet geometry and screen position carried forward",
+      "estimated_seconds": 4.15
+    },
+    {
+      "id": "s02_addressing",
+      "beat_id": "b02",
+      "purpose": "Hold one packet and show what its header carries.",
+      "medium": "motion_graphics",
+      "scene_id": "packet-anatomy",
+      "camera_start": {
+        "position": [
+          1104,
+          528,
+          0
+        ],
+        "target": [
+          1104,
+          528,
+          -1
+        ],
+        "focal_length_mm": 50,
+        "focus_target": "packet",
+        "movement": "track"
+      },
+      "camera_end": {
+        "position": [
+          820,
+          540,
+          0
+        ],
+        "target": [
+          820,
+          540,
+          -1
+        ],
+        "focal_length_mm": 50,
+        "focus_target": "packet",
+        "movement": "track"
+      },
+      "actions": [
+        {
+          "subject": "camera",
+          "verb": "track",
+          "start_seconds": 4.15,
+          "duration_seconds": 3.7
+        }
+      ],
+      "audio_cues": [
+        {
+          "kind": "sfx"
+        }
+      ],
+      "transition_out": {
+        "kind": "occlusion",
+        "motivation": "a router passing close to the lens covers the change",
+        "next_shot_id": "s03_routing"
+      },
+      "continuity_out": "packet leaves frame left toward the router field",
+      "continuity_in": "packet geometry and screen position carried forward",
+      "estimated_seconds": 3.7
+    },
+    {
+      "id": "s03_routing",
+      "beat_id": "b03",
+      "purpose": "Show hop-by-hop forwarding across a router field.",
+      "medium": "motion_graphics",
+      "scene_id": "router-field",
+      "camera_start": {
+        "position": [
+          820,
+          540,
+          0
+        ],
+        "target": [
+          820,
+          540,
+          -1
+        ],
+        "focal_length_mm": 50,
+        "focus_target": "routers",
+        "movement": "pull"
+      },
+      "camera_end": {
+        "position": [
+          960,
+          540,
+          0
+        ],
+        "target": [
+          960,
+          540,
+          -1
+        ],
+        "focal_length_mm": 50,
+        "focus_target": "routers",
+        "movement": "pull"
+      },
+      "actions": [
+        {
+          "subject": "camera",
+          "verb": "pull",
+          "start_seconds": 7.85,
+          "duration_seconds": 3.3
+        }
+      ],
+      "audio_cues": [
+        {
+          "kind": "sfx"
+        }
+      ],
+      "transition_out": {
+        "kind": "focus_handoff",
+        "motivation": "attention moves from the near routers to the far route",
+        "next_shot_id": "s04_route"
+      },
+      "continuity_out": "route line begins where the router field ends",
+      "continuity_in": "packet leaves frame left toward the router field",
+      "estimated_seconds": 3.3
+    },
+    {
+      "id": "s04_route",
+      "beat_id": "b04",
+      "purpose": "Reveal the long physical route and the destination server.",
+      "medium": "motion_graphics",
+      "scene_id": "route-schematic",
+      "camera_start": {
+        "position": [
+          960,
+          540,
+          0
+        ],
+        "target": [
+          960,
+          540,
+          -1
+        ],
+        "focal_length_mm": 50,
+        "focus_target": "route",
+        "movement": "track"
+      },
+      "camera_end": {
+        "position": [
+          902,
+          540,
+          0
+        ],
+        "target": [
+          902,
+          540,
+          -1
+        ],
+        "focal_length_mm": 50,
+        "focus_target": "route",
+        "movement": "track"
+      },
+      "actions": [
+        {
+          "subject": "camera",
+          "verb": "track",
+          "start_seconds": 11.15,
+          "duration_seconds": 4.1
+        }
+      ],
+      "audio_cues": [
+        {
+          "kind": "sfx"
+        }
+      ],
+      "transition_out": {
+        "kind": "occlusion",
+        "motivation": "the server rack slides past the lens",
+        "next_shot_id": "s05_arrival"
+      },
+      "continuity_out": "server stack occupies the left of frame as the rack panel clears",
+      "continuity_in": "route line begins where the router field ends",
+      "estimated_seconds": 4.1
+    },
+    {
+      "id": "s05_arrival",
+      "beat_id": "b05",
+      "purpose": "Show the pieces merging into one message and its arrival on the recipient's phone.",
+      "medium": "motion_graphics",
+      "scene_id": "reassembly-arrival",
+      "camera_start": {
+        "position": [
+          1012,
+          536,
+          0
+        ],
+        "target": [
+          1012,
+          536,
+          -1
+        ],
+        "focal_length_mm": 50,
+        "focus_target": "phone",
+        "movement": "push"
+      },
+      "camera_end": {
+        "position": [
+          1000,
+          540,
+          0
+        ],
+        "target": [
+          1000,
+          540,
+          -1
+        ],
+        "focal_length_mm": 50,
+        "focus_target": "phone",
+        "movement": "push"
+      },
+      "actions": [
+        {
+          "subject": "camera",
+          "verb": "push",
+          "start_seconds": 15.25,
+          "duration_seconds": 4.3
+        }
+      ],
+      "audio_cues": [
+        {
+          "kind": "sfx"
+        }
+      ],
+      "transition_out": {
+        "kind": "end",
+        "motivation": "end of sequence"
+      },
+      "continuity_out": "",
+      "continuity_in": "server stack occupies the left of frame as the rack panel clears",
+      "estimated_seconds": 4.3
+    }
+  ],
+  "metadata": {
+    "scope": "20-second proof-of-output test authorized by the 2026-12-12 brief; not general film production",
+    "render": {
+      "engine": "video_engine.render (Pillow/numpy deterministic compositor)",
+      "fps": 30,
+      "frames": 600
+    },
+    "narration": "word-timed caption track; no speech backend runnable in this environment",
+    "labels": [
+      "Illustrative reconstruction; simplified network, not a literal trace"
+    ]
+  }
+}

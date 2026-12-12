@@ -337,9 +337,93 @@ PROBE_TARGETS: dict[str, str] = {
     "media_encode": "ffmpeg",
     "media_inspect": "ffprobe",
     "three_d_render": "blender",
-    "scene_render_2d": "chromium_scene",
+    "scene_render_2d": "local_2d_renderer",
+    "camera_choreography": "camera_renderer",
+    "sound_design": "sound_renderer",
     "motion_graphics_js": "node",
 }
+
+
+def _probe_local_renderer(root: Path) -> dict[str, Any]:
+    """Prove the dependency-free 2D compositor runs, not just imports."""
+    checks = {
+        "numpy": _module_installed("numpy"),
+        "pillow": _module_installed("PIL"),
+        "renderer_module": _module_installed("video_engine.render.scene"),
+        "smoke_frame": False,
+    }
+    if all(checks[k] for k in ("numpy", "pillow", "renderer_module")):
+        try:
+            from PIL import Image, ImageDraw
+
+            from video_engine.render.layers import VectorLayer
+            from video_engine.render.scene import Scene
+
+            scene = Scene(width=64, height=36, supersample=1.0, haze=(0.0, 0.0, 0.0))
+            scene.add(VectorLayer("probe", 0.0, draw=lambda draw, t: draw.rectangle(
+                [0, 0, 63, 35], fill=(12, 20, 34, 255))))
+            scene.render(0.0)
+            checks["smoke_frame"] = True
+        except Exception as exc:  # pragma: no cover - diagnostic path
+            checks["error"] = f"{type(exc).__name__}: {exc}"
+    failed = [key for key, value in checks.items() if value is False]
+    return {
+        "ok": not failed,
+        "checks": checks,
+        "reason": "" if not failed else f"failed: {', '.join(failed)}",
+    }
+
+
+def _probe_camera() -> dict[str, Any]:
+    """Prove camera projection and defocus run on real pixels."""
+    checks = {"camera_module": _module_installed("video_engine.render.camera")}
+    if checks["camera_module"]:
+        try:
+            from PIL import Image
+
+            from video_engine.render.camera import CameraTrack, apply_camera, defocus
+
+            image = Image.new("RGB", (64, 36), (255, 0, 0))
+            track = CameraTrack()
+            track.zoom.add(0.0, 1.0)
+            track.zoom.add(1.0, 1.6)
+            track.focus.add(0.0, 1.0)
+            track.focus.add(1.0, 0.2)
+            projected = apply_camera(image, track.at(0.5), depth=0.5)
+            projected.load()
+            defocus(projected, 4.0).load()
+            checks["transform_and_defocus"] = True
+        except Exception as exc:  # pragma: no cover
+            checks["error"] = f"{type(exc).__name__}: {exc}"
+    failed = [key for key, value in checks.items() if value is False]
+    return {"ok": not failed, "checks": checks, "reason": "" if not failed else f"failed: {failed}"}
+
+
+def _probe_sound() -> dict[str, Any]:
+    """Prove the procedural cue sheet renders to a real stereo buffer."""
+    checks = {"numpy": _module_installed("numpy"), "audio_module": _module_installed("video_engine.render.audio")}
+    if all(checks.values()):
+        try:
+            import numpy as np
+
+            from video_engine.render.audio import Cue, mix
+
+            bus = mix([Cue("ping", 0.0, 0.25, gain=0.3)], 0.5)
+            checks["stereo_bus"] = bus.shape == (24000, 2) and float(np.abs(bus).max()) > 0.0
+        except Exception as exc:  # pragma: no cover
+            checks["error"] = f"{type(exc).__name__}: {exc}"
+    failed = [key for key, value in checks.items() if value is False]
+    return {"ok": not failed, "checks": checks, "reason": "" if not failed else f"failed: {failed}"}
+
+
+def _imageio_ffmpeg() -> str | None:
+    """Locate a static ffmpeg bundled with imageio-ffmpeg (no system install)."""
+    try:
+        import imageio_ffmpeg
+
+        return imageio_ffmpeg.get_ffmpeg_exe()
+    except Exception:
+        return None
 
 
 def probe_environment(project_root: str | os.PathLike[str] = ".") -> dict[str, Any]:
@@ -350,7 +434,8 @@ def probe_environment(project_root: str | os.PathLike[str] = ".") -> dict[str, A
     vague "unavailable".
     """
     root = Path(project_root).resolve()
-    ffmpeg = _which("ffmpeg")
+    ffmpeg = _which("ffmpeg") or _imageio_ffmpeg()
+    ffprobe = _which("ffprobe")
     ffprobe = _which("ffprobe")
     blender = _which("blender")
     node = _which("node")
@@ -404,6 +489,9 @@ def probe_environment(project_root: str | os.PathLike[str] = ".") -> dict[str, A
             "version": _run_version([node, "--version"]) if node else "",
             "reason": "" if node else "node not on PATH",
         },
+        "local_2d_renderer": _probe_local_renderer(root),
+        "camera_renderer": _probe_camera(),
+        "sound_renderer": _probe_sound(),
     }
     return {
         "schema": 1,
@@ -464,12 +552,15 @@ def default_catalog(project_root: str | os.PathLike[str] = ".") -> CapabilityBoo
     )
     add(
         name="scene_render_2d",
-        summary="Chromium/Three.js scene renderer with synthesised SFX bed.",
-        implementation="video_engine/adapters/chromium_scene.py, youtube_documentary/tools/build_scene.py",
-        requires=["playwright", "numpy", "PIL", "chromium", "ffmpeg"],
-        io_contract={"scene_config": "json", "output": "mp4"},
-        tests=["tests/test_chromium_scene_adapter.py"],
-        limitations=["needs an authored scene config; no text-to-scene authoring"],
+        summary="Deterministic Pillow/numpy compositor: depth bands, camera projection, focus, vector and raster layers.",
+        implementation="video_engine/render/scene.py, video_engine/render/layers.py, video_engine/render/camera.py, video_engine/render/shapes.py",
+        requires=["numpy", "PIL"],
+        io_contract={"scene": "python scene graph", "output": "PNG frames or MP4 via media_encode"},
+        tests=["tests/test_render.py"],
+        limitations=[
+            "raster compositor, not a GPU scene graph; no real-time preview",
+            "renders an authored scene graph; it does not author the plan",
+        ],
         status="discovered",
     )
     add(
@@ -501,13 +592,35 @@ def default_catalog(project_root: str | os.PathLike[str] = ".") -> CapabilityBoo
         evidence={"tests": {"passed": 0, "failed": 0, "run_at": utcnow(), "command": "pending"}},
     )
 
+    add(
+        name="camera_choreography",
+        summary="Keyframed camera with parallax per depth band, rotation, push/pull and focus-plane rack focus.",
+        implementation="video_engine/render/camera.py, video_engine/render/scene.py",
+        requires=["numpy", "PIL"],
+        io_contract={"camera_track": "keyframed (x, y, zoom, rotation, focus)", "output": "projected band images"},
+        tests=["tests/test_render.py"],
+        limitations=[
+            "moves are authored as keyframes; no automatic intent-to-camera solver",
+            "no virtual-camera physics or lens distortion model",
+        ],
+        status="discovered",
+    )
+    add(
+        name="sound_design",
+        summary="Deterministic procedural SFX bed and cue renderer (whoosh, tick, ping, chime, sub drop, chirp).",
+        implementation="video_engine/render/audio.py",
+        requires=["numpy"],
+        io_contract={"cue_sheet": "list of (kind, start, duration, gain, params)", "output": "stereo 48 kHz WAV"},
+        tests=["tests/test_render.py"],
+        limitations=[
+            "synthetic palette only; no sampled instruments or foley library",
+            "no music generation or adaptive score",
+        ],
+        status="discovered",
+    )
+
     # --- declared future capabilities: honest 'unavailable', never advertised
     for name, summary, limitation in (
-        (
-            "camera_choreography",
-            "Automated camera moves generated from intent (orbit, dolly, crane, handheld).",
-            "camera state is stored and validated per shot, but nothing generates or interpolation-solves a camera path yet",
-        ),
         (
             "character_animation",
             "Rigged 3D character performance: skeleton, skinning, retargeting, facial rig.",
@@ -537,11 +650,6 @@ def default_catalog(project_root: str | os.PathLike[str] = ".") -> CapabilityBoo
             "music_generation",
             "Score generation matched to beats.",
             "only the synthesised SFX palette in youtube_documentary/tools/synth_sfx_cine.py exists; no scored music generator",
-        ),
-        (
-            "sound_design",
-            "Procedural SFX/ambience beds.",
-            "SFX synthesis exists inside build_scene.py but is not exposed as a standalone tested capability",
         ),
         (
             "archive_acquisition",

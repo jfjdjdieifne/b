@@ -1,3 +1,9 @@
 __pycache__/
 *.pyc
 .engine/
+
+# render output: 600 PNG frames are build artifacts, not source
+studio/increment20/frames/
+studio/increment20/render.log
+studio/increment20/assemble.log
+.venv/

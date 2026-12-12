@@ -102,14 +102,17 @@ class ProbeTests(unittest.TestCase):
             with patch("video_engine.capabilities._module_installed", return_value=False), patch(
                 "video_engine.capabilities._playwright_chromium", return_value=None
             ), patch("video_engine.capabilities._which", return_value=None):
-                report = probe_environment(root)
-        chromium = report["targets"]["chromium_scene"]
-        self.assertFalse(chromium["ok"])
-        self.assertFalse(chromium["checks"]["playwright_module"])
-        self.assertTrue(chromium["checks"]["entrypoint"])
-        for missing in ("playwright_module", "numpy", "pillow", "chromium_browser", "ffmpeg"):
-            self.assertIn(missing, chromium["reason"])
+                with patch("video_engine.capabilities._imageio_ffmpeg", return_value=None):
+                    report = probe_environment(root)
+        renderer = report["targets"]["local_2d_renderer"]
+        self.assertFalse(renderer["ok"])
+        self.assertFalse(renderer["checks"]["numpy"])
+        self.assertFalse(renderer["checks"]["pillow"])
+        for missing in ("numpy", "pillow", "renderer_module"):
+            self.assertIn(missing, renderer["reason"])
         self.assertFalse(report["targets"]["ffmpeg"]["ok"])
+        self.assertFalse(report["targets"]["camera_renderer"]["ok"])
+        self.assertFalse(report["targets"]["sound_renderer"]["ok"])
 
     def test_probe_promotes_to_runnable_only_when_the_chain_passes(self):
         book = default_catalog(".")
@@ -121,11 +124,13 @@ class ProbeTests(unittest.TestCase):
                 "ffmpeg": {"ok": True, "checks": {"ffmpeg": "/usr/bin/ffmpeg", "ffprobe": "/usr/bin/ffprobe"}, "reason": ""},
                 "ffprobe": {"ok": True, "checks": {"ffprobe": "/usr/bin/ffprobe"}, "reason": ""},
                 "blender": {"ok": False, "checks": {"executable": None}, "reason": "blender executable not on PATH"},
-                "chromium_scene": {
+                "local_2d_renderer": {
                     "ok": False,
-                    "checks": {"entrypoint": "/repo/tools/build_scene.py", "playwright_module": False, "numpy": False, "pillow": False, "chromium_browser": None, "ffmpeg": "/usr/bin/ffmpeg"},
-                    "reason": "missing: playwright_module, numpy, pillow, chromium_browser",
+                    "checks": {"numpy": False, "pillow": False, "renderer_module": False, "smoke_frame": False},
+                    "reason": "failed: numpy, pillow, renderer_module",
                 },
+                "camera_renderer": {"ok": False, "checks": {"camera_module": False}, "reason": "failed: camera_module"},
+                "sound_renderer": {"ok": False, "checks": {"numpy": False, "audio_module": False}, "reason": "failed: numpy, audio_module"},
                 "node": {"ok": True, "checks": {"node": "/usr/bin/node"}, "reason": ""},
             },
         }
@@ -134,7 +139,9 @@ class ProbeTests(unittest.TestCase):
         self.assertEqual(book.get("media_encode").status, "runnable")
         self.assertEqual(book.get("three_d_render").status, "discovered")
         self.assertEqual(book.get("scene_render_2d").status, "discovered")
-        self.assertIn("playwright", book.blockers(["scene_render_2d"])[0]["reason"])
+        self.assertIn("numpy", book.blockers(["scene_render_2d"])[0]["reason"])
+        self.assertEqual(book.get("camera_choreography").status, "discovered")
+        self.assertEqual(book.get("sound_design").status, "discovered")
         # an unavailable capability with no implementation stays unavailable
         self.assertEqual(book.get("character_animation").status, "unavailable")
 

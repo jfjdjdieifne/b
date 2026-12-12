@@ -16,7 +16,7 @@ from __future__ import annotations
 from dataclasses import asdict, dataclass, field
 from typing import Any
 
-from ..capabilities import CapabilityBook
+from ..capabilities import CapabilityBook, RANK
 from ..models import ProductionJob
 from ..planning import assess
 from .dossier import Dossier, topological_order, validate_dossier
@@ -58,6 +58,8 @@ class ExplanationPlan:
     producible: bool
     blockers: list[dict[str, Any]]
     capabilities: dict[str, str] = field(default_factory=dict)
+    delivery_notes: list[str] = field(default_factory=list)
+    shots: list[dict[str, Any]] = field(default_factory=list)
     review_limit: str = (
         "This is a compiled explanation plan. No frame has been rendered and no footage viewed or heard. "
         "'producible' means every required capability is in the required state on this machine, nothing more."
@@ -121,6 +123,14 @@ def compile_explanation(
 
     beats: list[Beat] = []
     shots: list[dict[str, Any]] = []
+    speech = book.capabilities.get("speech_generation")
+    speech_runnable = bool(speech) and RANK.get(speech.status, 0) >= RANK[minimum]
+    narration_note = ""
+    if not speech_runnable:
+        narration_note = (
+            "No speech backend is runnable on this machine, so narration is delivered as a "
+            "word-timed caption track; audio cues are limited to procedural sound design."
+        )
     for index, concept_id in enumerate(order, start=1):
         concept = dossier.concept(concept_id)
         assert concept is not None
@@ -155,7 +165,7 @@ def compile_explanation(
                 "medium": choice.medium or "typography",
                 "scene_id": f"{dossier.subject}:{concept.id}"[:120],
                 "actions": [],
-                "audio_cues": [{"kind": "narration"}],
+                "audio_cues": [{"kind": "narration"}] if speech_runnable else [{"kind": "sfx"}],
                 "estimated_seconds": concept.seconds_needed(),
             }
         )
@@ -182,6 +192,8 @@ def compile_explanation(
         producible=result["status"] == "ready",
         blockers=result["blockers"],
         capabilities=capabilities,
+        delivery_notes=[narration_note] if narration_note else [],
+        shots=shots,
     )
 
 
@@ -229,5 +241,7 @@ def explain_plan(plan: ExplanationPlan) -> str:
         lines.append("=> BLOCKED: this plan cannot be produced on this machine as specified.")
     else:
         lines.append("=> every represented idea maps to a capability at the required state")
+    for note in plan.delivery_notes:
+        lines.append(f"delivery note: {note}")
     lines.append(plan.review_limit)
     return "\n".join(lines)

@@ -1,0 +1,336 @@
+{
+  "subject": "How a message travels from your phone to another person's phone",
+  "language": "en",
+  "audience": "general",
+  "minimum": "runnable",
+  "valid": true,
+  "validation": {
+    "status": "pass",
+    "errors": [],
+    "warnings": [
+      "source wiki_cable: rights are 'unknown' - do not use its imagery until cleared"
+    ]
+  },
+  "order": [
+    "packetization",
+    "addressing",
+    "routing",
+    "route",
+    "reassembly"
+  ],
+  "beats": [
+    {
+      "index": 1,
+      "id": "b01",
+      "concept_id": "packetization",
+      "title": "The message becomes packets",
+      "takeaway": "One message leaves as many small, numbered pieces rather than one large block.",
+      "kind": "process",
+      "difficulty": 2,
+      "seconds": 4.8,
+      "prerequisites": [],
+      "representation": {
+        "concept_id": "packetization",
+        "intended": "three_d_cutaway",
+        "chosen": "animated_diagram",
+        "medium": "diagram",
+        "capability": "scene_render_2d",
+        "rationale": "Motion paths, flow and step order are clearest as a controlled 2D diagram.",
+        "limitations": [
+          "weak at depth and real-world scale"
+        ],
+        "degraded": true,
+        "available": true,
+        "rejected": [
+          {
+            "representation": "three_d_cutaway",
+            "capability": "three_d_render",
+            "reason": "capability three_d_render is discovered (needs runnable)"
+          }
+        ],
+        "blocked_reason": ""
+      },
+      "claims": [
+        {
+          "id": "p1",
+          "text": "Data sent over the internet is divided into packets, each carrying a piece of the original message.",
+          "status": "established",
+          "framing": "",
+          "label_required": false,
+          "sources": [
+            "rfc791",
+            "rfc793"
+          ]
+        },
+        {
+          "id": "p2",
+          "text": "Packets are forwarded independently of one another, so one message can travel as several separate datagrams.",
+          "status": "established",
+          "framing": "",
+          "label_required": false,
+          "sources": [
+            "rfc791"
+          ]
+        }
+      ],
+      "labels_required": [],
+      "narrative_role": "explain"
+    },
+    {
+      "index": 2,
+      "id": "b02",
+      "concept_id": "addressing",
+      "title": "Each piece carries an address",
+      "takeaway": "The header, not the payload, is what makes a packet routable.",
+      "kind": "structure",
+      "difficulty": 2,
+      "seconds": 3.6,
+      "prerequisites": [
+        "packetization"
+      ],
+      "representation": {
+        "concept_id": "addressing",
+        "intended": "three_d_cutaway",
+        "chosen": "animated_diagram",
+        "medium": "diagram",
+        "capability": "scene_render_2d",
+        "rationale": "Motion paths, flow and step order are clearest as a controlled 2D diagram.",
+        "limitations": [
+          "weak at depth and real-world scale"
+        ],
+        "degraded": true,
+        "available": true,
+        "rejected": [
+          {
+            "representation": "three_d_cutaway",
+            "capability": "three_d_render",
+            "reason": "capability three_d_render is discovered (needs runnable)"
+          },
+          {
+            "representation": "generated_illustration",
+            "capability": "generative_image_provider",
+            "reason": "capability generative_image_provider is unavailable (needs runnable)"
+          }
+        ],
+        "blocked_reason": ""
+      },
+      "claims": [
+        {
+          "id": "h1",
+          "text": "An IPv4 header carries source and destination addresses together with fields used for fragmentation, time-to-live and error detection.",
+          "status": "established",
+          "framing": "",
+          "label_required": false,
+          "sources": [
+            "rfc791"
+          ]
+        },
+        {
+          "id": "s1",
+          "text": "TCP numbers the bytes of each segment so the receiver can detect loss and place data back in the correct order.",
+          "status": "established",
+          "framing": "",
+          "label_required": false,
+          "sources": [
+            "rfc793"
+          ]
+        }
+      ],
+      "labels_required": [],
+      "narrative_role": "explain"
+    },
+    {
+      "index": 3,
+      "id": "b03",
+      "concept_id": "routing",
+      "title": "Routers pass it along, hop by hop",
+      "takeaway": "Delivery is a relay of independent forwarding decisions, not a single continuous pipe.",
+      "kind": "network",
+      "difficulty": 3,
+      "seconds": 3.2,
+      "prerequisites": [
+        "addressing"
+      ],
+      "representation": {
+        "concept_id": "routing",
+        "intended": "animated_diagram",
+        "chosen": "animated_diagram",
+        "medium": "diagram",
+        "capability": "scene_render_2d",
+        "rationale": "Motion paths, flow and step order are clearest as a controlled 2D diagram.",
+        "limitations": [
+          "weak at depth and real-world scale"
+        ],
+        "degraded": false,
+        "available": true,
+        "rejected": [],
+        "blocked_reason": ""
+      },
+      "claims": [
+        {
+          "id": "r1",
+          "text": "A router forwards each packet onward based on the destination address in its header; it does not deliver the whole conversation itself.",
+          "status": "established",
+          "framing": "",
+          "label_required": false,
+          "sources": [
+            "rfc791",
+            "rfc1122"
+          ]
+        },
+        {
+          "id": "r2",
+          "text": "Forwarding decisions are made per packet, so a conversation can be spread across several paths at the same time.",
+          "status": "established",
+          "framing": "",
+          "label_required": false,
+          "sources": [
+            "rfc791"
+          ]
+        }
+      ],
+      "labels_required": [],
+      "narrative_role": "explain"
+    },
+    {
+      "index": 4,
+      "id": "b04",
+      "concept_id": "route",
+      "title": "The route crosses an undersea cable to a server",
+      "takeaway": "The long leg of the journey is physical infrastructure, not wireless.",
+      "kind": "network",
+      "difficulty": 3,
+      "seconds": 4.0,
+      "prerequisites": [
+        "routing"
+      ],
+      "representation": {
+        "concept_id": "route",
+        "intended": "animated_diagram",
+        "chosen": "animated_diagram",
+        "medium": "diagram",
+        "capability": "scene_render_2d",
+        "rationale": "Motion paths, flow and step order are clearest as a controlled 2D diagram.",
+        "limitations": [
+          "weak at depth and real-world scale"
+        ],
+        "degraded": false,
+        "available": true,
+        "rejected": [],
+        "blocked_reason": ""
+      },
+      "claims": [
+        {
+          "id": "u1",
+          "text": "The majority of intercontinental internet traffic is carried by fibre-optic submarine telecommunications cables rather than satellites.",
+          "status": "established",
+          "framing": "",
+          "label_required": false,
+          "sources": [
+            "wiki_cable"
+          ]
+        },
+        {
+          "id": "srv1",
+          "text": "A server is a networked computer that provides data or services to requesting devices; in this film it stands for the destination host and its network services.",
+          "status": "editorial",
+          "framing": "The server is a generic stand-in for the destination host; the illustration does not depict a specific company or facility.",
+          "label_required": true,
+          "sources": [
+            "rfc1122"
+          ]
+        }
+      ],
+      "labels_required": [],
+      "narrative_role": "explain"
+    },
+    {
+      "index": 5,
+      "id": "b05",
+      "concept_id": "reassembly",
+      "title": "The pieces are reassembled in order",
+      "takeaway": "Order and completeness are reconstructed at the receiver, not guaranteed by the network.",
+      "kind": "process",
+      "difficulty": 3,
+      "seconds": 4.2,
+      "prerequisites": [
+        "route"
+      ],
+      "representation": {
+        "concept_id": "reassembly",
+        "intended": "three_d_cutaway",
+        "chosen": "animated_diagram",
+        "medium": "diagram",
+        "capability": "scene_render_2d",
+        "rationale": "Motion paths, flow and step order are clearest as a controlled 2D diagram.",
+        "limitations": [
+          "weak at depth and real-world scale"
+        ],
+        "degraded": true,
+        "available": true,
+        "rejected": [
+          {
+            "representation": "three_d_cutaway",
+            "capability": "three_d_render",
+            "reason": "capability three_d_render is discovered (needs runnable)"
+          }
+        ],
+        "blocked_reason": ""
+      },
+      "claims": [
+        {
+          "id": "re1",
+          "text": "The receiving host reassembles the packets in the correct order before the application reads the message.",
+          "status": "established",
+          "framing": "",
+          "label_required": false,
+          "sources": [
+            "rfc793"
+          ]
+        },
+        {
+          "id": "re2",
+          "text": "If a segment does not arrive, TCP requests it again rather than silently delivering a gap.",
+          "status": "established",
+          "framing": "",
+          "label_required": false,
+          "sources": [
+            "rfc793"
+          ]
+        }
+      ],
+      "labels_required": [],
+      "narrative_role": "explain"
+    }
+  ],
+  "total_seconds": 19.8,
+  "target_seconds": 20.0,
+  "producible": true,
+  "blockers": [],
+  "capabilities": {
+    "media_encode": "runnable",
+    "media_inspect": "runnable",
+    "three_d_render": "discovered",
+    "scene_render_2d": "runnable",
+    "motion_graphics_js": "runnable",
+    "plan_continuity_validation": "tested",
+    "capability_audit": "tested",
+    "camera_choreography": "runnable",
+    "sound_design": "runnable",
+    "character_animation": "unavailable",
+    "facial_performance": "unavailable",
+    "lip_sync": "unavailable",
+    "mechanical_simulation": "unavailable",
+    "speech_generation": "unavailable",
+    "music_generation": "unavailable",
+    "archive_acquisition": "unavailable",
+    "generative_image_provider": "unavailable",
+    "generative_video_provider": "unavailable",
+    "semantic_visual_review": "unavailable",
+    "auto_repair": "unavailable"
+  },
+  "delivery_notes": [
+    "No speech backend is runnable on this machine, so narration is delivered as a word-timed caption track; audio cues are limited to procedural sound design."
+  ],
+  "review_limit": "This is a compiled explanation plan. No frame has been rendered and no footage viewed or heard. 'producible' means every required capability is in the required state on this machine, nothing more."
+}
