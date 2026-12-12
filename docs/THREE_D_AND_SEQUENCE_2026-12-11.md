@@ -185,6 +185,81 @@ derived seed and returns the best attempt with `ok: false` and `attempts` record
 Measured result on this machine after the final tuning: **10 seeds × 600 s → 0 violations**, zero relaxations, and
 per-minute variety of 5–7 shot kinds (the audit floor is 5), 6–8 camera moves and 18–41 distinct cards.
 
+
+---
+
+## 3b. The junction compiler (`video_engine/sequence/edit.py`)
+
+A film is not shots; it is the joins between shots. That layer now exists, and it is a *measurement* layer rather
+than an effects menu.
+
+```
+ShotRender(a) ─┐
+               ├─ boundary_features()  → what the two frames actually share
+ShotRender(b) ─┘        │
+                        ├─ choose_transition() → kind + the number that justified it
+                        └─ render_transition() → the frames that sit between the shots
+                                                  └─ assemble() → Film (frames + junction audit)
+```
+
+### What is measured at a junction
+
+| Feature | How | Why it matters editorially |
+|---|---|---|
+| subject centre / radius / confidence | centroid of the brightest *localised* mass (not a percentile — that misses small hot objects) | the eye is already parked there; a transition can carry it |
+| screen motion per shot | displacement of that subject across the shot's last two (or first two) frames | two shots moving the same way can be joined with momentum |
+| luminance and colour shift | whole-frame means | a new world with a new exposure cannot be hard-cut without a jolt |
+| `world` tag | declared by the caller | a transition that crosses worlds must say so |
+
+### The decision order (a cut is the default)
+
+0. **`cut`** — if the two boundary frames are already continuous (mean absolute difference < 2 %), there is
+   nothing to bridge and blending them would be work the eye cannot see. This fires on a camera handoff inside a
+   single continuous move, and it is the correct answer there.
+1. **`match_shape`** — subject within 12 % of frame centre *and* radius ratio 0.6–1.7, with confidence > 0.3 in
+   both frames → radial iris centred on the subject.
+2. **`whip`** — both shots have displacement > 0.004 of frame and direction cosine > 0.5 → directional slide with
+   motion smear; the direction is the measured one, not a constant.
+3. **`zoom`** — radius ratio ≥ 1.8 or ≤ 0.55 → scale + cross-dissolve, i.e. the camera push continues across
+   the cut.
+4. **`dip`** — declared world change *and* luminance delta > 0.06 → dip through black/white.
+5. **`cut`** — nothing measurable in common. This is the majority case and that is correct.
+
+Two further guards keep the edit from becoming a template:
+
+* **one subject, not a pool** — the subject is the largest *connected* bright blob, so two unrelated bright objects
+  cannot average into a false "continuity" (pooling every bright pixel was the first version, and it was wrong);
+* **no repeat** — if the top choice repeats the previous junction and a second relationship also holds, the second
+  is used and `repeat_avoidance: true` / `instead_of` is recorded. If nothing else holds, the cut stays and says so.
+
+Every junction is written to JSON with its features and its `rule`, so "why is there a whip here" has an answer
+that is not "looked nice".
+
+### Measured demo
+
+`examples/scenes/build_edit_demo.py` renders one continuous camera move, splits it into two shots (a camera
+handoff), then cuts to a different framing of the same subject. Output: `out/edit_demo.mp4` (5.83 s, 384×216,
+24 fps, 140 frames, 474 KB) plus `out/edit_demo.json`.
+
+Compiled junctions, verbatim from the audit:
+
+| Junction | Kind | Rule | Evidence |
+|---|---|---|---|
+| arcade_wide → arcade_push | `cut` | frames already continuous | frame distance 0.004 |
+| arcade_push → core_close | `match_shape` | subject continuity | subject distance 0.035, radius ratio 1.40, centre [0.253, 0.368] |
+
+Rendered frames are cached in `out/edit_cache/` (git-ignored), so re-cutting after a change to the *edit* costs
+0.7 s instead of 15 minutes of re-render. The 144-frame source took 898 s to render the first time.
+
+### What this layer does *not* do yet
+
+* The transitions are 2D bridges between rendered frames. A true camera handoff that keeps travelling through
+  geometry (a portal / match-move through a wall) needs the two shots to share a 3D camera path — the scene
+  document can express that, the compiler does not exploit it yet.
+* No archival footage, photographs, documents, maps or typography are ingested: `video_engine/explain` chooses
+  those representations and gates them on capability, but only `three_d_render` has a renderer today.
+* Nothing is driven by audio yet: cuts land on a planned beat grid, not on a measured waveform.
+
 ---
 
 ## 4. Tests

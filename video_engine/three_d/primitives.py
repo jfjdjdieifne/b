@@ -64,6 +64,9 @@ def _finalise(vertices, normals, faces) -> Mesh:
             faces[flip] = faces[flip][:, ::-1]
     lengths = np.linalg.norm(normals, axis=1, keepdims=True)
     normals = normals / np.maximum(lengths, 1e-8)
+    if len(faces):
+        vertices, normals, faces = _weld(vertices, normals, faces)
+        lengths = np.linalg.norm(normals, axis=1, keepdims=True)
     # Duplicated seam vertices can cancel to a zero normal; a zero normal is a
     # NaN in most shaders, so fall back to the direction away from the centroid.
     degenerate = lengths[:, 0] < 1e-6
@@ -74,6 +77,38 @@ def _finalise(vertices, normals, faces) -> Mesh:
         fallback[fallback_lengths[:, 0] < 1e-6] = (0.0, 1.0, 0.0)
         normals[degenerate] = fallback[degenerate]
     return Mesh(vertices, normals, faces)
+
+
+def _weld(vertices: np.ndarray, normals: np.ndarray, faces: np.ndarray,
+          position_eps: float = 1e-5, normal_cos: float = 0.5) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Merge vertices that share both a position *and* a direction.
+
+    Builders that repeat a profile point or close a seam leave coincident vertices
+    with slightly different normals. Neighbouring triangles then shade differently
+    and the surface reads as a checkerboard. Welding by (position, direction) fixes
+    the seam without rounding off the hard edges of a box, because a box corner has
+    three directions at one position and stays split.
+    """
+    quantised: dict[tuple, int] = {}
+    remap = np.zeros(len(vertices), dtype=np.int32)
+    keep_vertices: list[np.ndarray] = []
+    keep_normals: list[np.ndarray] = []
+    for index, (position, normal) in enumerate(zip(vertices, normals)):
+        key = (round(float(position[0]) / position_eps), round(float(position[1]) / position_eps),
+               round(float(position[2]) / position_eps),
+               round(float(normal[0]) / 0.25), round(float(normal[1]) / 0.25),
+               round(float(normal[2]) / 0.25))
+        target = quantised.get(key)
+        if target is None:
+            target = len(keep_vertices)
+            quantised[key] = target
+            keep_vertices.append(position)
+            keep_normals.append(normal)
+        remap[index] = target
+    if len(keep_vertices) == len(vertices):
+        return vertices, normals, faces
+    return (np.asarray(keep_vertices, dtype=np.float32), np.asarray(keep_normals, dtype=np.float32),
+            remap[faces])
 
 
 def _normals_from_faces(vertices: np.ndarray, faces: np.ndarray) -> np.ndarray:

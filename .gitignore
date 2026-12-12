@@ -1,3 +1,6 @@
 out/*.wav
 out/*.bed.*
 __pycache__/
+
+# frame caches (large, regenerable)
+out/edit_cache/
