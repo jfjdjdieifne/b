@@ -220,6 +220,11 @@ class Board:
             if not built:
                 continue
             layer, origin = built
+            if element.depth < 0.6 and layer.mode == "RGBA":
+                # a board photographed with a lens: the far paper is soft
+                blur = (0.6 - element.depth) * element.params.get("dof", 9.0)
+                if blur > 0.4:
+                    layer = layer.filter(ImageFilter.GaussianBlur(blur))
             if element.die_at is not None:
                 # a paper leaving the board: a short dissolve over 0.3 s so the
                 # cut is not a teleport (the board is a physical object)
@@ -499,6 +504,66 @@ def _callout(board: Board, element: Element, u: float, t: float):
     return layer, (0, 0)
 
 
+def _string(board: Board, element: Element, u: float, t: float):
+    """Red thread between two pins, pulled taut with a little sag and a shadow.
+
+    An evidence board is read through its threads: the line is what says "these
+    two things belong to the same story".
+    """
+    a = element.params["a"]
+    b = element.params["b"]
+    sag = element.params.get("sag", 14.0)
+    colour = element.params.get("colour", (168, 30, 26))
+    span = int(abs(b[0] - a[0]) + 80)
+    height = int(abs(b[1] - a[1]) + sag * 2 + 80)
+    left = int(min(a[0], b[0]) - 40)
+    top = int(min(a[1], b[1]) - 40)
+    layer = Image.new("RGBA", (span, height), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(layer)
+    steps = 48
+    points = []
+    for index in range(steps + 1):
+        k = index / steps
+        x = (a[0] - left) + (b[0] - a[0]) * k
+        y = (a[1] - top) + (b[1] - a[1]) * k + sag * np.sin(np.pi * k) * (1.0 - 0.55 * ease_out_cubic(u))
+        points.append((x, y))
+    reveal = max(2, int(steps * ease_out_cubic(u)))
+    draw.line(points[:reveal], fill=colour, width=2, joint="curve")
+    draw.line([(px + 1, py + 2) for px, py in points[:reveal]], fill=(0, 0, 0, 70), width=2, joint="curve")
+    draw.line(points[:reveal], fill=colour, width=2, joint="curve")
+    return layer, (left, top)
+
+
+def _redaction(board: Board, element: Element, u: float, t: float):
+    """A censorship bar that grows across the paper it hides."""
+    width = int(element.params.get("w", 180))
+    height = int(element.params.get("h", 18))
+    layer = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(layer)
+    grow = ease_out_cubic(u)
+    draw.rectangle([0, 0, int(width * grow), height], fill=element.params.get("tone", INK))
+    return layer, (int(element.position[0] - width / 2), int(element.position[1] - height / 2))
+
+
+def _wall(board: Board, element: Element, u: float, t: float):
+    """A photographic wall behind the board: always out of focus, never a subject."""
+    path = element.params["path"]
+    width = int(element.params.get("w", board.world[0]))
+    height = int(element.params.get("h", board.world[1]))
+    image = Image.open(path).convert("RGB")
+    scale = max(width / image.size[0], height / image.size[1])
+    image = image.resize((int(image.size[0] * scale), int(image.size[1] * scale)), Image.LANCZOS)
+    left = (image.size[0] - width) // 2
+    top = (image.size[1] - height) // 2
+    image = image.crop((left, top, left + width, top + height)).convert("RGBA")
+    image = image.filter(ImageFilter.GaussianBlur(element.params.get("blur", 7.0)))
+    darken = np.asarray(image, dtype=np.float32)
+    darken[..., :3] *= element.params.get("gain", 0.42)
+    image = Image.fromarray(np.clip(darken, 0, 255).astype(np.uint8), "RGBA")
+    drift = 18.0 * (u - 0.5)
+    return image, (int(element.position[0] - width / 2 + drift), int(element.position[1] - height / 2))
+
+
 def _stamp(board: Board, element: Element, u: float, t: float):
     text = element.params.get("text", "TOP SECRET")
     fnt = font(MONO, element.params.get("size", 30))
@@ -566,6 +631,9 @@ def _type(board: Board, element: Element, u: float, t: float):
 
 
 _RENDERERS: dict[str, Callable[[Board, Element, float, float], tuple[Image.Image, tuple[int, int]]]] = {
+    "string": _string,
+    "redaction": _redaction,
+    "wall": _wall,
     "paper": _paper,
     "photo": _photo,
     "card": _card,
@@ -578,6 +646,31 @@ _RENDERERS: dict[str, Callable[[Board, Element, float, float], tuple[Image.Image
     "bars": _bars,
     "type": _type,
 }
+
+
+# --------------------------------------------------------------------------- print finish
+def print_finish(frame: np.ndarray, *, grain: float = 4.0, vignette: float = 0.30,
+                 register: float = 0.5, seed: int = 0) -> np.ndarray:
+    """Give the composite the texture of a printed page, not of a vector canvas.
+
+    Grain, a slight lens vignette and a one-pixel misregistration between the red
+    and cyan channels: three cheap things that stop a composited board looking like
+    a slide.
+    """
+    image = frame.astype(np.float32)
+    if register:
+        shift = int(round(register))
+        if shift:
+            image[..., 0] = np.roll(image[..., 0], shift, axis=1)
+            image[..., 2] = np.roll(image[..., 2], -shift, axis=1)
+    height, width = image.shape[:2]
+    ys = (np.arange(height) - height / 2) / (height / 2)
+    xs = (np.arange(width) - width / 2) / (width / 2)
+    radius = np.sqrt(xs[None, :] ** 2 + ys[:, None] ** 2) / np.sqrt(2.0)
+    image *= (1.0 - vignette * radius ** 2.2)[..., None]
+    noise = np.random.default_rng(seed).normal(0.0, grain, (height, width, 1)).astype(np.float32)
+    image += noise
+    return np.clip(image, 0, 255).astype(np.uint8)
 
 
 # --------------------------------------------------------------------------- assembling

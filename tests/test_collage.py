@@ -48,3 +48,36 @@ class CollageTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class EvidenceWallTest(unittest.TestCase):
+    """Threads, censorship bars, a photographic wall and the print finish."""
+
+    def test_wall_string_and_redaction_render(self):
+        import numpy as np
+        from video_engine.collage.board import Board, Camera, Element, print_finish
+
+        board = Board(160, 90, seed=5)
+        board.add(Element("wall", (128, 72), 0.0, 0.2, depth=0.1,
+                          params={"path": "image-search/crops/bill_1.jpg", "w": 300, "h": 170}))
+        board.add(Element("string", (0, 0), 0.2, 0.8, depth=0.99,
+                          params={"a": (40, 30), "b": (110, 60), "sag": 8}))
+        board.add(Element("redaction", (80, 60), 0.6, 0.4, depth=1.0, params={"w": 40, "h": 6}))
+        late = board.render(1.0, Camera())
+        early = board.render(0.0, Camera())
+        self.assertGreater(float(np.abs(late.astype(int) - early.astype(int)).mean()), 2.0)
+
+        finished = print_finish(late, seed=3)
+        self.assertEqual(finished.shape, late.shape)
+        self.assertNotEqual(int(finished.sum()), int(late.sum()))
+
+    def test_strings_are_drawn_between_their_pins(self):
+        import numpy as np
+        from video_engine.collage.board import Board, Camera, Element
+
+        board = Board(160, 90, seed=5)
+        board.add(Element("string", (0, 0), 0.0, 0.1, depth=1.0,
+                          params={"a": (30, 40), "b": (130, 40), "sag": 10}))
+        frame = board.render(1.0, Camera())
+        row = frame[40, 20:140].astype(int).sum(axis=1)
+        self.assertLess(row.min(), 660)  # something dark crossed the middle of the frame
