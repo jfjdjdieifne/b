@@ -4,3 +4,7 @@ __pycache__/
 
 # frame caches (large, regenerable)
 out/edit_cache/
+
+# collage frame caches and search scratch
+out/collage_cache/
+image-search/

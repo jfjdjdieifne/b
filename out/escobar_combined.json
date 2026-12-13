@@ -1,0 +1,101 @@
+{
+  "output": "/home/user/b/out/escobar_combined.mp4",
+  "frames": 584,
+  "fps": 24,
+  "seconds": 24.333,
+  "width": 640,
+  "height": 360,
+  "bytes": 1453582,
+  "junctions": [
+    {
+      "kind": "zoom",
+      "frames": 8,
+      "reason": {
+        "rule": "scale progression",
+        "radius_ratio": 0.091,
+        "direction": "out"
+      },
+      "from": "vox_hook",
+      "to": "talkcraft_route",
+      "features": {
+        "frame_distance": 0.6355400681495667,
+        "motion": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "motion_b": [
+          0.0,
+          0.0,
+          0.5031
+        ],
+        "subject_a": [
+          0.4285,
+          0.6282,
+          0.0644,
+          0.0
+        ],
+        "subject_b": [
+          0.4331,
+          0.0986,
+          0.0059,
+          0.0
+        ],
+        "subject_distance": 0.5295973674447247,
+        "radius_ratio": 0.09128709291752768,
+        "luma": [
+          0.7971,
+          0.1466
+        ],
+        "colour_shift": 0.6340729594230652,
+        "world_change": true
+      }
+    },
+    {
+      "kind": "cut",
+      "frames": 0,
+      "reason": {
+        "rule": "cut chosen to avoid a second zoom",
+        "subject_distance": 0.7495,
+        "colour_shift": 0.72,
+        "repeat_avoidance": true,
+        "instead_of": "zoom"
+      },
+      "from": "talkcraft_route",
+      "to": "studio_fall",
+      "features": {
+        "frame_distance": 0.7200509905815125,
+        "motion": [
+          0.0,
+          0.0,
+          0.5031
+        ],
+        "motion_b": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "subject_a": [
+          0.5709,
+          0.7746,
+          0.0558,
+          0.5149
+        ],
+        "subject_b": [
+          0.6378,
+          0.0282,
+          0.0059,
+          0.0
+        ],
+        "subject_distance": 0.7494732950078267,
+        "radius_ratio": 0.10540925533894598,
+        "luma": [
+          0.1605,
+          0.8918
+        ],
+        "colour_shift": 0.720045268535614,
+        "world_change": false
+      }
+    }
+  ]
+}
