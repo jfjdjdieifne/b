@@ -116,3 +116,20 @@ H.264 + AAC، صوت التعليق من `out/vo/escobar_vo.m4a`.
 درايف: https://drive.google.com/file/d/1xv7RT2NtbkSQE64iE5_FE3ZG0AxzdPGj/view
 التفاصيل: [`docs/WORD_LOCK_ENGINE_2026-12-13.md`](docs/WORD_LOCK_ENGINE_2026-12-13.md)
 
+## `escobar_pptx.mp4` + `escobar_deck.pptx` — نسخة بوربوينت (31.5 ثانية)
+
+الملف الأصلي هو **ديك بوربوينت حقيقي** (11 سلايد، 16:9، إنشات بوربوينت، ملاحظات
+المتحدث، ووقت تقدّم تلقائي لكل سلايد)، والفيلم هو نفس الديك مرسوم 96 بكسل/إنش
+(1280×720 بالضبط) مع دخول العنوان حرفًا حرفًا وانتقال Push.
+
+- سلايدات: عنوان · 01 المال (7) · 01 المال · 02 الطريق (15) · 02 الطريق · 03 السلطة
+  (100) · 03 السلطة · 04 الحرب (25,000) · 04 الحرب · 05 النهاية · 05 النهاية.
+- خطوط: Noto Kufi Arabic للعربي، Oswald للأرقام؛ كحلي/كريمي/ذهبي.
+- درايف (عام):
+  فيلم: https://drive.google.com/file/d/1mvl55la4hZICvgLGrMCfro3sRa9QoM6G/view
+  ديك: https://docs.google.com/presentation/d/1aTq14DiVP2aJea20LZ45veHPKRR1jLE2/edit
+
+**بصراحة:** ما في LibreOffice ولا PowerPoint هون، فالفيديو مرسوم من هندسة الديك نفسها
+مش تصدير بوربوينت. لو بدك انتقالات بوربوينت الأصلية: افتح الـ pptx واعمل
+Export → Create a Video.
+
