@@ -73,3 +73,29 @@ H.264 + AAC، صوت التعليق من `out/vo/escobar_vo.m4a`.
 
 **الصدق:** هذا لا يزال motion design بستايل لوحة الأدلة، مش منتج «ريبو» جاهز —
 براوزر headless مش متاح في البيئة، فـ talkcraft/explainroo مش قادرين يشتغلوا متل ما انكتبوا.
+
+## `escobar_reels.mp4` — محرك `vox-styled-reels` نفسه (31.2 ثانية)
+
+الريبو `htlin222/vox-styled-reels` هو مشروع Remotion، وRemotion بدها Chromium ما في
+سبيل لتحميله هنا (كل مصادر المتصفحات ترجع `000`). فبدل ما أخترع شكل، نقلت **نظام
+التصميم الحقيقي** من `remotion/theme.defaults.ts` والشاشات `PaperTexture`,
+`GrainOverlay`, `Vignette`, `GridBackground`, `MarkerText`, `Outro`:
+
+- ألوان `#F5F2E8 / #111 / #C8302A / #E8C018 / #1E3878`، ومقاسات 72/56/48.
+- موقع العنوان 120، صندوق الجواب الأصفر مثبّت على 400 مع ظلّي «سوء التسجيل»
+  (أحمر +8، أزرق −8)، شريط التفاصيل 660.
+- ورق 0.06 multiply (fractal noise 0.012/0.02، 4 octaves)، حبيبات 0.06 overlay
+  تغلي كل 1/10 ثانية، فينييت 0.18 من 48%، شبكة نقاط 40px باحتمال 45%.
+- خط الماركر: 9 قطع، تذبذب 2.4px، تقوّس 3، تجاوز 3%، سماكة 7.
+- دفع كاميرا 1.015 على كل الفيلم، ونقاط تقدّم + عدّاد `01 / 05`.
+- مؤثرات الريبو نفسها: `Tink.m4a`, `Pop.m4a`, و`bg_music.mp3` (نسخة في `assets/voxreels_sfx/`).
+
+الديك مكتوب بصيغة `cards/*.json` تبعهم: [`examples/cards/escobar_ar.json`](examples/cards/escobar_ar.json).
+
+الملف: [`out/escobar_reels.mp4`](out/escobar_reels.mp4) — 31.233 ثانية، 937 فريم، 30fps،
+1280×720، H.264 + AAC. السكربت: [`examples/scenes/build_escobar_reels.py`](examples/scenes/build_escobar_reels.py).
+
+**اللي مش من الريبو:** الرسم بـ Pillow مش React، وتوقيت الكاراوكه موزّع على طول
+المقطع بحساب الحروف (مش من ASR)، والدقة 720p. تفاصيل كاملة في
+[`docs/VOXSTYLED_REELS_PORT_2026-12-13.md`](docs/VOXSTYLED_REELS_PORT_2026-12-13.md).
+

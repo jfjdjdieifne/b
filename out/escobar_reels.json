@@ -1,0 +1,32 @@
+{
+  "output": "/home/user/b/out/escobar_reels.mp4",
+  "frames": 937,
+  "fps": 30,
+  "seconds": 31.233,
+  "width": 1280,
+  "height": 720,
+  "bytes": 2201079,
+  "render_seconds": 147.8,
+  "cards": [
+    {
+      "id": "forbes-1989",
+      "seconds": 5.96
+    },
+    {
+      "id": "the-route",
+      "seconds": 6.56
+    },
+    {
+      "id": "state-within",
+      "seconds": 4.88
+    },
+    {
+      "id": "the-war",
+      "seconds": 4.84
+    },
+    {
+      "id": "dec-1993",
+      "seconds": 8.08
+    }
+  ]
+}
