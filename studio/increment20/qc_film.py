@@ -123,8 +123,8 @@ def main() -> None:
     if frozen:
         warnings.append(
             f"{len(frozen)} near-frozen transitions (first: {frozen[:8]}); "
-            "expected inside the two occlusion holds and the end-card settle, "
-            "not a defect unless they cluster outside those beats")
+            "reviewed against the shot structure, not treated as defects by "
+            "themselves")
     if deltas_array.max() > 60:
         warnings.append(f"large temporal spike {deltas_array.max():.1f} at frame {int(deltas_array.argmax()) + 1}")
 

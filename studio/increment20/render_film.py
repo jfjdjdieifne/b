@@ -233,7 +233,10 @@ def merged_card(draw: ImageDraw.ImageDraw, t: float, scale: float) -> None:
 def phone_layer(t: float, scale: float, draw: ImageDraw.ImageDraw) -> None:
     arrived = smoothstep((t - T_APPEAR) / 0.6)
     screen = "compose" if arrived < 0.5 else "arrived"
-    phone(draw, t, scale, centre=PHONE, width=300, screen=screen, progress=arrived)
+    pop = smoothstep(clamp01(t / 0.55))
+    if pop > 0.01:
+        phone(draw, t, scale, centre=(PHONE[0], PHONE[1] + (1.0 - pop) * 26), width=300 * (0.90 + 0.10 * pop),
+              screen=screen, progress=arrived)
     if 0.0 < arrived < 1.0:
         phone(draw, t, scale, centre=PHONE, width=300, screen="compose", progress=0.0)
 
@@ -315,21 +318,30 @@ def build_scene() -> Scene:
     scene.camera.parallax_strength = 0.42
     # camera choreography: push in on the phone, track left with the packets,
     # pull back for the route, then settle on the arrival
-    scene.move(0.0, 1120, 540, zoom=1.00, focus=0.94)
-    scene.move(3.55, 1104, 528, zoom=1.06, focus=0.93)
-    scene.move(4.55, 1006, 536, zoom=1.12, focus=0.86)
-    scene.move(5.35, 900, 540, zoom=1.16, focus=0.62)
-    scene.move(6.55, 820, 540, zoom=1.18, focus=0.56)
-    scene.move(7.95, 742, 540, zoom=1.20, focus=0.74)
-    scene.move(11.35, 960, 540, zoom=1.00, focus=0.30)
-    scene.move(13.05, 902, 540, zoom=0.98, focus=0.24)
-    scene.move(15.35, 1012, 536, zoom=1.06, focus=0.66)
-    scene.move(17.15, 1082, 532, zoom=1.08, focus=0.78)
-    scene.move(19.15, 1000, 540, zoom=1.02, focus=0.94)
-    scene.move(19.90, 960, 540, zoom=1.00, focus=0.96)
+    # Five shots separated by hard cuts on the narration line boundaries.
+    # Each cut re-frames the world; the picture does not glide through the
+    # whole film as one slow move, which is what made the first pass read as a
+    # single illustrated plate rather than an edited sequence.
+    scene.move(0.000, 1120, 540, zoom=1.00, focus=0.94)
+    scene.move(3.500, 1040, 536, zoom=1.10, focus=0.90)
+    scene.move(3.561, 980, 540, zoom=1.06, focus=0.92)   # cut 1
+    scene.move(5.000, 962, 538, zoom=1.08, focus=0.86)
+    scene.move(7.800, 900, 540, zoom=1.12, focus=0.62)
+    scene.move(7.851, 760, 540, zoom=1.22, focus=0.74)   # cut 2 (left wipe)
+    scene.move(9.500, 742, 540, zoom=1.26, focus=0.72)
+    scene.move(11.500, 730, 540, zoom=1.24, focus=0.70)
+    scene.move(11.551, 960, 540, zoom=0.92, focus=0.30)  # cut 3 (route draws on)
+    scene.move(13.000, 942, 540, zoom=0.94, focus=0.26)
+    scene.move(15.100, 960, 540, zoom=0.94, focus=0.30)
+    scene.move(15.151, 1082, 536, zoom=1.10, focus=0.78)  # cut 4 (right wipe)
+    scene.move(17.200, 1092, 534, zoom=1.12, focus=0.80)
+    scene.move(19.150, 1000, 540, zoom=1.02, focus=0.94)
+    scene.move(19.900, 960, 540, zoom=1.00, focus=0.96)
     scene.camera.rotation.add(0.0, 0.0)
-    scene.camera.rotation.add(10.4, 0.55)
-    scene.camera.rotation.add(14.2, -0.45)
+    scene.camera.rotation.add(3.561, 0.0)
+    scene.camera.rotation.add(7.851, 0.30)
+    scene.camera.rotation.add(11.551, 0.0)
+    scene.camera.rotation.add(15.151, -0.22)
     scene.camera.rotation.add(19.9, 0.0)
     scene.overlay = make_overlay()
     return scene

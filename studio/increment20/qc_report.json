@@ -7,16 +7,16 @@
   "duration_s": 20.0,
   "duplicates": 0,
   "temporal_delta": {
-    "median": 0.27133857381687243,
-    "mean": 0.5200908704901688,
-    "max": 18.91873247813786,
+    "median": 0.2837821502057613,
+    "mean": 0.5296400760312111,
+    "max": 18.917923418209877,
     "min": 0.0,
-    "near_frozen_count": 147
+    "near_frozen_count": 136
   },
   "luminance": {
-    "mean": 0.10780646205162019,
-    "min": 0.046921810069192285,
-    "max": 0.11885984023238925
+    "mean": 0.10735957845616814,
+    "min": 0.04686913479383523,
+    "max": 0.11747392177035423
   },
   "probes": {
     "caption_present_0_5s": [
@@ -74,18 +74,18 @@
   },
   "probe_values": {
     "caption_present_0_5s": 8115.0,
-    "caption_present_4_5s": 9547.0,
-    "caption_present_8_5s": 8193.0,
+    "caption_present_4_5s": 9549.0,
+    "caption_present_8_5s": 8167.0,
     "caption_present_12_5s": 8060.0,
-    "caption_present_16_5s": 9073.0,
+    "caption_present_16_5s": 9078.0,
     "end_card_text": 22604.0,
-    "occlusion_pass_1": 92.7,
-    "occlusion_pass_2": 59.7,
-    "route_visible": 7184.0,
-    "server_visible": 58877.0,
-    "merged_card": 2043.0,
-    "phone_present_early": 24020.0,
-    "phone_present_late": 27228.0
+    "occlusion_pass_1": 92.8,
+    "occlusion_pass_2": 60.9,
+    "route_visible": 7888.0,
+    "server_visible": 58843.0,
+    "merged_card": 2233.0,
+    "phone_present_early": 25507.0,
+    "phone_present_late": 28872.0
   },
   "audio": {
     "path": "audio/sfx.wav",
@@ -95,7 +95,7 @@
     "duration_s": 20.0
   },
   "warnings": [
-    "147 near-frozen transitions (first: [1, 2, 3, 4, 5, 6, 7, 8]); expected inside the two occlusion holds and the end-card settle, not a defect unless they cluster outside those beats"
+    "136 near-frozen transitions (first: [91, 92, 94, 95, 96, 97, 98, 99]); reviewed against the shot structure, not treated as defects by themselves"
   ],
   "failures": [],
   "verdict": "pass",

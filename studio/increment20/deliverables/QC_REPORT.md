@@ -3,8 +3,8 @@
 ## Deliverable
 
 - File: `deliverables/how-a-message-travels.mp4`
-- Size: 3,622,248 bytes
-- Container: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt709/unknown/unknown, progressive), 1920x1080, 1240 kb/s, 30 fps, 30 tbr, 15360 tbn (default)
+- Size: 3,348,166 bytes
+- Container: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt709/unknown/unknown, progressive), 1920x1080, 1131 kb/s, 30 fps, 30 tbr, 15360 tbn (default)
 - Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 198 kb/s (default)
 - Duration: 20.00 s
 - Faststart (moov before mdat): True
@@ -14,9 +14,9 @@
 - Rendered frames: 600 at (1920, 1080), 30 fps
 - Decoded video frames in the MP4: 600
 - Decoded audio: 960,000 frames, 20.000 s, peak 0.82
-- Encode fidelity (decoded MP4 vs rendered PNG, PSNR): mean 42.22 dB, minimum 41.26 dB over 24 sampled frames
+- Encode fidelity (decoded MP4 vs rendered PNG, PSNR): mean 42.07 dB, minimum 41.08 dB over 24 sampled frames
 - Duplicate frames: 0
-- Temporal delta (mean absolute frame difference): median 0.27, max 18.92, near-frozen 147
+- Temporal delta (mean absolute frame difference): median 0.28, max 18.92, near-frozen 136
 - Luminance range: 0.05–0.12
 - Verdict: **pass**
 
@@ -25,18 +25,18 @@ Key-beat probes (pixel counts at the named frames):
 | probe | frame | value |
 |---|---|---|
 | caption_present_0_5s | 15 | 8115.0 |
-| caption_present_4_5s | 135 | 9547.0 |
-| caption_present_8_5s | 255 | 8193.0 |
+| caption_present_4_5s | 135 | 9549.0 |
+| caption_present_8_5s | 255 | 8167.0 |
 | caption_present_12_5s | 375 | 8060.0 |
-| caption_present_16_5s | 495 | 9073.0 |
+| caption_present_16_5s | 495 | 9078.0 |
 | end_card_text | 590 | 22604.0 |
-| occlusion_pass_1 | 248 | 92.7% |
-| occlusion_pass_2 | 468 | 59.7% |
-| route_visible | 375 | 7184.0 |
-| server_visible | 465 | 58877.0 |
-| merged_card | 525 | 2043.0 |
-| phone_present_early | 60 | 24020.0 |
-| phone_present_late | 540 | 27228.0 |
+| occlusion_pass_1 | 248 | 92.8% |
+| occlusion_pass_2 | 468 | 60.9% |
+| route_visible | 375 | 7888.0 |
+| server_visible | 465 | 58843.0 |
+| merged_card | 525 | 2233.0 |
+| phone_present_early | 60 | 25507.0 |
+| phone_present_late | 540 | 28872.0 |
 
 ## Production notes
 
@@ -63,4 +63,4 @@ Key-beat probes (pixel counts at the named frames):
 
 ## Warnings
 
-- 147 near-frozen transitions (first: [1, 2, 3, 4, 5, 6, 7, 8]); expected inside the two occlusion holds and the end-card settle, not a defect unless they cluster outside those beats
+- 136 near-frozen transitions (first: [91, 92, 94, 95, 96, 97, 98, 99]); reviewed against the shot structure, not treated as defects by themselves

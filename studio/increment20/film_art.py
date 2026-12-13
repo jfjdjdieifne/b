@@ -262,8 +262,11 @@ def server(draw: ImageDraw.ImageDraw, t: float, scale: float, *, centre: tuple[f
                  fill=rgba((9, 13, 22), alpha), scale=k)
     for index in range(units):
         y = top + index * unit_h
-        body_alpha = alpha if index < units else 0
-        rounded_rect(draw, [left, y, left + width, y + unit_h - 8], 8,
+        pop = smoothstep(clamp01((t - 14.30 - 0.10 * index) / 0.40))
+        body_alpha = alpha * pop
+        if body_alpha <= 0.01:
+            continue
+        rounded_rect(draw, [left, y + (1.0 - pop) * 10.0, left + width, y + unit_h - 8 + (1.0 - pop) * 10.0], 8,
                      fill=rgba((21, 31, 51), body_alpha), scale=k)
         rounded_rect(draw, [left + 1, y + 1, left + width - 1, y + unit_h - 9], 7,
                      outline=rgba(PANEL_EDGE, 0.55 * body_alpha), width=1, scale=k)
@@ -302,8 +305,13 @@ def network(draw: ImageDraw.ImageDraw, t: float, scale: float, *, alpha: float =
         glow_line(draw._image, (x0, y0), (x0 + (x1 - x0) * progress, y0 + (y1 - y0) * progress),
                   CYAN, 2.4, scale=k, blur=2.2)
     for index, (x, y) in enumerate(nodes):
-        router(draw, t, k, centre=(x, y), width=210, height=118, alpha=alpha,
-               lit=0.55 + 0.45 * math.sin(t * 2.2 + index), glow=0.16)
+        pop = smoothstep(clamp01((t - 8.0 - 0.25 * index) / 0.55))
+        if pop <= 0.01:
+            continue
+        router(draw, t, k, centre=(x, y - (1.0 - pop) * 18.0),
+               width=210.0 * (0.90 + 0.10 * pop), height=118.0 * (0.90 + 0.10 * pop),
+               alpha=alpha * pop,
+               lit=0.55 + 0.45 * math.sin(t * 2.2 + index), glow=0.16 * (1.0 - pop))
         if index < len(nodes) - 1:
             pass
     for (x, y, a) in (packets or []):
