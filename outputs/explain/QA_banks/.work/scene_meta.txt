@@ -1,0 +1,14 @@
+frame:0    pts:28160   pts_time:2.291667
+lavfi.scene_score=0.145110
+frame:1    pts:80896   pts_time:6.583333
+lavfi.scene_score=0.123082
+frame:2    pts:121344  pts_time:9.875
+lavfi.scene_score=0.162360
+frame:3    pts:129536  pts_time:10.541667
+lavfi.scene_score=0.129725
+frame:4    pts:175104  pts_time:14.25
+lavfi.scene_score=0.154261
+frame:5    pts:209920  pts_time:17.083333
+lavfi.scene_score=0.173175
+frame:6    pts:218112  pts_time:17.75
+lavfi.scene_score=0.121969

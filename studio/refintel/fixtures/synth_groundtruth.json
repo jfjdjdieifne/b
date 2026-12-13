@@ -1,0 +1,62 @@
+{
+  "name": "synth_groundtruth",
+  "fps": 24,
+  "width": 640,
+  "height": 360,
+  "duration": 12.0,
+  "cuts": [
+    2.0,
+    4.0,
+    6.0,
+    8.0
+  ],
+  "transitions": {
+    "2.0": "hard_cut",
+    "4.0": "hard_cut",
+    "6.0": "hard_cut",
+    "8.0": "dissolve"
+  },
+  "fade_out": [
+    10.0,
+    11.4
+  ],
+  "shots": [
+    {
+      "t_in": 0.0,
+      "t_out": 2.0,
+      "camera": "static",
+      "content": "title card"
+    },
+    {
+      "t_in": 2.0,
+      "t_out": 4.0,
+      "camera": "pan_right",
+      "content": "map plate, camera pans right"
+    },
+    {
+      "t_in": 4.0,
+      "t_out": 6.0,
+      "camera": "push_in",
+      "content": "push into a region"
+    },
+    {
+      "t_in": 6.0,
+      "t_out": 8.0,
+      "camera": "static",
+      "content": "lower third over a plate"
+    },
+    {
+      "t_in": 8.0,
+      "t_out": 12.0,
+      "camera": "pan_right",
+      "content": "second plate drifting, fade out"
+    }
+  ],
+  "audio": {
+    "silence_from": 10.0,
+    "onset_at": [
+      6.0
+    ],
+    "bed": "tonal"
+  }
+}

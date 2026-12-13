@@ -1,0 +1,553 @@
+{
+  "schema": "technique-card/1",
+  "note": "provenance=craft means the card comes from documented craft practice and has NOT yet been observed in the user's references. Evidence is filled ONLY by refintel.analyze() output with real timestamps. status stays 'unverified' until a transfer test passes.",
+  "cards": [
+    {
+      "id": "spatial_scale_transition",
+      "name": "Spatial Scale Transition",
+      "family": "spatial",
+      "functions": [
+        "establish",
+        "scale",
+        "mechanism"
+      ],
+      "min_shot_s": 1.5,
+      "max_shot_s": 6.0,
+      "mechanism": [
+        "establish the wide spatial context first",
+        "name the focal point before moving",
+        "move the camera toward it (push, dolly, or map zoom)",
+        "introduce new information during the move, not after",
+        "land on a space that can carry the next beat"
+      ],
+      "use_when": [
+        "a real spatial relation exists between the two subjects",
+        "there is information worth arriving at"
+      ],
+      "avoid_when": [
+        "no spatial relation between the subjects",
+        "a straight cut is clearer and faster"
+      ],
+      "measure": {
+        "continuity": "saliency jump < 0.12",
+        "duration": "0.8-3.0 s of travel",
+        "lost_viewer": "no shot where the focal point is off-frame"
+      },
+      "requires": [
+        "camera.push_in"
+      ],
+      "fallback": "kinetic_typography",
+      "evidence": [],
+      "provenance": "craft",
+      "status": "unverified",
+      "ideal": [
+        "scene.spatial_depth"
+      ]
+    },
+    {
+      "id": "match_cut",
+      "name": "Match Cut",
+      "family": "editing",
+      "functions": [
+        "transition",
+        "contrast",
+        "resolution"
+      ],
+      "min_shot_s": 0.8,
+      "max_shot_s": 4.0,
+      "mechanism": [
+        "end shot A on a shape/motion",
+        "open shot B on the same shape/motion",
+        "let the eye carry the cut"
+      ],
+      "use_when": [
+        "two subjects share a silhouette, colour, or movement",
+        "you need a fast, elegant jump in time or place"
+      ],
+      "avoid_when": [
+        "the match is merely decorative",
+        "the viewer would lose track of place"
+      ],
+      "measure": {
+        "photometric_distance": "< 0.12",
+        "saliency_jump": "< 0.12"
+      },
+      "requires": [
+        "transition_cut"
+      ],
+      "fallback": "motion_transition",
+      "evidence": [],
+      "provenance": "craft",
+      "status": "unverified",
+      "ideal": [
+        "edit.match_cut"
+      ]
+    },
+    {
+      "id": "camera_flythrough",
+      "name": "Camera Fly-through",
+      "family": "camera",
+      "functions": [
+        "establish",
+        "mechanism",
+        "scale"
+      ],
+      "min_shot_s": 2.0,
+      "max_shot_s": 8.0,
+      "mechanism": [
+        "build a navigable space",
+        "move the lens through it along one readable path",
+        "parallax proves the space is real"
+      ],
+      "use_when": [
+        "the concept is spatial and hierarchical",
+        "a static diagram would flatten the idea"
+      ],
+      "avoid_when": [
+        "no time to build the space",
+        "the audience needs numbers, not space"
+      ],
+      "measure": {
+        "parallax": "foreground/background speed ratio 1.5-4x",
+        "duration": "> 2 s",
+        "motion_sickness": "no lateral acceleration spike"
+      },
+      "requires": [
+        "photo_kenburns"
+      ],
+      "fallback": "multi_layer_parallax",
+      "evidence": [],
+      "provenance": "craft",
+      "status": "unverified",
+      "ideal": [
+        "scene.spatial_depth",
+        "camera.path"
+      ]
+    },
+    {
+      "id": "object_to_environment",
+      "name": "Object-to-Environment Transition",
+      "family": "spatial",
+      "functions": [
+        "scale",
+        "mechanism"
+      ],
+      "min_shot_s": 1.5,
+      "max_shot_s": 5.0,
+      "mechanism": [
+        "hold on one object",
+        "pull back until the object becomes a detail of a larger system",
+        "the reveal is the sentence"
+      ],
+      "use_when": [
+        "one small thing explains a large thing",
+        "you need awe without new assets"
+      ],
+      "avoid_when": [
+        "the object is not recognisable at close range"
+      ],
+      "measure": {
+        "zoom_total": "> 4x",
+        "focus_holds": "object stays inside frame centre 60%"
+      },
+      "requires": [
+        "camera.push_in"
+      ],
+      "fallback": "spatial_scale_transition",
+      "evidence": [],
+      "provenance": "craft",
+      "status": "unverified",
+      "ideal": [
+        "camera.pull_out",
+        "scene.spatial_depth"
+      ]
+    },
+    {
+      "id": "map_to_terrain",
+      "name": "Map-to-Terrain Transformation",
+      "family": "spatial",
+      "functions": [
+        "establish",
+        "scale",
+        "mechanism"
+      ],
+      "min_shot_s": 2.0,
+      "max_shot_s": 6.0,
+      "mechanism": [
+        "flat map carries the geography",
+        "surface lifts into relief",
+        "routes become objects in depth"
+      ],
+      "use_when": [
+        "geography is the argument",
+        "you need to connect a diagram to a physical place"
+      ],
+      "avoid_when": [
+        "the map is only decoration",
+        "no 3D budget"
+      ],
+      "measure": {
+        "texture_continuity": "map texture survives the morph",
+        "scale_anchor": "at least one landmark persists"
+      },
+      "requires": [
+        "photo_kenburns"
+      ],
+      "fallback": "spatial_scale_transition",
+      "evidence": [],
+      "provenance": "craft",
+      "status": "unverified",
+      "ideal": [
+        "map.terrain_morph",
+        "scene.spatial_depth"
+      ]
+    },
+    {
+      "id": "exploded_view",
+      "name": "Exploded View",
+      "family": "diagram",
+      "functions": [
+        "mechanism",
+        "evidence"
+      ],
+      "min_shot_s": 2.0,
+      "max_shot_s": 7.0,
+      "mechanism": [
+        "show the assembled object",
+        "separate its parts along one axis",
+        "label while separated",
+        "reassemble"
+      ],
+      "use_when": [
+        "the concept is 'what is inside'",
+        "parts have names the audience must learn"
+      ],
+      "avoid_when": [
+        "more than 7 parts",
+        "the parts do not move relative to each other"
+      ],
+      "measure": {
+        "part_count": "<= 7",
+        "label_read_time": ">= 0.8 s per label"
+      },
+      "requires": [
+        "flow_diagram"
+      ],
+      "fallback": "flow_diagram",
+      "evidence": [],
+      "provenance": "craft",
+      "status": "unverified",
+      "ideal": [
+        "object.exploded",
+        "label.anchor_tracking"
+      ]
+    },
+    {
+      "id": "mechanical_demo",
+      "name": "Mechanical Demonstration",
+      "family": "diagram",
+      "functions": [
+        "mechanism",
+        "evidence"
+      ],
+      "min_shot_s": 2.0,
+      "max_shot_s": 8.0,
+      "mechanism": [
+        "isolate the mechanism",
+        "run it once slowly",
+        "run it again with the consequence visible"
+      ],
+      "use_when": [
+        "the explanation is 'how it physically works'"
+      ],
+      "avoid_when": [
+        "the mechanism is invisible or abstract"
+      ],
+      "measure": {
+        "cycle_clarity": "one full cycle per 2-4 s",
+        "cause_visible": "input and output both on screen"
+      },
+      "requires": [
+        "flow_diagram"
+      ],
+      "fallback": "flow_diagram",
+      "evidence": [],
+      "provenance": "craft",
+      "status": "unverified",
+      "ideal": [
+        "object.mechanical",
+        "camera.focus_pull"
+      ]
+    },
+    {
+      "id": "archival_to_3d",
+      "name": "Archival-to-3D Transition",
+      "family": "spatial",
+      "functions": [
+        "evidence",
+        "establish",
+        "contrast"
+      ],
+      "min_shot_s": 2.0,
+      "max_shot_s": 6.0,
+      "mechanism": [
+        "start on a real photograph",
+        "hold long enough to read as evidence",
+        "dissolve the photo into a reconstruction of the same space"
+      ],
+      "use_when": [
+        "real footage exists and an explanation must continue inside it"
+      ],
+      "avoid_when": [
+        "no archival asset",
+        "the reconstruction would look cheap next to the photo"
+      ],
+      "measure": {
+        "anchor": "same horizon/landmark in both",
+        "hold": "photo on screen >= 1.5 s"
+      },
+      "requires": [
+        "photo_kenburns"
+      ],
+      "fallback": "photo_kenburns",
+      "evidence": [],
+      "provenance": "craft",
+      "status": "unverified",
+      "ideal": [
+        "asset.archival",
+        "scene.spatial_depth",
+        "transition.morph"
+      ]
+    },
+    {
+      "id": "kinetic_typography",
+      "name": "Kinetic Typography",
+      "family": "type",
+      "functions": [
+        "hook",
+        "question",
+        "resolution"
+      ],
+      "min_shot_s": 0.8,
+      "max_shot_s": 3.5,
+      "mechanism": [
+        "one idea per card",
+        "the word that matters arrives last",
+        "motion points at the meaning"
+      ],
+      "use_when": [
+        "the sentence is the content",
+        "there is no asset for the idea"
+      ],
+      "avoid_when": [
+        "more than 6 words on screen",
+        "the audience must read while watching something else"
+      ],
+      "measure": {
+        "words_per_card": "<= 6",
+        "read_time": ">= 0.35 s per word"
+      },
+      "requires": [
+        "type.kinetic",
+        "type.timing"
+      ],
+      "fallback": "title_card",
+      "evidence": [],
+      "provenance": "craft",
+      "status": "unverified",
+      "ideal": []
+    },
+    {
+      "id": "multi_layer_parallax",
+      "name": "Multi-layer Parallax",
+      "family": "motion",
+      "functions": [
+        "establish",
+        "scale",
+        "atmosphere"
+      ],
+      "min_shot_s": 2.0,
+      "max_shot_s": 10.0,
+      "mechanism": [
+        "cut the still into 2-4 depth layers",
+        "move them at different rates",
+        "the flat asset gains presence"
+      ],
+      "use_when": [
+        "only stills are available",
+        "the shot must feel alive without a camera"
+      ],
+      "avoid_when": [
+        "the cut-outs would tear at the edges",
+        "the still has no depth cues"
+      ],
+      "measure": {
+        "layer_count": "2-4",
+        "speed_ratio": "1.5-3x between layers"
+      },
+      "requires": [
+        "photo_kenburns"
+      ],
+      "fallback": "photo_kenburns",
+      "evidence": [],
+      "provenance": "craft",
+      "status": "unverified",
+      "ideal": [
+        "asset.layered",
+        "parallax.multi_layer"
+      ]
+    },
+    {
+      "id": "focus_pull",
+      "name": "Focus Pull",
+      "family": "camera",
+      "functions": [
+        "evidence",
+        "contrast",
+        "mechanism"
+      ],
+      "min_shot_s": 1.5,
+      "max_shot_s": 4.0,
+      "mechanism": [
+        "two subjects in depth",
+        "rack focus from one to the other",
+        "the rack carries the argument"
+      ],
+      "use_when": [
+        "the relation between two things is the point"
+      ],
+      "avoid_when": [
+        "both subjects must be readable at once"
+      ],
+      "measure": {
+        "start_end_sharp": "both ends sharp",
+        "rack_time": "0.4-1.2 s"
+      },
+      "requires": [
+        "diagram_highlight"
+      ],
+      "fallback": "diagram_highlight",
+      "evidence": [],
+      "provenance": "craft",
+      "status": "unverified",
+      "ideal": [
+        "camera.focus_pull"
+      ]
+    },
+    {
+      "id": "motion_transition",
+      "name": "Motion-driven Transition",
+      "family": "editing",
+      "functions": [
+        "transition",
+        "energy"
+      ],
+      "min_shot_s": 0.6,
+      "max_shot_s": 3.0,
+      "mechanism": [
+        "end shot A with a hard move",
+        "start shot B with the same vector",
+        "the cut is hidden in the speed"
+      ],
+      "use_when": [
+        "energy must rise",
+        "two shots share a direction"
+      ],
+      "avoid_when": [
+        "the film is calm",
+        "the move is unmotivated"
+      ],
+      "measure": {
+        "vector_match": "angle difference < 30 deg",
+        "speed": "> 300 px/s at the cut"
+      },
+      "requires": [
+        "transition_wipe"
+      ],
+      "fallback": "transition_wipe",
+      "evidence": [],
+      "provenance": "craft",
+      "status": "unverified",
+      "ideal": [
+        "edit.motion_match"
+      ]
+    },
+    {
+      "id": "sound_bridge",
+      "name": "Sound Bridge",
+      "family": "audio",
+      "functions": [
+        "transition",
+        "continuity",
+        "energy"
+      ],
+      "min_shot_s": 0.5,
+      "max_shot_s": 3.0,
+      "mechanism": [
+        "start the next scene's sound before its image",
+        "or hold the previous sound across the cut",
+        "the ear arrives first"
+      ],
+      "use_when": [
+        "the visual cut is hard but the thought continues"
+      ],
+      "avoid_when": [
+        "the cut is meant to be a hard stop"
+      ],
+      "measure": {
+        "level_delta_db": "< 3 dB across the cut",
+        "lead_time": "0.2-0.8 s"
+      },
+      "requires": [
+        "audio.impact"
+      ],
+      "fallback": "audio_impact",
+      "evidence": [],
+      "provenance": "craft",
+      "status": "unverified",
+      "ideal": [
+        "audio.layering",
+        "audio.cue_timing"
+      ]
+    },
+    {
+      "id": "visual_metaphor",
+      "name": "Visual Metaphor",
+      "family": "narrative",
+      "functions": [
+        "question",
+        "resolution",
+        "risk"
+      ],
+      "min_shot_s": 1.5,
+      "max_shot_s": 5.0,
+      "mechanism": [
+        "name the abstract idea",
+        "show a concrete object that behaves like it",
+        "return to the idea with the image in the viewer's head"
+      ],
+      "use_when": [
+        "the idea has no image of its own",
+        "the audience is non-expert"
+      ],
+      "avoid_when": [
+        "the metaphor needs explaining",
+        "the literal image is available and better"
+      ],
+      "measure": {
+        "comprehension": "no shot needs a caption to justify the image"
+      },
+      "requires": [
+        "photo_kenburns",
+        "type.kinetic"
+      ],
+      "fallback": "kinetic_typography",
+      "evidence": [],
+      "provenance": "craft",
+      "status": "unverified",
+      "ideal": [
+        "scene.stylised"
+      ]
+    }
+  ]
+}

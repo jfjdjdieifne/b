@@ -1,0 +1,50 @@
+{
+  "schema": "engine-capabilities/1",
+  "engine": "studio/explain",
+  "note": "What the current renderer can ACTUALLY do. The director is not allowed to promise anything outside this list: an unavailable capability forces a fallback and a build request, never a pretence.",
+  "available": {
+    "title_card": "scenes.title — kicker, headline, rule, sub, staggered reveal",
+    "type.kinetic": "scenes.title + scenes.outro word cards with rise/fade",
+    "type.timing": "spec t0/t1 per scene, per-element offsets in seconds",
+    "flow_diagram": "scenes.flow — cards, drawn arrows, edge labels, note line",
+    "chart.bars": "scenes.bars — growing bars, axis, value labels, delta bracket",
+    "counter.number": "scenes.counter — counting numbers with stacked blocks",
+    "photo_kenburns": "scenes.photo — full-bleed still, slow push + drift, grade, caption",
+    "photo_grade": "tint toward background, dark band, accent rule",
+    "camera.push_in": "global slow push in the engine (camera z drift)",
+    "transition_wipe": "graphic panel + accent bar wipe between scenes",
+    "transition_cut": "hard cut (per-scene 'transition': 'cut')",
+    "audio.bed": "synthesised drone/pad bed",
+    "audio.ticks": "tick SFX on beats",
+    "audio.impact": "low impact on scene changes",
+    "chrome.progress": "series tag + progress bar",
+    "scene.timing": "integer frame windows, per-object hide windows",
+    "diagram_highlight": "accent colour swap + bracket/ring emphasis"
+  },
+  "missing": {
+    "scene.spatial_depth": "no 3D set/space in the explain engine (the heist engine has one, not wired)",
+    "camera.path": "camera is fixed at the board, only z-drift",
+    "camera.pull_out": "only push-in is implemented",
+    "camera.focus_pull": "no DOF rig",
+    "edit.match_cut": "no automatic shape/motion matching between scenes",
+    "edit.motion_match": "no vector-matched transition",
+    "object.exploded": "no part hierarchy",
+    "object.mechanical": "no rigged parts",
+    "map.terrain_morph": "no terrain or morph",
+    "transition.morph": "no shape morph",
+    "asset.archival": "no archival pipeline in the engine",
+    "asset.layered": "no layer separation of stills",
+    "parallax.multi_layer": "single-plane photos only",
+    "label.anchor_tracking": "labels are static per scene",
+    "audio.layering": "bed + one-shot SFX only, no cross-scene stems",
+    "audio.cue_timing": "SFX at scene times only",
+    "scene.stylised": "no stylised set dressing beyond flat cards"
+  },
+  "build_priority": [
+    {"capability": "parallax.multi_layer", "why": "turns any still into a moving shot; unlocks 3 techniques", "effort": "medium"},
+    {"capability": "camera.pull_out", "why": "the mirror of the move we already have; unlocks object_to_environment", "effort": "low"},
+    {"capability": "edit.motion_match", "why": "a transition the director asks for constantly", "effort": "low"},
+    {"capability": "audio.cue_timing", "why": "sound bridges are cheap and lift perceived quality the most", "effort": "low"},
+    {"capability": "scene.spatial_depth", "why": "needed for fly-throughs and map-to-terrain; biggest lift, biggest cost", "effort": "high"}
+  ]
+}
