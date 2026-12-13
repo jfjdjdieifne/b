@@ -78,7 +78,7 @@ def build_vox(seconds: float) -> list[np.ndarray]:
     board.add(B.Element("card", P(120, -95), 1.2, 0.8, angle=1.5, depth=0.95,
                         params={"text": "MEDELLIN\n1989", "sub": "ANTIOQUIA, COLOMBIA", "size": 20,
                                 "sub_size": 11, "from": "bottom"}))
-    board.add(B.Element("stamp", P(120, -30), 2.6, 0.5, angle=-8, depth=1.0,
+    board.add(B.Element("stamp", P(120, 8), 2.6, 0.5, angle=-8, depth=1.0,
                         params={"text": "FORBES LIST", "size": 17}))
     # 6-12: the route — paper first, then the line grows, then its tags
     board.add(B.Element("card", P(150, -105), 6.2, 0.7, angle=-1.0, depth=0.95,
@@ -224,7 +224,15 @@ def build_studio(seconds: float) -> list[np.ndarray]:
 
 
 # --------------------------------------------------------------------------- helpers
+TIME_WARP = None   # set by the narration pass: real seconds -> board seconds
+
+
 def _camera_track(seconds: float, keys: list[tuple[float, float, float]]) -> callable:
+    # the keys are authored for a 30 s opening; a narration of another length just
+    # stretches the same camera grammar over the real duration
+    stretch = 1.0 if TIME_WARP is not None else seconds / 30.0
+    keys = [(time * stretch, x, z) for time, x, z in keys]
+
     def at(t: float) -> B.Camera:
         if t <= keys[0][0]:
             return B.Camera(keys[0][1], 0.0, keys[0][2])
@@ -236,7 +244,7 @@ def _camera_track(seconds: float, keys: list[tuple[float, float, float]]) -> cal
     return at
 
 
-BOUNDARIES = (6.0, 12.0, 18.0, 24.0, 30.0)
+BOUNDARIES: tuple[float, ...] = (6.0, 12.0, 18.0, 24.0, 30.0)   # replaced by the VO clock
 
 
 def _beat_lifetimes(board: B.Board) -> None:
@@ -254,8 +262,10 @@ def _beat_lifetimes(board: B.Board) -> None:
 def _render(board: B.Board, camera, seconds: float, fps: int = 24) -> list[np.ndarray]:
     _beat_lifetimes(board)
     frames = []
-    for index in range(int(seconds * fps)):
-        frames.append(board.render(index / fps, camera(index / fps)))
+    for index in range(int(round(seconds * fps))):
+        real = index / fps
+        board_time = TIME_WARP(real) if TIME_WARP is not None else real
+        frames.append(board.render(board_time, camera(board_time)))
     return frames
 
 

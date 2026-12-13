@@ -1,0 +1,37 @@
+{
+  "vo_seconds": 30.2,
+  "beats": [
+    6.24,
+    6.56,
+    7.28,
+    6.0,
+    4.12
+  ],
+  "vox": {
+    "output": "/home/user/b/out/escobar_vo_vox.mp4",
+    "frames": 725,
+    "fps": 24,
+    "seconds": 30.208,
+    "width": 640,
+    "height": 360,
+    "bytes": 2868193
+  },
+  "talkcraft": {
+    "output": "/home/user/b/out/escobar_vo_talkcraft.mp4",
+    "frames": 725,
+    "fps": 24,
+    "seconds": 30.208,
+    "width": 640,
+    "height": 360,
+    "bytes": 1279513
+  },
+  "studio": {
+    "output": "/home/user/b/out/escobar_vo_studio.mp4",
+    "frames": 725,
+    "fps": 24,
+    "seconds": 30.208,
+    "width": 640,
+    "height": 360,
+    "bytes": 2270481
+  }
+}
