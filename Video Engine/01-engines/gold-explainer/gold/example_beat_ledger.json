@@ -1,0 +1,54 @@
+{
+  "schema_version": "gold-beat/1.0",
+  "project_id": "example_route_continuity",
+  "fps": 30,
+  "frame_size": [1280, 720],
+  "duration_s": 4.0,
+  "voice_asset": null,
+  "beats": [
+    {
+      "id": "B01",
+      "t0_s": 0.0,
+      "t1_s": 2.0,
+      "vo": {"start_s": 0.1, "end_s": 1.8, "exact_text": "The route begins at the harbor."},
+      "intent": "explain",
+      "claim": {"assertion": "An illustrative route begins at a harbor.", "qualifier": "nonfactual example", "confidence": "nonfactual_metaphor"},
+      "visual_world": "A layered parchment atlas with a relief coast and a port drawn in ink.",
+      "visual_action": "A single copper route draws out of the harbor and settles on the word ROUTE.",
+      "visual_reason": "The route line is the literal subject and can carry across the next scene without a generic wipe.",
+      "sources": [],
+      "layers": [
+        {"id": "atlas", "role": "world", "purpose": "Maintain the coastal geography and paper material while the camera moves.", "attachment": "World-space coastline", "depth": 0.7, "motion": {"kind": "drift", "start_s": 0.0, "end_s": 2.0, "why": "Subtle paper grain keeps the atlas alive without competing with the route."}},
+        {"id": "route_line", "role": "route", "purpose": "Show the origin and direction of travel.", "attachment": "Port coordinate to word anchor", "depth": 0.2, "motion": {"kind": "draw", "start_s": 0.4, "end_s": 1.7, "why": "The line is drawn on the spoken verb begins."}},
+        {"id": "label", "role": "type", "purpose": "Name the route as the recurring visual anchor.", "attachment": "Locked to the route endpoint", "depth": 0.1, "motion": {"kind": "reveal", "start_s": 1.0, "end_s": 1.8, "why": "The word appears after the route endpoint is established."}}
+      ],
+      "camera": {"mode": "moving", "reason": "Travel from the port to the route endpoint to establish direction.", "keyframes": [{"t_s": 0.0, "pose": {"x": 0.28, "y": 0.62, "scale": 1.0, "rotation_deg": -0.7}, "ease": "ease_in_out", "story_reason": "Establish the harbor origin."}, {"t_s": 2.0, "pose": {"x": 0.67, "y": 0.39, "scale": 1.12, "rotation_deg": 0.2}, "ease": "ease_in_out", "story_reason": "Arrive at the word anchor for the handoff."}]},
+      "text": [{"content": "ROUTE", "start_s": 1.0, "end_s": 2.0, "anchor": "normalized center-right; attached to route endpoint", "read_hold_s": 0.5}],
+      "transition_in": {"type": "none", "semantic_reason": "Opening of this illustrative example."},
+      "transition_out": {"type": "text_match", "semantic_reason": "The same word is carried into a second atlas scale while the harbor route remains continuous.", "out_anchor": "ROUTE label center-right", "in_anchor": "ROUTE label center-right", "direction": [1.0, 0.0], "match_word": "ROUTE", "anchor_box": [0.48, 0.3, 0.3, 0.22]},
+      "qc": ["Verify the drawn route begins at the port, not offshore.", "Inspect 12 frames around the text handoff for baseline/scale lock.", "Check that ROUTE is readable at phone-size preview."]
+    },
+    {
+      "id": "B02",
+      "t0_s": 2.0,
+      "t1_s": 4.0,
+      "vo": {"start_s": 2.0, "end_s": 3.8, "exact_text": "Then the map opens to reveal the wider network."},
+      "intent": "map",
+      "claim": {"assertion": "A route can expand into a network.", "qualifier": "nonfactual example", "confidence": "nonfactual_metaphor"},
+      "visual_world": "The same atlas, now curved into a larger relief globe with ports and route junctions.",
+      "visual_action": "The word ROUTE stays registered while the coastline pulls back and additional branches join the line.",
+      "visual_reason": "Maintaining the same word anchor makes the scale change clear and the new connections inherit the route's direction.",
+      "sources": [],
+      "layers": [
+        {"id": "globe_world", "role": "world", "purpose": "Reveal geographic scale beyond the harbor.", "attachment": "Curved atlas surface", "depth": 0.8, "motion": {"kind": "parallax", "start_s": 2.0, "end_s": 4.0, "why": "The globe curvature and background clouds move at different speeds during pull-back."}},
+        {"id": "network", "role": "route", "purpose": "Extend the original route to new ports.", "attachment": "World-space port coordinates", "depth": 0.3, "motion": {"kind": "draw", "start_s": 2.2, "end_s": 3.6, "why": "Each branch adds a connection only after the camera reveals its destination."}},
+        {"id": "route_word", "role": "type", "purpose": "Carry the matched word across the scale change.", "attachment": "Same normalized anchor as prior beat", "depth": 0.1, "motion": {"kind": "locked", "start_s": 2.0, "end_s": 2.8, "why": "The text holds position during the exact match-cut window."}}
+      ],
+      "camera": {"mode": "moving", "reason": "Pull back from the coast to reveal the wider route network.", "keyframes": [{"t_s": 2.0, "pose": {"x": 0.67, "y": 0.39, "scale": 1.12, "rotation_deg": 0.2}, "ease": "ease_in_out", "story_reason": "Match the prior word anchor and camera heading."}, {"t_s": 4.0, "pose": {"x": 0.5, "y": 0.5, "scale": 0.78, "rotation_deg": -0.3}, "ease": "ease_out", "story_reason": "Reveal the full network and settle for reading."}]},
+      "text": [{"content": "ROUTE", "start_s": 2.0, "end_s": 2.8, "anchor": "same normalized center-right box as B01", "read_hold_s": 0.3}],
+      "transition_in": {"type": "text_match", "semantic_reason": "The exact same word remains fixed while the atlas scale changes underneath it.", "out_anchor": "ROUTE label center-right", "in_anchor": "ROUTE label center-right", "direction": [1.0, 0.0], "match_word": "ROUTE", "anchor_box": [0.48, 0.3, 0.3, 0.22]},
+      "transition_out": {"type": "hold", "semantic_reason": "The network settles before the example ends."},
+      "qc": ["The line starts from the prior harbor node.", "Keep ROUTE crisp during the lock window; no text double image.", "Allow the full network to settle before the cut."]
+    }
+  ]
+}

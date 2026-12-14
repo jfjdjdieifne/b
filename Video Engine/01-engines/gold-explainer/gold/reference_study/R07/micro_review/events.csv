@@ -1,0 +1,9 @@
+time_s,type,strip_page,strip_row
+7.6,candidate-edit,events_01.jpg,0
+10.5667,candidate-edit,events_01.jpg,1
+18.0,motion-peak,events_01.jpg,2
+20.5333,candidate-edit,events_01.jpg,3
+26.0,motion-peak,events_01.jpg,4
+27.0667,motion-peak,events_01.jpg,5
+28.2667,motion-peak,events_02.jpg,0
+36.7,candidate-edit,events_02.jpg,1

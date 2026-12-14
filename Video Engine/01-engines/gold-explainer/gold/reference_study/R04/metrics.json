@@ -1,0 +1,71 @@
+{
+  "ref": "R04",
+  "source_name": "AQMznuNKUB1Xc6lSDx2coPzix_Fj0l-A37RDu77iELx-4XHuCn882p4Ebn9DStCYSnCvsHwHDDXA9Vqirclfe_-9tNpYrE2y4ohmAeI.mp4",
+  "drive_id": "1GfmsY9MkFfj8HKzV-2sUbEZSrh22mgJ8",
+  "frames_decoded": 651,
+  "fps": 24.0,
+  "duration_s": 27.125,
+  "width": 720,
+  "height": 1280,
+  "sample_fps": 2.0,
+  "sample_count": 55,
+  "candidate_cuts": [
+    {
+      "time_s": 7.125,
+      "hist_bhatta": 0.5848,
+      "gray_delta_mean": 43.951
+    },
+    {
+      "time_s": 9.5833,
+      "hist_bhatta": 0.8601,
+      "gray_delta_mean": 126.064
+    },
+    {
+      "time_s": 12.5833,
+      "hist_bhatta": 0.5414,
+      "gray_delta_mean": 61.037
+    },
+    {
+      "time_s": 13.4167,
+      "hist_bhatta": 0.4521,
+      "gray_delta_mean": 68.753
+    },
+    {
+      "time_s": 14.9167,
+      "hist_bhatta": 0.7124,
+      "gray_delta_mean": 70.67
+    },
+    {
+      "time_s": 16.9583,
+      "hist_bhatta": 0.4715,
+      "gray_delta_mean": 35.715
+    },
+    {
+      "time_s": 17.0833,
+      "hist_bhatta": 0.7989,
+      "gray_delta_mean": 56.764
+    },
+    {
+      "time_s": 17.25,
+      "hist_bhatta": 0.4564,
+      "gray_delta_mean": 25.258
+    },
+    {
+      "time_s": 17.4167,
+      "hist_bhatta": 0.7375,
+      "gray_delta_mean": 59.63
+    },
+    {
+      "time_s": 17.7917,
+      "hist_bhatta": 0.5167,
+      "gray_delta_mean": 30.736
+    },
+    {
+      "time_s": 20.9167,
+      "hist_bhatta": 0.9424,
+      "gray_delta_mean": 138.797
+    }
+  ],
+  "cut_detector_note": "Candidates use low-resolution histogram + frame-difference thresholds; transitions/dissolves require human confirmation.",
+  "motion_note": "8Hz dense-flow indicators are triage signals; not semantic mover counts and not a substitute for the 15fps visual strip."
+}

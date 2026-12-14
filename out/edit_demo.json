@@ -1,0 +1,108 @@
+{
+  "output": "/home/user/b/out/edit_demo.mp4",
+  "frames": 140,
+  "fps": 24,
+  "seconds": 5.833333333333333,
+  "width": 384,
+  "height": 216,
+  "bytes": 473863,
+  "junctions": [
+    {
+      "kind": "cut",
+      "frames": 0,
+      "reason": {
+        "rule": "frames already continuous",
+        "frame_distance": 0.0084
+      },
+      "from": "arcade_wide",
+      "to": "arcade_push",
+      "features": {
+        "frame_distance": 0.008399036818859625,
+        "motion": [
+          -0.0017,
+          -0.001,
+          1.0
+        ],
+        "motion_b": [
+          -0.0056,
+          -0.0111,
+          1.0
+        ],
+        "subject_a": [
+          0.2527,
+          0.368,
+          0.1088,
+          1.0
+        ],
+        "subject_b": [
+          0.252,
+          0.3704,
+          0.1071,
+          1.0
+        ],
+        "subject_distance": 0.0025832789551851836,
+        "radius_ratio": 0.9838343504648122,
+        "luma": [
+          0.1762,
+          0.1769
+        ],
+        "colour_shift": 0.0007334848050959408,
+        "world_change": false
+      }
+    },
+    {
+      "kind": "match_shape",
+      "frames": 8,
+      "reason": {
+        "rule": "subject continuity",
+        "subject_distance": 0.0348,
+        "radius_ratio": 1.396,
+        "centre": [
+          0.07,
+          0.54
+        ]
+      },
+      "from": "arcade_push",
+      "to": "core_close",
+      "features": {
+        "frame_distance": 0.22155953201593137,
+        "motion": [
+          -0.0056,
+          -0.0111,
+          1.0
+        ],
+        "motion_b": [
+          -0.0001,
+          0.0005,
+          0.8424
+        ],
+        "subject_a": [
+          0.0696,
+          0.5402,
+          0.1559,
+          1.0
+        ],
+        "subject_b": [
+          0.0718,
+          0.5055,
+          0.2176,
+          0.8447
+        ],
+        "subject_distance": 0.034801536663996435,
+        "radius_ratio": 1.395508216320557,
+        "luma": [
+          0.2894,
+          0.3509
+        ],
+        "colour_shift": 0.06154899671673775,
+        "world_change": false
+      }
+    }
+  ],
+  "render_seconds": 0.7,
+  "shot_seconds": [
+    2.0,
+    2.5,
+    1.0
+  ]
+}

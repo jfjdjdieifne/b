@@ -1,0 +1,78 @@
+# End-to-end evidence — 2026-12-11T03:35:24Z
+# python 3.11.2 | ffmpeg n9.0.2-17-g2a571b6068-20260930 | ffprobe: absent (banner fallback)
+# host: 2 CPUs, no GPU, no blender, no chromium/playwright
+
+$ FFmpegAdapter().probe()
+{"available": true, "ffmpeg": "/tmp/bin/ffmpeg", "ffprobe": null, "inspect_mode": "ffmpeg-banner"}
+
+# 1. build two segments (2s + 1s, 1280x720, 24fps) plus a 3s sine bed, then assemble with video_engine
+assemble -> /tmp/e2e/joined_av.mp4 156469 bytes
+inspect  -> {"source": "ffmpeg-banner", "duration": "3.000", "streams": [["video", 1280, 720, "24/1", null], ["audio", null, null, null, 1]]}
+qc       -> {"status": "pass", "findings": [], "duration": "3.000"}
+
+# 2. the pre-fix concat listing (literal backslash-n) is rejected by ffmpeg itself
+[in#0 @ 0x55d77de811c0] Impossible to open '/tmp/e2e/seg1.mp4nfile'
+[in#0 @ 0x55d77de80e40] Error opening input: No such file or directory
+Error opening input file /tmp/e2e/bad.txt.
+
+# 3. capability book with ffmpeg present and ffprobe absent
+capability                  status              implementation
+capability_audit            tested              video_engine/capabilities.py
+plan_continuity_validation  tested              video_engine/continuity.py, video_engine/timeline.py
+media_encode                runnable            video_engine/adapters/ffmpeg.py
+media_inspect               runnable            video_engine/adapters/ffmpeg.py, video_engine/qc.py
+motion_graphics_js          runnable            youtube_documentary/engine/runtime/webgl_stage.mjs
+scene_render_2d             discovered          video_engine/adapters/chromium_scene.py, youtube_documentary/tools/build_scene.py
+three_d_render              discovered          video_engine/adapters/blender.py
+archive_acquisition         unavailable         -
+auto_repair                 unavailable         -
+camera_choreography         unavailable         -
+character_animation         unavailable         -
+facial_performance          unavailable         -
+generative_image_provider   unavailable         -
+generative_video_provider   unavailable         -
+lip_sync                    unavailable         -
+mechanical_simulation       unavailable         -
+music_generation            unavailable         -
+semantic_visual_review      unavailable         -
+sound_design                unavailable         -
+speech_generation           unavailable         -
+
+summary: {"unavailable": 13, "discovered": 2, "runnable": 3, "tested": 2, "quality_verified": 0}
+below 'runnable': archive_acquisition, auto_repair, camera_choreography, character_animation, facial_performance, generative_image_provider, generative_video_provider, lip_sync, mechanical_simulation, music_generation, scene_render_2d, semantic_visual_review, sound_design, speech_generation, three_d_render
+  - capability_audit: a passing probe proves availability, not production quality
+  - plan_continuity_validation: structural only; it cannot tell whether a shot is well directed
+  - media_encode: requires segments with identical codec/size/timebase for stream-copy concat
+  - media_inspect: metadata only; does not judge motion, performance or emotion
+  - scene_render_2d: needs an authored scene config; no text-to-scene authoring
+  - three_d_render: renders an authored scene only; it does not author geometry, rigs or animation
+  - archive_acquisition: no provider adapter; rights checking is manual
+  - auto_repair: depends on semantic_visual_review and character_animation
+  - camera_choreography: camera state is stored and validated per shot, but nothing generates or interpolation-solves a camera path yet
+  - character_animation: no rigged asset, skeleton, skinning or animation retargeting code exists in the repository
+  - facial_performance: requires a facial rig and blendshape/shape-key system; only head-and-neck mechanism animation is scaffolded in the ADAM brief, and no rig exists
+  - generative_image_provider: no provider adapter exists
+  - generative_video_provider: no provider adapter exists
+  - lip_sync: depends on character_animation, which is not implemented
+  - mechanical_simulation: no physics engine integration or mechanism authoring exists
+  - music_generation: only the synthesised SFX palette in youtube_documentary/tools/synth_sfx_cine.py exists; no scored music generator
+  - semantic_visual_review: encoded_review.py extracts frames and metadata; no vision model is bound
+  - sound_design: SFX synthesis exists inside build_scene.py but is not exposed as a standalone tested capability
+  - speech_generation: studio/CURRENT_STATE.json: the synthesis backend binding is session-specific and not recoverable here
+
+# 4. unit suite on the real repository tree
+Ran 62 tests in 0.083s
+
+OK
+
+# 5. plan-to-capability gate on the ADAM 10-second brief
+plan adam-observatory-10s (5 shots): BLOCKED
+blockers:
+  - camera_choreography: unavailable: camera state is stored and validated per shot, but nothing generates or interpolation-solves a camera path yet [shots: s01, s02, s03, s04, s05]
+  - character_animation: unavailable: no rigged asset, skeleton, skinning or animation retargeting code exists in the repository [shots: s01, s02, s05]
+  - facial_performance: unavailable: requires a facial rig and blendshape/shape-key system; only head-and-neck mechanism animation is scaffolded in the ADAM brief, and no rig exists [shots: s03]
+  - mechanical_simulation: unavailable: no physics engine integration or mechanism authoring exists [shots: s04]
+  - sound_design: unavailable: SFX synthesis exists inside build_scene.py but is not exposed as a standalone tested capability [shots: s01, s02, s03, s04, s05]
+  - three_d_render: discovered but not runnable: blender executable not on PATH [shots: s01, s02, s03, s04, s05]
+plan-to-capability coverage only. 'ready' means the engine has the capabilities, not that the film will be good, or that anything has been rendered or viewed.
+coverage exit code: 1

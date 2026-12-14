@@ -1,0 +1,16 @@
+{
+  "output": "/home/user/b/out/escobar_pptx.mp4",
+  "frames": 944,
+  "fps": 30,
+  "seconds": 31.467,
+  "width": 1280,
+  "height": 720,
+  "bytes": 34193804,
+  "render_seconds": 91.4,
+  "deck": {
+    "slides": 11,
+    "path": "/home/user/b/out/escobar_deck.pptx",
+    "bytes": 96294,
+    "seconds": 32.5
+  }
+}

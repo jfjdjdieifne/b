@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://arena.local/gold/scene_beat.schema.json",
+  "title": "GOLD explainer scene-beat ledger",
+  "type": "object",
+  "required": ["schema_version", "project_id", "fps", "frame_size", "duration_s", "beats"],
+  "properties": {
+    "schema_version": {"const": "gold-beat/1.0"},
+    "project_id": {"type": "string", "minLength": 1},
+    "fps": {"type": "integer", "minimum": 1},
+    "frame_size": {"type": "array", "prefixItems": [{"type": "integer", "minimum": 1}, {"type": "integer", "minimum": 1}], "minItems": 2, "maxItems": 2},
+    "duration_s": {"type": "number", "exclusiveMinimum": 0},
+    "voice_asset": {"type": ["string", "null"]},
+    "beats": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/beat"}}
+  },
+  "$defs": {
+    "source": {"type": "object", "required": ["id", "locator", "type"], "properties": {"id": {"type": "string"}, "locator": {"type": "string"}, "type": {"enum": ["primary", "reputable_secondary", "archive", "original_art", "licensed", "user_reference", "unknown"]}, "rights_note": {"type": "string"}, "confidence": {"enum": ["verified", "qualified", "unverified"]}}, "additionalProperties": false},
+    "layer": {"type": "object", "required": ["id", "role", "purpose", "attachment", "motion"], "properties": {"id": {"type": "string"}, "role": {"enum": ["world", "camera", "hero", "evidence", "route", "type", "foreground", "atmosphere", "light", "other"]}, "purpose": {"type": "string", "minLength": 8}, "attachment": {"type": "string", "minLength": 3}, "depth": {"type": "number"}, "motion": {"type": "object", "required": ["kind", "start_s", "end_s", "why"], "properties": {"kind": {"enum": ["pan", "push", "pull", "tilt", "orbit", "draw", "reveal", "count", "parallax", "drift", "locked", "other"]}, "start_s": {"type": "number"}, "end_s": {"type": "number"}, "why": {"type": "string", "minLength": 8}, "curve": {"type": "string"}}, "additionalProperties": false}}, "additionalProperties": false},
+    "camera_key": {"type": "object", "required": ["t_s", "pose", "ease", "story_reason"], "properties": {"t_s": {"type": "number"}, "pose": {"type": "object", "required": ["x", "y", "scale", "rotation_deg"], "properties": {"x": {"type": "number"}, "y": {"type": "number"}, "scale": {"type": "number", "exclusiveMinimum": 0}, "rotation_deg": {"type": "number"}}, "additionalProperties": false}, "ease": {"type": "string"}, "story_reason": {"type": "string", "minLength": 8}}, "additionalProperties": false},
+    "transition": {"type": "object", "required": ["type", "semantic_reason"], "properties": {"type": {"enum": ["continuous_camera", "world_line", "text_match", "text_to_object", "object_match", "material_handoff", "directional_wipe", "hard_cut", "dissolve", "hold", "none"]}, "semantic_reason": {"type": "string", "minLength": 8}, "out_anchor": {"type": ["string", "null"]}, "in_anchor": {"type": ["string", "null"]}, "direction": {"type": ["array", "null"], "prefixItems": [{"type": "number"}, {"type": "number"}], "minItems": 2, "maxItems": 2}, "match_word": {"type": ["string", "null"]}, "anchor_box": {"type": ["array", "null"], "prefixItems": [{"type": "number", "minimum": 0, "maximum": 1}, {"type": "number", "minimum": 0, "maximum": 1}, {"type": "number", "exclusiveMinimum": 0, "maximum": 1}, {"type": "number", "exclusiveMinimum": 0, "maximum": 1}], "minItems": 4, "maxItems": 4}}, "additionalProperties": false},
+    "beat": {"type": "object", "required": ["id", "t0_s", "t1_s", "vo", "intent", "claim", "visual_world", "visual_action", "visual_reason", "sources", "layers", "camera", "text", "transition_in", "transition_out", "qc"], "properties": {
+      "id": {"type": "string", "minLength": 1}, "t0_s": {"type": "number", "minimum": 0}, "t1_s": {"type": "number", "exclusiveMinimum": 0},
+      "vo": {"type": "object", "required": ["start_s", "end_s", "exact_text"], "properties": {"start_s": {"type": "number", "minimum": 0}, "end_s": {"type": "number", "exclusiveMinimum": 0}, "exact_text": {"type": "string"}}, "additionalProperties": false},
+      "intent": {"enum": ["hook", "explain", "evidence", "map", "compare", "number", "time", "emotion", "transition", "recap", "title", "other"]},
+      "claim": {"type": "object", "required": ["assertion", "qualifier", "confidence"], "properties": {"assertion": {"type": "string"}, "qualifier": {"type": "string"}, "confidence": {"enum": ["verified", "qualified", "unverified", "nonfactual_metaphor"]}}, "additionalProperties": false},
+      "visual_world": {"type": "string", "minLength": 5}, "visual_action": {"type": "string", "minLength": 12}, "visual_reason": {"type": "string", "minLength": 12}, "sources": {"type": "array", "items": {"$ref": "#/$defs/source"}},
+      "layers": {"type": "array", "minItems": 2, "items": {"$ref": "#/$defs/layer"}},
+      "camera": {"type": "object", "required": ["mode", "reason", "keyframes"], "properties": {"mode": {"enum": ["moving", "locked"]}, "reason": {"type": "string", "minLength": 8}, "keyframes": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/camera_key"}}}, "additionalProperties": false},
+      "text": {"type": "array", "items": {"type": "object", "required": ["content", "start_s", "end_s", "anchor", "read_hold_s"], "properties": {"content": {"type": "string"}, "start_s": {"type": "number"}, "end_s": {"type": "number"}, "anchor": {"type": "string"}, "read_hold_s": {"type": "number", "minimum": 0}, "source_id": {"type": ["string", "null"]}}, "additionalProperties": false}},
+      "transition_in": {"$ref": "#/$defs/transition"}, "transition_out": {"$ref": "#/$defs/transition"},
+      "audio_cues": {"type": "array", "items": {"type": "object", "required": ["t_s", "kind", "cause", "level_rule"], "properties": {"t_s": {"type": "number"}, "kind": {"enum": ["sfx", "music", "silence", "none"]}, "cause": {"type": "string"}, "level_rule": {"type": "string"}}, "additionalProperties": false}},
+      "qc": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 5}},
+      "special_notes": {"type": "array", "items": {"type": "string"}}
+    }, "additionalProperties": false}
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,8 @@
+# GOLD Engine baseline; dependencies exercised by the reference-study and WWI map toolkits.
+Pillow>=10.0
+numpy>=1.24
+scipy>=1.10
+imageio-ffmpeg>=0.5
+opencv-python-headless>=4.8
+shapely>=2.0
+jsonschema>=4.18

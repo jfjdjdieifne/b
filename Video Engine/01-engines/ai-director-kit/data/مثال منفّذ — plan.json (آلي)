@@ -1,0 +1,783 @@
+{
+ "title": "إسكوبار — نهاية 1993 (سكربت تجريبي للمخرج الآلي)",
+ "style_profile": {
+  "palette": "INK & ARCHIVE",
+  "pacing_mode": "magnates",
+  "voice": "none (بلا تعليق صوتي في هالاختبار)"
+ },
+ "pacing_mode": "magnates",
+ "blocks": 4,
+ "beats": 11,
+ "rows": [
+  {
+   "n": 1,
+   "t": 2.7,
+   "scene": "s01",
+   "block": "one_take_01",
+   "text": "في 1993، كان واحد من أخطر رجال العالم مختبئ في بيت صغير بكولومبيا.",
+   "intents": [
+    "hook",
+    "date",
+    "map",
+    "danger"
+   ],
+   "mood": "cold_open",
+   "dur": 5.4,
+   "technique": {
+    "card": "headline_cold_open",
+    "source": "vaping",
+    "at": "0:00-0:07, 0:07-0:13"
+   },
+   "motion": {
+    "name": "push_in_reveal",
+    "params": {
+     "zoom_pct": [
+      10,
+      18
+     ],
+     "dur_s": [
+      1.4,
+      2.4
+     ]
+    },
+    "in_vocab": true
+   },
+   "sound": {
+    "bed": "cold_open",
+    "bpm": [
+     82,
+     92
+    ],
+    "key": "D minor",
+    "intensity": 0.45,
+    "sfx": [
+     "riser_tension"
+    ],
+    "sfx_gain_db_rel_bed": -7
+   },
+   "understanding": {
+    "meaning": "الجملة بتفتح الملف وتشد الانتباه — إعلان إنه في شي مهم جاي — المفروض يحس المشاهد: توجّه وانتظار. (L1: فكرة وحدة بالنبضة)",
+    "role": "فتحة — هون منبني الوعد وبنشد الانتباه",
+    "why_visual": "البداية بدها أرض مألوفة: شكل نشرة الأخبار معروف من كل المشاهدين، فبياخد ثقة وانتباه فوري بلا تعب شرح — منبدأ من مكانة الخبر مو من التعريف عنا.",
+    "why_motion": "الدفع من واسع لقريب بيخلي المشاهد يحس إنه هو اللي عم يكتشف — فيخلق رغبة «شوف أكتر» بلا كلام",
+    "why_sound": "المزاج cold_open: فضول + تهديد هادئ · المؤثر riser_tension: الصاعدة بتنبّه: شي جاي — بتجهّز المشاهد للانفجار (تحت الجو −7dB، L3)",
+    "link_reason": "طلعنا بـ match_cut_shape: شكل من اللقطة الأولى = شكل بالثانية، فالعين بتكمل تتبعو وما بتحس بمفصل (L4) — نفس اللقطة `one_take_01` بلا قطع: كاميرا bridge · موتيف ink · لوحة INK & ARCHIVE / base"
+   },
+   "continuity": {
+    "in": null,
+    "out": "match_cut_shape",
+    "threads": {
+     "palette": "INK & ARCHIVE / base",
+     "camera": "push_chain",
+     "motif": "ink"
+    }
+   },
+   "engine": {
+    "target": "story",
+    "status": "live"
+   },
+   "novelty": {
+    "is_new": false,
+    "what": [],
+    "basis": []
+   }
+  },
+  {
+   "n": 2,
+   "t": 7.5,
+   "scene": "s01",
+   "block": "one_take_01",
+   "text": "اسمه بابلو إسكوبار، ورقمه كان على كل طاولة في واشنطن.",
+   "intents": [
+    "character",
+    "numbers"
+   ],
+   "mood": "cold_open",
+   "dur": 4.2,
+   "technique": {
+    "card": "character_card_hold",
+    "source": "vaping",
+    "at": "9:04-9:10.5"
+   },
+   "motion": {
+    "name": "photo_fit_reveal",
+    "params": {
+     "then": "signature_trace"
+    },
+    "in_vocab": true
+   },
+   "sound": {
+    "bed": "cold_open",
+    "bpm": [
+     82,
+     92
+    ],
+    "key": "D minor",
+    "intensity": 0.45,
+    "sfx": [
+     "pen_stroke"
+    ],
+    "sfx_gain_db_rel_bed": -7
+   },
+   "understanding": {
+    "meaning": "الجملة بتعرّف شخص — مين رح تتابع رحلته — المفروض يحس المشاهد: ألفة ومسؤولية. (L1: فكرة وحدة بالنبضة)",
+    "role": "فتحة — هون منبني الوعد وبنشد الانتباه",
+    "why_visual": "البطاقة الثابتة بتعطي الشخص وزن: البطاقة المتحركة بتبان زقاق عابر، والثبات بيقول للعين 'رتّبي هالوجه بالذاكرة'. نفس شكل البطاقة بكل مرة = لغة تعريف ثابتة للفيلم.",
+    "why_motion": "الكشف بهدوء (تصغير + تثبيت) بيعمل الصورة «بطاقة» — يعني الشي الحقيقي يبان بينحترم، مو معروض عرض عادي",
+    "why_sound": "المزاج cold_open: فضول + تهديد هادئ · المؤثر pen_stroke: صوت القلم/الخط بيربطنا بيد الشخص — لحظة شخصية (تحت الجو −7dB، L3)",
+    "link_reason": "طلعنا بـ zoom_through: منفوت بعنصر (صفحة/ثقب) ومنطلع بمكان جديد — بيغيّر المقاس والمستوى بنفس الحركة (L4) — نفس اللقطة `one_take_01` بلا قطع: كاميرا bridge · موتيف map · لوحة INK & ARCHIVE / base"
+   },
+   "continuity": {
+    "in": "match_cut_shape",
+    "out": "zoom_through",
+    "threads": {
+     "palette": "INK & ARCHIVE / base",
+     "camera": "bridge",
+     "motif": "ink"
+    }
+   },
+   "engine": {
+    "target": "board",
+    "status": "live"
+   },
+   "novelty": {
+    "is_new": false,
+    "what": [],
+    "basis": []
+   }
+  },
+  {
+   "n": 3,
+   "t": 11.3,
+   "scene": "s01",
+   "block": "one_take_01",
+   "text": "خريطة ميديين كانت تعرف أكثر مما تعرف الصحافة.",
+   "intents": [
+    "map"
+   ],
+   "mood": "cold_open",
+   "dur": 3.3,
+   "technique": {
+    "card": "spreading_map_dots",
+    "source": "vaping",
+    "at": "0:20-0:23, 0:24-0:28"
+   },
+   "motion": {
+    "name": "map_descent",
+    "params": {
+     "dur_s": [
+      1.6,
+      3.0
+     ]
+    },
+    "in_vocab": true
+   },
+   "sound": {
+    "bed": "cold_open",
+    "bpm": [
+     82,
+     92
+    ],
+    "key": "D minor",
+    "intensity": 0.45,
+    "sfx": [
+     "swoosh_air"
+    ],
+    "sfx_gain_db_rel_bed": -7
+   },
+   "understanding": {
+    "meaning": "الجملة بتنقل المشاهد لمكان — العنوان الجغرافي للقصة — المفروض يحس المشاهد: توجّه وفضول. (L1: فكرة وحدة بالنبضة)",
+    "role": "فتحة — هون منبني الوعد وبنشد الانتباه",
+    "why_visual": "التوسّع عالخريطة بيترجم كلمة 'انتشار' لمعنى بصري: كل نقطة جديدة = خطوة نمو. هاد أقوى من جملة 'انتشر بكل مكان' لأنو بيورّي الزمن والمسافة بدل ما يحكي عنهم.",
+    "why_motion": "الهبوط من الكلي للجزئي (عالم → بلد → مدينة) بيتم ترتيب الجغرافيا بنفس ترتيب السؤال الطبيعي: وين؟ وين بالضبط؟",
+    "why_sound": "المزاج cold_open: فضول + تهديد هادئ · المؤثر swoosh_air: الهوا بيرسم المسافة — يحس أننا انتقلنا/قطعنا خط (تحت الجو −7dB، L3)",
+    "link_reason": "طلعنا بـ smoke_wipe: الدخان بيغطي ١٠٠% فبتنحذف اللحظة، والمشاهد الجديد بيبدأ نظيف — كمان بينفّذ تبديل مزاج/لون بدل القطع المباشر (L4) — قطع مبرَّر بين لقطتين: المزاج من cold_open لـ greed_glow (كروس فيد) · كاميرا bridge · لوحة INK & ARCHIVE / base"
+   },
+   "continuity": {
+    "in": "zoom_through",
+    "out": "smoke_wipe",
+    "threads": {
+     "palette": "INK & ARCHIVE / base",
+     "camera": "bridge",
+     "motif": "map"
+    }
+   },
+   "engine": {
+    "target": "geo",
+    "status": "ready"
+   },
+   "novelty": {
+    "is_new": false,
+    "what": [],
+    "basis": []
+   }
+  },
+  {
+   "n": 4,
+   "t": 15.0,
+   "scene": "s02",
+   "block": "one_take_02",
+   "text": "في الذروة، كان يدخل أمريكا أربعون طن كوكايين كل شهر.",
+   "intents": [
+    "numbers",
+    "product"
+   ],
+   "mood": "greed_glow",
+   "dur": 4.2,
+   "technique": {
+    "card": "counter_on_object",
+    "source": "vaping",
+    "at": "4:14-4:17, 21:03"
+   },
+   "motion": {
+    "name": "counter_countup",
+    "params": {
+     "ramp": "escalating",
+     "dur_s": [
+      1.2,
+      2.0
+     ]
+    },
+    "in_vocab": true
+   },
+   "sound": {
+    "bed": "greed_glow",
+    "bpm": [
+     90,
+     100
+    ],
+    "key": "B minor",
+    "intensity": 0.52,
+    "sfx": [
+     "landing_thud"
+    ],
+    "sfx_gain_db_rel_bed": -7
+   },
+   "understanding": {
+    "meaning": "الجملة بتعطي حجم/رقم — قياس لما صار — المفروض يحس المشاهد: صدمة محسوبة. (L1: فكرة وحدة بالنبضة)",
+    "role": "تطوير — هون منكبّر الفكرة ونضيّق الحلقة",
+    "why_visual": "الرقم ملزوق عالغرض (مو بزاوية الشاشة) فالمعنى مقفول: 'هالقطعة = هالرقم'. والعدّاد الصاعد بيعمل توتر رياضي — المشاهد مستني الرقم يوصل لآخره.",
+    "why_motion": "العدّاد الصاعد بيسرّع مع الرقم فبيتحنّ الرقم لتجربة (إحساس نموّ/مرور وقت) — العين مستنية لحظة الاستقرار",
+    "why_sound": "المزاج greed_glow: فلوس وحركة — مغناطيسي مو احتفالي · المؤثر landing_thud: ضربة ناعمة عند هبوط الرقم بتقفلو بإحساس فيزيائي — الرقم بيتذكّر (تحت الجو −7dB، L3)",
+    "link_reason": "طلعنا بـ morph_match: نفس المادة بتتحوّل (ورقة → خريطة/وجه → منشور): المعنى تغيّر والمادة وحدة، فبيحسها المشاهد تطور مو تبديل (L4) — نفس اللقطة `one_take_02` بلا قطع: كاميرا bridge · موتيف counter · لوحة INK & ARCHIVE / base"
+   },
+   "continuity": {
+    "in": "smoke_wipe",
+    "out": "morph_match",
+    "threads": {
+     "palette": "INK & ARCHIVE / base",
+     "camera": "bridge",
+     "motif": "counter"
+    }
+   },
+   "engine": {
+    "target": "story",
+    "status": "ready"
+   },
+   "novelty": {
+    "is_new": false,
+    "what": [],
+    "basis": []
+   }
+  },
+  {
+   "n": 5,
+   "t": 19.0,
+   "scene": "s02",
+   "block": "one_take_02",
+   "text": "الفلوس كانت تُدفن بالحقول لأنها ما عادت تسع البيوت.",
+   "intents": [
+    "numbers"
+   ],
+   "mood": "greed_glow",
+   "dur": 3.8,
+   "technique": {
+    "card": "big_product_crosses",
+    "source": "vaping",
+    "at": "10:52, 2:55, 7:39"
+   },
+   "motion": {
+    "name": "counter_countup_hold",
+    "params": {
+     "ramp": "escalating",
+     "dur_s": [
+      1.2,
+      2.0
+     ]
+    },
+    "in_vocab": true
+   },
+   "sound": {
+    "bed": "greed_glow",
+    "bpm": [
+     90,
+     100
+    ],
+    "key": "B minor",
+    "intensity": 0.52,
+    "sfx": [
+     "landing_thud"
+    ],
+    "sfx_gain_db_rel_bed": -7
+   },
+   "understanding": {
+    "meaning": "الجملة بتعطي حجم/رقم — قياس لما صار — المفروض يحس المشاهد: صدمة محسوبة. (L1: فكرة وحدة بالنبضة)",
+    "role": "تطوير — هون منكبّر الفكرة ونضيّق الحلقة",
+    "why_visual": "الغرض العملاق بيعبر الكادر من قريب جدًا: الحجم بينحس لأنو بيغطي الشاشة، والمرور السريع بيثبّت الغرض بالذاكرة أقوى من لقطة ثابتة لأن العين ما بتلحق تملّ.",
+    "why_motion": "العدّاد الصاعد بيسرّع مع الرقم فبيتحنّ الرقم لتجربة (إحساس نموّ/مرور وقت) — العين مستنية لحظة الاستقرار · (_hold: تخفيف لكرمة التكرار — نفس الحركة بتفقد أثرها بالتكرار، فالـ_hold بيمنع الإحساس بالاستنساخ)",
+    "why_sound": "المزاج greed_glow: فلوس وحركة — مغناطيسي مو احتفالي · المؤثر landing_thud: ضربة ناعمة عند هبوط الرقم بتقفلو بإحساس فيزيائي — الرقم بيتذكّر (تحت الجو −7dB، L3)",
+    "link_reason": "طلعنا بـ occlusion_reveal: عنصر بيغطي الكادر وبنبدّل ورّا التغطية — أسرع تغيير مساحة بلا قطع مرئي (L4) — نفس اللقطة `one_take_02` بلا قطع: كاميرا bridge · موتيف document · لوحة INK & ARCHIVE / base"
+   },
+   "continuity": {
+    "in": "morph_match",
+    "out": "occlusion_reveal",
+    "threads": {
+     "palette": "INK & ARCHIVE / base",
+     "camera": "bridge",
+     "motif": "counter"
+    }
+   },
+   "engine": {
+    "target": "story",
+    "status": "live"
+   },
+   "novelty": {
+    "is_new": false,
+    "what": [],
+    "basis": []
+   }
+  },
+  {
+   "n": 6,
+   "t": 22.4,
+   "scene": "s02",
+   "block": "one_take_02",
+   "text": "وتقرير خزانة أمريكا وثّق الرقم، مو الشائعات.",
+   "intents": [
+    "proof"
+   ],
+   "mood": "greed_glow",
+   "dur": 2.9,
+   "technique": {
+    "card": "document_proof_zoom",
+    "source": "vaping",
+    "at": "25:09, 11:24"
+   },
+   "motion": {
+    "name": "callout_trace",
+    "params": {
+     "zoom_pct": [
+      8,
+      18
+     ],
+     "dur_s": [
+      1.5,
+      3.0
+     ]
+    },
+    "in_vocab": true
+   },
+   "sound": {
+    "bed": "greed_glow",
+    "bpm": [
+     90,
+     100
+    ],
+    "key": "B minor",
+    "intensity": 0.52,
+    "sfx": [
+     "paper_breath"
+    ],
+    "sfx_gain_db_rel_bed": -7
+   },
+   "understanding": {
+    "meaning": "الجملة بتحضر دليل موثّق — على شو مبني الحكي — المفروض يحس المشاهد: ثقة واقتناع. (L1: فكرة وحدة بالنبضة)",
+    "role": "تطوير — هون منكبّر الفكرة ونضيّق الحلقة",
+    "why_visual": "الزووم عالوثيقة بيقلّد حركة التحقيق: كأننا عم نقرا معه سطر-سطر. والثقة بتيجي من التفاصيل (ختم، توقيع، رقم) — لهيك لازم الزووم يوصل لدرجة ينقروا، وما يوقف عند 'صورة وثيقة' عامة.",
+    "why_motion": "التتبّع بقلم/إطار بمشي على الوثيقة بنفس ترتيب قراءتنا، فبيصير عنا دور «محقق حي» بدل صورة جامدة",
+    "why_sound": "المزاج greed_glow: فلوس وحركة — مغناطيسي مو احتفالي · المؤثر paper_breath: نفس الورقة بيجيب إحساس ملمس الوثيقة — بترفع المصداقية بلا كلام (تحت الجو −7dB، L3)",
+    "link_reason": "طلعنا بـ tool_cut_archive: أداة فيزيائية بتقطع المادة بعين المشاهد: تعليق بصري + نكتة + توقيع قناة (L6) — قطع مبرَّر بين لقطتين: المزاج من greed_glow لـ dread (كروس فيد) · كاميرا bridge · لوحة INK & ARCHIVE / base"
+   },
+   "continuity": {
+    "in": "occlusion_reveal",
+    "out": "tool_cut_archive",
+    "threads": {
+     "palette": "INK & ARCHIVE / base",
+     "camera": "bridge",
+     "motif": "document"
+    }
+   },
+   "engine": {
+    "target": "docengine",
+    "status": "ready"
+   },
+   "novelty": {
+    "is_new": false,
+    "what": [],
+    "basis": []
+   }
+  },
+  {
+   "n": 7,
+   "t": 26.1,
+   "scene": "s03",
+   "block": "one_take_03",
+   "text": "لكن أحد الخيوط كان بيتفلّت: شريط تسجيل واحد من غرفة صغيرة.",
+   "intents": [
+    "proof",
+    "transition",
+    "compare",
+    "archive"
+   ],
+   "mood": "dread",
+   "dur": 4.6,
+   "technique": {
+    "card": "document_proof_zoom",
+    "source": "vaping",
+    "at": "25:09, 11:24"
+   },
+   "motion": {
+    "name": "callout_trace_hold",
+    "params": {
+     "zoom_pct": [
+      8,
+      18
+     ],
+     "dur_s": [
+      1.5,
+      3.0
+     ]
+    },
+    "in_vocab": true
+   },
+   "sound": {
+    "bed": "dread",
+    "bpm": [
+     76,
+     86
+    ],
+    "key": "C minor",
+    "intensity": 0.55,
+    "sfx": [
+     "paper_breath"
+    ],
+    "sfx_gain_db_rel_bed": -7
+   },
+   "understanding": {
+    "meaning": "الجملة بتحضر دليل موثّق — على شو مبني الحكي — المفروض يحس المشاهد: ثقة واقتناع. (L1: فكرة وحدة بالنبضة)",
+    "role": "تطوير — هون منكبّر الفكرة ونضيّق الحلقة",
+    "why_visual": "الزووم عالوثيقة بيقلّد حركة التحقيق: كأننا عم نقرا معه سطر-سطر. والثقة بتيجي من التفاصيل (ختم، توقيع، رقم) — لهيك لازم الزووم يوصل لدرجة ينقروا، وما يوقف عند 'صورة وثيقة' عامة.",
+    "why_motion": "التتبّع بقلم/إطار بمشي على الوثيقة بنفس ترتيب قراءتنا، فبيصير عنا دور «محقق حي» بدل صورة جامدة · (_hold: تخفيف لكرمة التكرار — نفس الحركة بتفقد أثرها بالتكرار، فالـ_hold بيمنع الإحساس بالاستنساخ)",
+    "why_sound": "المزاج dread: خوف ثابت — الطبقة الأساسية للمواضيع الخطرة · المؤثر paper_breath: نفس الورقة بيجيب إحساس ملمس الوثيقة — بترفع المصداقية بلا كلام (تحت الجو −7dB، L3)",
+    "link_reason": "طلعنا بـ parallax_depth: طبقات بتتحرك بسرعات مختلفة = إحساس عمق، فالعين بتصدّق إنه في مساحة 3D أصلًا (L4) — نفس اللقطة `one_take_03` بلا قطع: كاميرا bridge · موتيف ink · لوحة INK & ARCHIVE / base"
+   },
+   "continuity": {
+    "in": "tool_cut_archive",
+    "out": "parallax_depth",
+    "threads": {
+     "palette": "INK & ARCHIVE / base",
+     "camera": "bridge",
+     "motif": "document"
+    }
+   },
+   "engine": {
+    "target": "docengine",
+    "status": "ready"
+   },
+   "novelty": {
+    "is_new": false,
+    "what": [],
+    "basis": []
+   }
+  },
+  {
+   "n": 8,
+   "t": 30.9,
+   "scene": "s03",
+   "block": "one_take_03",
+   "text": "قال الضابط: «كنا نعرف مكانه، بس ما كنا نعرف مين يحمي مين».",
+   "intents": [
+    "quote"
+   ],
+   "mood": "dread",
+   "dur": 5.0,
+   "technique": {
+    "card": "word_quote_accumulate",
+    "source": "vaping",
+    "at": "0:10-0:13"
+   },
+   "motion": {
+    "name": "word_reveal_sync",
+    "params": {
+     "chunk_words": [
+      2,
+      4
+     ]
+    },
+    "in_vocab": true
+   },
+   "sound": {
+    "bed": "dread",
+    "bpm": [
+     76,
+     86
+    ],
+    "key": "C minor",
+    "intensity": 0.55,
+    "sfx": [
+     "type_key_single"
+    ],
+    "sfx_gain_db_rel_bed": -7
+   },
+   "understanding": {
+    "meaning": "الجملة بتحكي كلام حد — بصوتو (أو بالكتابة) — المفروض يحس المشاهد: قرب من الشخص. (L1: فكرة وحدة بالنبضة)",
+    "role": "تطوير — هون منكبّر الفكرة ونضيّق الحلقة",
+    "why_visual": "لما الجملة تظهر كلمة-كلمة، المشاهد بيقرا بنفس إيقاع الإلقاء فالكلام يدخل عقله كأنه هو يحكيها — هيك الاقتباس يصير حدث، مو نص مزخرف عالشاشة.",
+    "why_motion": "ظهور الكلمات مع الإلقاء بيخلي سرعة القراءة = سرعة السماع، فالكلام يدخل الدماغ كأنه مسموع — وهاد يمنع «صفحة نصية»",
+    "why_sound": "المزاج dread: خوف ثابت — الطبقة الأساسية للمواضيع الخطرة · المؤثر type_key_single: طقّة واحدة تكتب التاريخ بمكانه — الزمن تثبّت بحركة (تحت الجو −7dB، L3)",
+    "link_reason": "طلعنا بـ whip_pan_bridge: حركة سريعة بتعمل تصوير ضبابي؛ العين بتقبله كإشارة قطع مع إحساس سلس (L4/L5) — نفس اللقطة `one_take_03` بلا قطع: كاميرا bridge · موتيف x_icon · لوحة INK & ARCHIVE / red_lock"
+   },
+   "continuity": {
+    "in": "parallax_depth",
+    "out": "whip_pan_bridge",
+    "threads": {
+     "palette": "INK & ARCHIVE / base",
+     "camera": "bridge",
+     "motif": "ink"
+    }
+   },
+   "engine": {
+    "target": "docengine",
+    "status": "ready"
+   },
+   "novelty": {
+    "is_new": false,
+    "what": [],
+    "basis": []
+   }
+  },
+  {
+   "n": 9,
+   "t": 34.9,
+   "scene": "s03",
+   "block": "one_take_03",
+   "text": "بعدها صار القرار: لا محاكمة، لا زنزانة.",
+   "intents": [
+    "danger",
+    "transition",
+    "compare"
+   ],
+   "mood": "dread",
+   "dur": 2.9,
+   "technique": {
+    "card": "red_danger_icon",
+    "source": "vaping",
+    "at": "5:18-5:23, 24:29.5"
+   },
+   "motion": {
+    "name": "zoom_snap",
+    "params": {
+     "dur_s": [
+      0.3,
+      0.45
+     ]
+    },
+    "in_vocab": true
+   },
+   "sound": {
+    "bed": "dread",
+    "bpm": [
+     76,
+     86
+    ],
+    "key": "C minor",
+    "intensity": 0.55,
+    "sfx": [
+     "sub_boom"
+    ],
+    "sfx_gain_db_rel_bed": -7
+   },
+   "understanding": {
+    "meaning": "الجملة بتقول إنه في شي مهدّد/ممنوع/قاتل — المفروض يحس المشاهد: خوف مباشر. (L1: فكرة وحدة بالنبضة)",
+    "role": "تطوير — هون منكبّر الفكرة ونضيّق الحلقة",
+    "why_visual": "الأحمر إشارة خطر متعلّمة قبل الفيديو. أيقونة حمرا (ممنوع/موت/تهديد) بتنقرا بأجزاء الثانية بلا شرح — السرعة هي القيمة، لأن الشرح بيدفع تأخير.",
+    "why_motion": "الزوم المفاجئ حركة حاسمة بتخلي الدرس تنبّه — تناسب التحذير القصير، وبتاكل التفاصيل، فما تنفع لقطة غنية",
+    "why_sound": "المزاج dread: خوف ثابت — الطبقة الأساسية للمواضيع الخطرة · المؤثر sub_boom: الضربة العميقة بتحسّها بالجسم مو بالأذن — وزن الحدث (تحت الجو −7dB، L3)",
+    "link_reason": "طلعنا بـ light_sweep_reveal: الضو بيكشف المساحة من جديد — بنفس المكان، حالة جديدة (L4) — نفس اللقطة `one_take_03` بلا قطع: كاميرا bridge · موتيف ink · لوحة INK & ARCHIVE / base"
+   },
+   "continuity": {
+    "in": "whip_pan_bridge",
+    "out": "light_sweep_reveal",
+    "threads": {
+     "palette": "INK & ARCHIVE / red_lock",
+     "camera": "bridge",
+     "motif": "x_icon"
+    }
+   },
+   "engine": {
+    "target": "docengine",
+    "status": "partial"
+   },
+   "novelty": {
+    "is_new": false,
+    "what": [],
+    "basis": []
+   }
+  },
+  {
+   "n": 10,
+   "t": 38.6,
+   "scene": "s03b",
+   "block": "one_take_03",
+   "text": "وفي غرفة التحكم، نفس الملف كان عم يتنقّل بين إيدين مرتجفتين.",
+   "intents": [
+    "quote"
+   ],
+   "mood": "dread",
+   "dur": 4.6,
+   "technique": {
+    "card": "accumulate_sentence_static",
+    "source": "ww2p1",
+    "at": "2:10-2:27"
+   },
+   "motion": {
+    "name": "word_reveal_sync",
+    "params": {
+     "chunk_words": [
+      2,
+      4
+     ]
+    },
+    "in_vocab": true
+   },
+   "sound": {
+    "bed": "dread",
+    "bpm": [
+     76,
+     86
+    ],
+    "key": "C minor",
+    "intensity": 0.55,
+    "sfx": [
+     "type_key_single"
+    ],
+    "sfx_gain_db_rel_bed": -7
+   },
+   "understanding": {
+    "meaning": "الجملة بتحكي كلام حد — بصوتو (أو بالكتابة) — المفروض يحس المشاهد: قرب من الشخص. (L1: فكرة وحدة بالنبضة)",
+    "role": "خاتمة/حكم — هون منوفّي الوعد وبنقفل اللغة نفسها",
+    "why_visual": "لقطة ثابتة والجملة تتراكم: كل كلمة تنضاف تزيد ضغط الانتظار، والثبات معنى 'ركّز عالكلام'. وأي حركة تجي بعدين بتصير أقوى لأن الجمهور كان مسمّر بالثبات.",
+    "why_motion": "ظهور الكلمات مع الإلقاء بيخلي سرعة القراءة = سرعة السماع، فالكلام يدخل الدماغ كأنه مسموع — وهاد يمنع «صفحة نصية»",
+    "why_sound": "المزاج dread: خوف ثابت — الطبقة الأساسية للمواضيع الخطرة · المؤثر type_key_single: طقّة واحدة تكتب التاريخ بمكانه — الزمن تثبّت بحركة (تحت الجو −7dB، L3)",
+    "link_reason": "طلعنا بـ black_beat_inscene: الأسود جوّا المشهد = نهاية جملة ونَفَس — بيفصل فكرتين بلا تغيير مكان (L5/L2) — قطع مبرَّر بين لقطتين: المزاج من dread لـ aftermath (كروس فيد) · كاميرا pull_chain · لوحة INK & ARCHIVE / base"
+   },
+   "continuity": {
+    "in": "light_sweep_reveal",
+    "out": "black_beat_inscene",
+    "threads": {
+     "palette": "INK & ARCHIVE / base",
+     "camera": "bridge",
+     "motif": "ink"
+    }
+   },
+   "engine": {
+    "target": "docengine",
+    "status": "partial"
+   },
+   "novelty": {
+    "is_new": false,
+    "what": [],
+    "basis": []
+   }
+  },
+  {
+   "n": 11,
+   "t": 43.2,
+   "scene": "s04",
+   "block": "shot_04",
+   "text": "وفي 2 كانون الأول، انتهت القصة على سطح بيت في ميديين.",
+   "intents": [
+    "closer",
+    "date",
+    "map"
+   ],
+   "mood": "aftermath",
+   "dur": 4.6,
+   "technique": {
+    "card": "ending_formula",
+    "source": "vaping",
+    "at": "24:30-27:27"
+   },
+   "motion": {
+    "name": "pull_back_context",
+    "params": {
+     "zoom_pct": [
+      -14,
+      -6
+     ]
+    },
+    "in_vocab": true
+   },
+   "sound": {
+    "bed": "aftermath",
+    "bpm": [
+     64,
+     72
+    ],
+    "key": "C minor",
+    "intensity": 0.26,
+    "sfx": [
+     "shimmer_soft"
+    ],
+    "sfx_gain_db_rel_bed": -7
+   },
+   "understanding": {
+    "meaning": "الجملة بتقفل الفكرة (خاتمة/حكم) — المفروض يحس المشاهد: إحساس النهاية. (L1: فكرة وحدة بالنبضة)",
+    "role": "خاتمة/حكم — هون منوفّي الوعد وبنقفل اللغة نفسها",
+    "why_visual": "نفس ترتيب الخاتمة بكل مرة بيعطي إحساس 'دارت القصة كاملة': خلاصة ملوّنة → استعارة → سؤال بلون الخطر → فلاش → شكرًا → فيد. التكرار عبر الفيديوهات هو يلي بيبني إحساس القناة (توقيع).",
+    "why_motion": "السحب لبرّا بيفتح الكادر على الصورة الكاملة، فبيقرا كحكم/قفلة — هاد مو حركة عادية، الحركة هي الإقفال",
+    "why_sound": "المزاج aftermath: بعد السقوط — مساحة للتفكير · المؤثر shimmer_soft: لمعة خفيفة بالإقفال بتعطي إحساس خلاص ناعم — ما بتزنّ (تحت الجو −7dB، L3)",
+    "link_reason": "دخلنا بـ black_beat_inscene: الأسود جوّا المشهد = نهاية جملة ونَفَس — بيفصل فكرتين بلا تغيير مكان (L5/L2) — قطع مبرَّر بين لقطتين: المزاج من dread لـ aftermath (كروس فيد) · كاميرا pull_chain · لوحة INK & ARCHIVE / base"
+   },
+   "continuity": {
+    "in": "black_beat_inscene",
+    "out": null,
+    "threads": {
+     "palette": "INK & ARCHIVE / base",
+     "camera": "pull_chain",
+     "motif": "ink"
+    }
+   },
+   "engine": {
+    "target": "story",
+    "status": "live"
+   },
+   "novelty": {
+    "is_new": false,
+    "what": [],
+    "basis": []
+   }
+  }
+ ],
+ "summary": {
+  "total_s": 45.5,
+  "blocks": 4,
+  "avg_shot_s": 11.4,
+  "pacing_target": [
+   5.0,
+   9.0
+  ],
+  "one_take_blocks": 3,
+  "multi_scene_one_shot": 1,
+  "novelty_beats": 0,
+  "novelty_pct": 0.0,
+  "explained": "11/11",
+  "hard_cuts": 3,
+  "in_shot_transitions": 7
+ },
+ "validation": {
+  "problems": [],
+  "warnings": [],
+  "verdict": "PASS"
+ }
+}

@@ -1,0 +1,278 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jfjdjdieifne.github.io/g/video_engine/production-job.schema.json",
+  "title": "Video Engine Runtime Production Job",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "job_id",
+    "title",
+    "language",
+    "shots"
+  ],
+  "properties": {
+    "job_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]{2,63}$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "language": {
+      "type": "string",
+      "minLength": 2
+    },
+    "aspect_ratio": {
+      "enum": [
+        "16:9",
+        "9:16",
+        "1:1",
+        "4:3",
+        "21:9",
+        "custom"
+      ]
+    },
+    "fps": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 120
+    },
+    "width": {
+      "type": "integer",
+      "minimum": 16
+    },
+    "height": {
+      "type": "integer",
+      "minimum": 16
+    },
+    "metadata": {
+      "type": "object"
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "claim",
+          "source_url"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "claim": {
+            "type": "string"
+          },
+          "source_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "publisher": {
+            "type": "string"
+          },
+          "published_at": {
+            "type": "string"
+          },
+          "accessed_at": {
+            "type": "string"
+          },
+          "rights": {
+            "type": "string"
+          },
+          "confidence": {
+            "type": "string"
+          },
+          "excerpt_or_timecode": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "shots": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "beat_id",
+          "purpose",
+          "medium",
+          "scene_id",
+          "transition_out"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "beat_id": {
+            "type": "string"
+          },
+          "purpose": {
+            "type": "string"
+          },
+          "medium": {
+            "enum": [
+              "live_action",
+              "archive",
+              "photograph_depth",
+              "map",
+              "motion_graphics",
+              "three_d",
+              "character_3d",
+              "hybrid"
+            ]
+          },
+          "scene_id": {
+            "type": "string"
+          },
+          "camera_start": {
+            "$ref": "#/$defs/camera"
+          },
+          "camera_end": {
+            "$ref": "#/$defs/camera"
+          },
+          "actions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "subject",
+                "verb"
+              ],
+              "properties": {
+                "subject": {
+                  "type": "string"
+                },
+                "verb": {
+                  "type": "string"
+                },
+                "mechanism": {
+                  "type": "string"
+                },
+                "start_seconds": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "duration_seconds": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "state_before": {
+                  "type": "object"
+                },
+                "state_after": {
+                  "type": "object"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "asset_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "audio_cues": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "continuity_in": {
+            "type": "string"
+          },
+          "continuity_out": {
+            "type": "string"
+          },
+          "transition_out": {
+            "type": "object",
+            "required": [
+              "kind",
+              "motivation"
+            ],
+            "properties": {
+              "kind": {
+                "enum": [
+                  "cut",
+                  "dissolve",
+                  "match_move",
+                  "whip_pan",
+                  "occlusion",
+                  "focus_handoff",
+                  "sound_bridge",
+                  "map_flythrough",
+                  "continuous_camera",
+                  "end"
+                ]
+              },
+              "motivation": {
+                "type": "string",
+                "minLength": 1
+              },
+              "next_shot_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "continuity_contract": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          },
+          "estimated_seconds": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "$defs": {
+    "camera": {
+      "type": "object",
+      "properties": {
+        "position": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "target": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "focal_length_mm": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "focus_target": {
+          "type": "string"
+        },
+        "movement": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}
